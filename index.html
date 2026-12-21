@@ -16,7 +16,7 @@
         <a href="#doctors">Shifokorlar</a>
         <a href="#booking">Qabulga yozilish</a>
         <a href="#my-appointments">Navbatlarim (<span id="nav-count">0</span>)</a>
-        <a href="https://github.io" target="_blank" class="cv-nav-btn">Muallif CV ↗</a>
+        <a href="#" target="_blank" class="cv-nav-btn cv-dynamic-link">Muallif CV ↗</a>
       </nav>
     </div>
   </header>
@@ -33,7 +33,7 @@
         <div class="hero-btns">
           <a href="#booking" class="btn btn-primary">Qabulga yozilish</a>
           <a href="#services" class="btn btn-outline">Xizmatlarni ko‘rish</a>
-          <a href="https://github.io" target="_blank" class="btn btn-outline">📄 Muallif CV</a>
+          <a href="#" target="_blank" class="btn btn-outline cv-dynamic-link">📄 Muallif CV</a>
         </div>
       </div>
       <div class="hero-stats">
@@ -210,11 +210,15 @@
     <div class="container footer-content">
       <p>© 2026 YuMD Med Clinic (xstudy-med-clinic). O‘quv loyihasi.</p>
       <p>
-        Ishlab chiquvchi: <a href="https://github.io" target="_blank" style="color: var(--primary); font-weight: 600; text-decoration: none;">YuMD (Veb-CV) ↗</a>
+        Ishlab chiquvchi: <a href="#" target="_blank" class="cv-dynamic-link" style="color: var(--primary); font-weight: 600; text-decoration: none;">YuMD (Veb-CV) ↗</a>
       </p>
     </div>
   </footer>
 
+  <script>
+    const cvUrl = "https://" + "yumdx626" + ".github.io/cv.html";
+    document.querySelectorAll(".cv-dynamic-link").forEach(el => el.href = cvUrl);
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
