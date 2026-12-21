@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YuMD Med — Zamonaviy Tibbiyot Klinikasi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigatsiya -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">YuMD<span>Med</span></a>
+      <nav class="nav-links">
+        <a href="#services">Xizmatlar</a>
+        <a href="#doctors">Shifokorlar</a>
+        <a href="#booking">Qabulga yozilish</a>
+        <a href="#my-appointments">Navbatlarim (<span id="nav-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Asosiy qism (Hero) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="tag">24/7 Tibbiy yordam va diagnostika</span>
+        <h1>Sog‘lig‘ingizni tajribali mutaxassislarga ishoning.</h1>
+        <p>
+          Zamonaviy uskunalar, aniq tashxis va navbatlarsiz onlayn qabul tizimi. O‘zingizga qulay vaqtni hoziroq band qiling.
+        </p>
+        <div class="hero-btns">
+          <a href="#booking" class="btn btn-primary">Qabulga yozilish</a>
+          <a href="#services" class="btn btn-outline">Xizmatlarni ko‘rish</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <h3>15+</h3>
+          <p>Yillik tajriba</p>
+        </div>
+        <div class="stat-card">
+          <h3>30+</h3>
+          <p>Oliy toifali shifokorlar</p>
+        </div>
+        <div class="stat-card">
+          <h3>10k+</h3>
+          <p>Mamnun bemorlar</p>
+        </div>
+        <div class="stat-card">
+          <h3>100%</h3>
+          <p>Aniq laboratoriya</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Xizmatlar -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Tibbiy bo‘limlar va xizmatlar</h2>
+        <p>Klinikamizda barcha asosiy yo‘nalishlar bo‘yicha tekshiruv va davolash mavjud.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">🩺</div>
+          <h3>Terapiya</h3>
+          <p>Umumiy tibbiy ko‘rik, birlamchi tashxis va individual davolash rejasi.</p>
+          <span class="price">120 000 so‘m</span>
+        </div>
+        <div class="card">
+          <div class="icon">🫀</div>
+          <h3>Kardiologiya</h3>
+          <p>EKG, ExoKG va yurak-qon tomir tizimini chuqur diagnostika qilish.</p>
+          <span class="price">180 000 so‘m</span>
+        </div>
+        <div class="card">
+          <div class="icon">🦷</div>
+          <h3>Stomatologiya</h3>
+          <p>Og‘riqsiz tish davolash, implantatsiya va estetik stomatologiya xizmatlari.</p>
+          <span class="price">150 000 so‘m</span>
+        </div>
+        <div class="card">
+          <div class="icon">🧠</div>
+          <h3>Nevrologiya</h3>
+          <p>Asab tizimi kasalliklari, bosh og‘rig‘i va umurtqa muammolarini davolash.</p>
+          <span class="price">160 000 so‘m</span>
+        </div>
+        <div class="card">
+          <div class="icon">🔬</div>
+          <h3>Laboratoriya</h3>
+          <p>Barcha turdagi klinik va biokimyoviy tahlillar natijasi 2 soat ichida.</p>
+          <span class="price">50 000 so‘mdan</span>
+        </div>
+        <div class="card">
+          <div class="icon">🩻</div>
+          <h3>UZI Diagnostika</h3>
+          <p>Zamonaviy 4D apparatlar yordamida ichki a'zolarni aniq tekshirish.</p>
+          <span class="price">140 000 so‘m</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shifokorlar -->
+  <section id="doctors" class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Mutaxassis shifokorlar</h2>
+        <div class="filter-btns">
+          <button class="filter-btn active" data-filter="all">Barchasi</button>
+          <button class="filter-btn" data-filter="Terapevt">Terapevt</button>
+          <button class="filter-btn" data-filter="Kardiolog">Kardiolog</button>
+          <button class="filter-btn" data-filter="Stomatolog">Stomatolog</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="doctors-list">
+        <div class="doctor-card" data-specialty="Terapevt">
+          <div class="avatar">AK</div>
+          <h3>Dr. Aziz Karimov</h3>
+          <p class="specialty">Oliy toifali Terapevt</p>
+          <p class="exp">Tajriba: 12 yil • Ish vaqti: 09:00 - 17:00</p>
+          <button class="btn btn-sm select-doc" data-doc="Dr. Aziz Karimov (Terapevt)">Qabulga tanlash</button>
+        </div>
+
+        <div class="doctor-card" data-specialty="Kardiolog">
+          <div class="avatar">MN</div>
+          <h3>Dr. Malika Norova</h3>
+          <p class="specialty">Kardiolog-diagnost</p>
+          <p class="exp">Tajriba: 9 yil • Ish vaqti: 10:00 - 18:00</p>
+          <button class="btn btn-sm select-doc" data-doc="Dr. Malika Norova (Kardiolog)">Qabulga tanlash</button>
+        </div>
+
+        <div class="doctor-card" data-specialty="Stomatolog">
+          <div class="avatar">SR</div>
+          <h3>Dr. Sardor Rahimov</h3>
+          <p class="specialty">Stomatolog-ortoped</p>
+          <p class="exp">Tajriba: 8 yil • Ish vaqti: 09:00 - 16:00</p>
+          <button class="btn btn-sm select-doc" data-doc="Dr. Sardor Rahimov (Stomatolog)">Qabulga tanlash</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qabulga yozilish va Navbatlar -->
+  <section id="booking" class="section">
+    <div class="container booking-grid">
+      <div class="form-box">
+        <h2>Onlayn qabulga yozilish</h2>
+        <p class="sub">Ma'lumotlarni to‘ldiring, navbatingiz darhol tizimda ro‘yxatga olinadi.</p>
+
+        <form id="appointment-form">
+          <div class="form-group">
+            <label for="patient-name">Bemor ismi va familiyasi</label>
+            <input type="text" id="patient-name" placeholder="Masalan: Jasur Aliyev" required />
+          </div>
+
+          <div class="form-group">
+            <label for="patient-phone">Telefon raqam</label>
+            <input type="tel" id="patient-phone" placeholder="+998 90 123 45 67" required />
+          </div>
+
+          <div class="form-group">
+            <label for="doctor-select">Shifokor yoki bo‘lim</label>
+            <select id="doctor-select" required>
+              <option value="">Shifokorni tanlang...</option>
+              <option value="Dr. Aziz Karimov (Terapevt)">Dr. Aziz Karimov — Terapevt</option>
+              <option value="Dr. Malika Norova (Kardiolog)">Dr. Malika Norova — Kardiolog</option>
+              <option value="Dr. Sardor Rahimov (Stomatolog)">Dr. Sardor Rahimov — Stomatolog</option>
+              <option value="UZI / Laboratoriya">UZI / Laboratoriya tekshiruvi</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="visit-date">Sana</label>
+              <input type="date" id="visit-date" required />
+            </div>
+            <div class="form-group">
+              <label for="visit-time">Vaqt</label>
+              <select id="visit-time" required>
+                <option value="09:30">09:30</option>
+                <option value="11:00">11:00</option>
+                <option value="14:00">14:00</option>
+                <option value="16:30">16:30</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">Navbatni tasdiqlash</button>
+        </form>
+      </div>
+
+      <!-- Saqlangan navbatlar ro'yxati -->
+      <div id="my-appointments" class="appointments-box">
+        <h2>Sizning navbatlaringiz</h2>
+        <p class="sub">Band qilingan qabullar ro‘yxati:</p>
+        <div id="appointments-list" class="appointments-list">
+          <p class="empty-msg">Hozircha faol navbatlar yo‘q.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 YuMD Med Clinic (xstudy-med-clinic). O‘quv loyihasi.</p>
+      <p>Manzil: Toshkent sh. • Tel: +998 71 200-00-00</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

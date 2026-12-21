@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YuMD Med — Admin Panel</title>
+  <style>
+    :root {
+      --primary: #0d9488;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    /* Login oynasi */
+    .login-box {
+      max-width: 380px;
+      margin: 5rem auto;
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .login-box h2 { margin-bottom: 0.5rem; }
+    .login-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .btn {
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    /* Dashboard */
+    .hidden { display: none; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat {
+      background: var(--card);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .stat span { color: var(--muted); font-size: 0.85rem; }
+    .stat h3 { font-size: 1.6rem; color: var(--primary); margin-top: 0.25rem; }
+
+    .table-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { background: #f1f5f9; font-weight: 600; color: var(--muted); }
+    .btn-del {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Parol kiritish qismi -->
+    <div id="login-section" class="login-box">
+      <h2>YuMD Med Admin</h2>
+      <p>Boshqaruv paneliga kirish uchun maxfiy parolni kiriting</p>
+      <form id="login-form">
+        <input type="password" id="admin-pass" placeholder="Parol (Standart: yumd2026)" required />
+        <button type="submit" class="btn btn-primary">Kirish</button>
+      </form>
+    </div>
+
+    <!-- Asosiy boshqaruv paneli -->
+    <div id="dashboard-section" class="hidden">
+      <div class="topbar">
+        <div>
+          <h2>Klinika Boshqaruv Paneli</h2>
+          <p style="color: var(--muted); font-size: 0.9rem;">Barcha onlayn navbatlar nazorati</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <a href="/" class="btn btn-outline">← Saytga qaytish</a>
+          <button onclick="logout()" class="btn btn-outline">Chiqish</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span>Jami faol navbatlar</span>
+          <h3 id="total-count">0</h3>
+        </div>
+        <div class="stat">
+          <span>Bugungi sana</span>
+          <h3 id="today-date" style="font-size: 1.2rem; padding-top: 0.35rem;">-</h3>
+        </div>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>#ID</th>
+              <th>Bemor ismi</th>
+              <th>Telefon</th>
+              <th>Shifokor / Bo‘lim</th>
+              <th>Sana va Vaqt</th>
+              <th>Amal</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginSection = document.getElementById("login-section");
+    const dashboardSection = document.getElementById("dashboard-section");
+    let adminToken = sessionStorage.getItem("yumd_admin_token") || "";
+
+    document.getElementById("today-date").textContent = new Date().toISOString().split("T")[0];
+
+    if (adminToken) {
+      showDashboard();
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const password = document.getElementById("admin-pass").value;
+
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+
+      if (res.ok) {
+        adminToken = password;
+        sessionStorage.setItem("yumd_admin_token", adminToken);
+        showDashboard();
+      } else {
+        alert("Parol noto‘g‘ri! Qayta urinib ko‘ring.");
+      }
+    });
+
+    async function showDashboard() {
+      loginSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+      await loadAdminData();
+    }
+
+    async function loadAdminData() {
+      const res = await fetch("/api/appointments");
+      const data = await res.json();
+
+      document.getElementById("total-count").textContent = data.length;
+      const tbody = document.getElementById("admin-table-body");
+
+      if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">Hozircha navbatlar mavjud emas.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data
+        .map(
+          (item) => `
+          <tr>
+            <td>#${item.id}</td>
+            <td><strong>${item.name}</strong></td>
+            <td>${item.phone}</td>
+            <td>${item.doctor}</td>
+            <td>${item.visit_date} • ${item.visit_time}</td>
+            <td><button class="btn-del" onclick="removeRecord(${item.id})">Yakunlash / O‘chirish</button></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    window.removeRecord = async function (id) {
+      if (!confirm("Ushbu navbatni ro‘yxatdan o‘chirishni tasdiqlaysizmi?")) return;
+      await fetch(`/api/appointments/${id}`, {
+        method: "DELETE",
+        headers: { "X-Admin-Password": adminToken },
+      });
+      await loadAdminData();
+    };
+
+    window.logout = function () {
+      sessionStorage.removeItem("yumd_admin_token");
+      location.reload();
+    };
+  </script>
+</body>
+</html>
