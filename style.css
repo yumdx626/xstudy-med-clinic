@@ -41,7 +41,11 @@ body {
   color: var(--text);
 }
 .logo span { color: var(--primary); }
-.nav-links { display: flex; gap: 1.5rem; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
 .nav-links a {
   text-decoration: none;
   color: var(--muted);
@@ -50,6 +54,22 @@ body {
   transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--primary); }
+
+/* Muallif CV tugmasi (Navbar) */
+.cv-nav-btn {
+  background: #f0fdfa;
+  color: var(--primary-dark) !important;
+  border: 1px solid #ccfbf1;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  font-weight: 600 !important;
+  transition: all 0.2s;
+}
+.cv-nav-btn:hover {
+  background: var(--primary);
+  color: #ffffff !important;
+  border-color: var(--primary);
+}
 
 /* Buttons */
 .btn {
