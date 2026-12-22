@@ -5,6 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YuMD Med — Zamonaviy Tibbiyot Klinikasi</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* xmegmed Integratsiya Uslublari */
+    .xmeg-btn {
+      background: linear-gradient(135deg, #4f46e5, #10b981) !important;
+      color: #ffffff !important;
+      border: none !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .xmeg-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.45);
+    }
+    .doc-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .xmeg-doc-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background-color: #eef2ff;
+      color: #4f46e5;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #c7d2fe;
+      transition: background 0.2s ease;
+    }
+    .xmeg-doc-link:hover {
+      background-color: #e0e7ff;
+    }
+    .xmeg-floating-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #4f46e5, #10b981);
+      color: #ffffff;
+      padding: 13px 20px;
+      border-radius: 9999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.5);
+      transition: transform 0.2s ease;
+    }
+    .xmeg-floating-widget:hover {
+      transform: scale(1.04);
+    }
+    .xmeg-live-dot {
+      width: 9px;
+      height: 9px;
+      background: #a7f3d0;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #a7f3d0;
+    }
+  </style>
 </head>
 <body>
   <!-- Navigatsiya -->
@@ -16,6 +85,7 @@
         <a href="#doctors">Shifokorlar</a>
         <a href="#booking">Qabulga yozilish</a>
         <a href="#my-appointments">Navbatlarim (<span id="nav-count">0</span>)</a>
+        <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-btn" style="padding: 6px 14px; border-radius: 8px; font-size: 13px;">💬 xmegmed Chat</a>
         <a href="#" target="_blank" class="cv-nav-btn cv-dynamic-link">Muallif CV ↗</a>
       </nav>
     </div>
@@ -28,10 +98,11 @@
         <span class="tag">24/7 Tibbiy yordam va diagnostika</span>
         <h1>Sog‘lig‘ingizni tajribali mutaxassislarga ishoning.</h1>
         <p>
-          Zamonaviy uskunalar, aniq tashxis va navbatlarsiz onlayn qabul tizimi. O‘zingizga qulay vaqtni hoziroq band qiling.
+          Zamonaviy uskunalar, aniq tashxis va navbatlarsiz onlayn qabul tizimi. O‘zingizga qulay vaqtni hoziroq band qiling yoki <b>xmegmed</b> orqali shifokor bilan bog‘laning.
         </p>
         <div class="hero-btns">
           <a href="#booking" class="btn btn-primary">Qabulga yozilish</a>
+          <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="btn xmeg-btn">💬 Onlayn konsultatsiya (xmegmed)</a>
           <a href="#services" class="btn btn-outline">Xizmatlarni ko‘rish</a>
           <a href="#" target="_blank" class="btn btn-outline cv-dynamic-link">📄 Muallif CV</a>
         </div>
@@ -124,7 +195,10 @@
           <h3>Dr. Aziz Karimov</h3>
           <p class="specialty">Oliy toifali Terapevt</p>
           <p class="exp">Tajriba: 12 yil • Ish vaqti: 09:00 - 17:00</p>
-          <button class="btn btn-sm select-doc" data-doc="Dr. Aziz Karimov (Terapevt)">Qabulga tanlash</button>
+          <div class="doc-actions">
+            <button class="btn btn-sm select-doc" data-doc="Dr. Aziz Karimov (Terapevt)">Qabulga tanlash</button>
+            <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link">💬 xmegmed orqali yozish</a>
+          </div>
         </div>
 
         <div class="doctor-card" data-specialty="Kardiolog">
@@ -132,7 +206,10 @@
           <h3>Dr. Malika Norova</h3>
           <p class="specialty">Kardiolog-diagnost</p>
           <p class="exp">Tajriba: 9 yil • Ish vaqti: 10:00 - 18:00</p>
-          <button class="btn btn-sm select-doc" data-doc="Dr. Malika Norova (Kardiolog)">Qabulga tanlash</button>
+          <div class="doc-actions">
+            <button class="btn btn-sm select-doc" data-doc="Dr. Malika Norova (Kardiolog)">Qabulga tanlash</button>
+            <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link">💬 xmegmed orqali yozish</a>
+          </div>
         </div>
 
         <div class="doctor-card" data-specialty="Stomatolog">
@@ -140,7 +217,10 @@
           <h3>Dr. Sardor Rahimov</h3>
           <p class="specialty">Stomatolog-ortoped</p>
           <p class="exp">Tajriba: 8 yil • Ish vaqti: 09:00 - 16:00</p>
-          <button class="btn btn-sm select-doc" data-doc="Dr. Sardor Rahimov (Stomatolog)">Qabulga tanlash</button>
+          <div class="doc-actions">
+            <button class="btn btn-sm select-doc" data-doc="Dr. Sardor Rahimov (Stomatolog)">Qabulga tanlash</button>
+            <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link">💬 xmegmed orqali yozish</a>
+          </div>
         </div>
       </div>
     </div>
@@ -202,13 +282,23 @@
         <div id="appointments-list" class="appointments-list">
           <p class="empty-msg">Hozircha faol navbatlar yo‘q.</p>
         </div>
+        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+          <p style="font-size: 13px; color: #64748b; margin-bottom: 10px;">Analiz natijalari yoki shifokor retseptini onlayn olish uchun:</p>
+          <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link" style="width: 100%; padding: 10px;">💬 xmegmed shaxsiy kabinetga o‘tish</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Suzuvchi xmegmed Real-Time Chat Vidjeti -->
+  <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-floating-widget">
+    <span class="xmeg-live-dot"></span>
+    <span>xmegmed • Shifokor chati</span>
+  </a>
+
   <footer class="footer">
     <div class="container footer-content">
-      <p>© 2026 YuMD Med Clinic (xstudy-med-clinic). O‘quv loyihasi.</p>
+      <p>© 2026 YuMD Med Clinic (xstudy-med-clinic) & <a href="https://xmegmed.vercel.app" target="_blank" style="color: #4f46e5; font-weight: 600; text-decoration: none;">xmegmed</a>.</p>
       <p>
         Ishlab chiquvchi: <a href="#" target="_blank" class="cv-dynamic-link" style="color: var(--primary); font-weight: 600; text-decoration: none;">YuMD (Veb-CV) ↗</a>
       </p>
