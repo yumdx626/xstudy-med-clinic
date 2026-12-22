@@ -6,7 +6,6 @@
   <title>YuMD Med — Zamonaviy Tibbiyot Klinikasi</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* xmegmed Integratsiya Uslublari */
     .xmeg-btn {
       background: linear-gradient(135deg, #4f46e5, #10b981) !important;
       color: #ffffff !important;
@@ -44,6 +43,23 @@
     }
     .xmeg-doc-link:hover {
       background-color: #e0e7ff;
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .status-in { background: #dcfce7; color: #166534; }
+    .status-break { background: #fef3c7; color: #92400e; }
+    .status-out { background: #fee2e2; color: #991b1b; }
+    .btn-disabled {
+      background-color: #cbd5e1 !important;
+      color: #64748b !important;
+      cursor: not-allowed !important;
+      pointer-events: none;
     }
     .xmeg-floating-widget {
       position: fixed;
@@ -176,12 +192,12 @@
     </div>
   </section>
 
-  <!-- Shifokorlar -->
+  <!-- Shifokorlar (Admin Panel bilan jonli bog'langan) -->
   <section id="doctors" class="section bg-light">
     <div class="container">
       <div class="section-header">
         <h2>Mutaxassis shifokorlar</h2>
-        <div class="filter-btns">
+        <div class="filter-btns" id="doctor-filters">
           <button class="filter-btn active" data-filter="all">Barchasi</button>
           <button class="filter-btn" data-filter="Terapevt">Terapevt</button>
           <button class="filter-btn" data-filter="Kardiolog">Kardiolog</button>
@@ -189,40 +205,8 @@
         </div>
       </div>
 
-      <div class="grid-3" id="doctors-list">
-        <div class="doctor-card" data-specialty="Terapevt">
-          <div class="avatar">AK</div>
-          <h3>Dr. Aziz Karimov</h3>
-          <p class="specialty">Oliy toifali Terapevt</p>
-          <p class="exp">Tajriba: 12 yil • Ish vaqti: 09:00 - 17:00</p>
-          <div class="doc-actions">
-            <button class="btn btn-sm select-doc" data-doc="Dr. Aziz Karimov (Terapevt)">Qabulga tanlash</button>
-            <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link">💬 xmegmed orqali yozish</a>
-          </div>
-        </div>
-
-        <div class="doctor-card" data-specialty="Kardiolog">
-          <div class="avatar">MN</div>
-          <h3>Dr. Malika Norova</h3>
-          <p class="specialty">Kardiolog-diagnost</p>
-          <p class="exp">Tajriba: 9 yil • Ish vaqti: 10:00 - 18:00</p>
-          <div class="doc-actions">
-            <button class="btn btn-sm select-doc" data-doc="Dr. Malika Norova (Kardiolog)">Qabulga tanlash</button>
-            <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link">💬 xmegmed orqali yozish</a>
-          </div>
-        </div>
-
-        <div class="doctor-card" data-specialty="Stomatolog">
-          <div class="avatar">SR</div>
-          <h3>Dr. Sardor Rahimov</h3>
-          <p class="specialty">Stomatolog-ortoped</p>
-          <p class="exp">Tajriba: 8 yil • Ish vaqti: 09:00 - 16:00</p>
-          <div class="doc-actions">
-            <button class="btn btn-sm select-doc" data-doc="Dr. Sardor Rahimov (Stomatolog)">Qabulga tanlash</button>
-            <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link">💬 xmegmed orqali yozish</a>
-          </div>
-        </div>
-      </div>
+      <!-- JS orqali Admin Panel ma'lumotlari asosida avtomatik to'ldiriladi -->
+      <div class="grid-3" id="doctors-list"></div>
     </div>
   </section>
 
@@ -247,11 +231,7 @@
           <div class="form-group">
             <label for="doctor-select">Shifokor yoki bo‘lim</label>
             <select id="doctor-select" required>
-              <option value="">Shifokorni tanlang...</option>
-              <option value="Dr. Aziz Karimov (Terapevt)">Dr. Aziz Karimov — Terapevt</option>
-              <option value="Dr. Malika Norova (Kardiolog)">Dr. Malika Norova — Kardiolog</option>
-              <option value="Dr. Sardor Rahimov (Stomatolog)">Dr. Sardor Rahimov — Stomatolog</option>
-              <option value="UZI / Laboratoriya">UZI / Laboratoriya tekshiruvi</option>
+              <!-- JS orqali faol shifokorlar bilan to'ldiriladi -->
             </select>
           </div>
 
@@ -298,9 +278,10 @@
 
   <footer class="footer">
     <div class="container footer-content">
-      <p>© 2026 YuMD Med Clinic (xstudy-med-clinic) & <a href="https://xmegmed.vercel.app" target="_blank" style="color: #4f46e5; font-weight: 600; text-decoration: none;">xmegmed</a>.</p>
+      <p>© 2026 YuMD Med Clinic & <a href="https://xmegmed.vercel.app" target="_blank" style="color: #4f46e5; font-weight: 600; text-decoration: none;">xmegmed</a>.</p>
       <p>
         Ishlab chiquvchi: <a href="#" target="_blank" class="cv-dynamic-link" style="color: var(--primary); font-weight: 600; text-decoration: none;">YuMD (Veb-CV) ↗</a>
+        <a href="admin.html" style="color: #64748b; font-size: 13px; text-decoration: none; margin-left: 14px;">🔒 Admin Panel</a>
       </p>
     </div>
   </footer>
