@@ -3,26 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YuMD Med — Administrator Paneli</title>
+  <title>YuMD Med v2.0 — Administrator Paneli</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-  </style>
+  <style>body { font-family: 'Inter', sans-serif; }</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
-
-  <!-- ADMIN LOGIN EKRANI -->
+  <!-- LOGIN -->
   <div id="adminLogin" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-indigo-950/30 to-slate-950">
     <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl">
-      <div class="flex items-center gap-2.5 mb-5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center font-bold text-white">+</div>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center font-bold text-white text-xl">+</div>
         <div>
           <h1 class="font-bold text-lg leading-tight">YuMD Med Admin</h1>
-          <p class="text-xs text-slate-400">Klinika boshqaruv tizimi</p>
+          <p class="text-xs text-slate-400">Bulutli boshqaruv tizimi v2.0</p>
         </div>
       </div>
-
       <form id="loginForm" class="space-y-4">
         <div>
           <label class="block text-xs text-slate-400 mb-1">Admin parol (standart: <code class="text-emerald-400">admin123</code>)</label>
@@ -37,40 +33,31 @@
     </div>
   </div>
 
-  <!-- ASOSIY ADMIN PANEL -->
+  <!-- DASHBOARD -->
   <div id="adminDashboard" class="hidden max-w-7xl mx-auto p-4 md:p-6 space-y-6">
-    
-    <!-- Yuqori Header -->
-    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center font-bold text-white">+</div>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center font-bold text-white text-xl">+</div>
         <div>
           <h1 class="font-bold text-lg">YuMD Med — Boshqaruv Markazi</h1>
-          <p class="text-xs text-slate-400">Shifokorlar davomati va jonli navbatlar nazorati</p>
+          <p class="text-xs text-emerald-400">● Firebase Firestore Jonli Sinxron</p>
         </div>
       </div>
-
       <div class="flex items-center gap-2.5">
-        <a href="https://xmegmed.vercel.app" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-600/30 transition">
-          💬 xmegmed Chat
-        </a>
-        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-medium hover:bg-slate-700 transition">
-          Saytga o‘tish ↗
-        </a>
-        <button id="adminLogoutBtn" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/30 text-xs font-medium hover:bg-rose-500/20 transition cursor-pointer">
-          Chiqish
-        </button>
+        <a href="https://xmegmed.vercel.app" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-600/30 transition">💬 xmegmed</a>
+        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-medium hover:bg-slate-700 transition">Saytga o‘tish ↗</a>
+        <button id="adminLogoutBtn" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/30 text-xs font-medium cursor-pointer">Chiqish</button>
       </div>
     </header>
 
-    <!-- Statistika Kartochkalari -->
+    <!-- Statistika -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
         <p class="text-xs text-slate-400">Ishdagi shifokorlar</p>
         <h3 id="statActiveDocs" class="text-2xl font-bold text-emerald-400 mt-1">0 / 0</h3>
       </div>
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-        <p class="text-xs text-slate-400">Navbat kutayotganlar</p>
+        <p class="text-xs text-slate-400">Navbat kutmoqda</p>
         <h3 id="statWaiting" class="text-2xl font-bold text-amber-400 mt-1">0</h3>
       </div>
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
@@ -78,37 +65,31 @@
         <h3 id="statInProgress" class="text-2xl font-bold text-indigo-400 mt-1">0</h3>
       </div>
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-        <p class="text-xs text-slate-400">Yakunlangan qabullar</p>
+        <p class="text-xs text-slate-400">Yakunlangan</p>
         <h3 id="statCompleted" class="text-2xl font-bold text-slate-200 mt-1">0</h3>
       </div>
     </div>
 
-    <!-- ASOSIY 2 USTUNLI GRID -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      
-      <!-- 1. SHIFOKORLAR KIRIB-CHIQISH NAZORATI -->
+      <!-- Shifokorlar -->
       <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="font-bold text-base">Shifokorlar kirish-chiqishi</h2>
-            <p class="text-xs text-slate-400">Shifokorning ish holatini 1 klikda belgilang</p>
+            <h2 class="font-bold text-base">Shifokorlar nazorati</h2>
+            <p class="text-xs text-slate-400">Holatni 1 klikda o‘zgartiring</p>
           </div>
-          <button onclick="openAddDocModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition cursor-pointer">
-            + Shifokor
-          </button>
+          <button onclick="openAddDocModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer">+ Shifokor</button>
         </div>
-
         <div id="doctorsAdminList" class="space-y-3 flex-1"></div>
       </section>
 
-      <!-- 2. OCHERED (NAVBATLAR) NAZORATI -->
+      <!-- Navbatlar -->
       <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <h2 class="font-bold text-base">Jonli navbatlar (Ochered)</h2>
-            <p class="text-xs text-slate-400">Bemorlarni qabulga chaqirish va navbatni boshqarish</p>
+            <p class="text-xs text-slate-400">Bemorlarni qabulga chaqirish</p>
           </div>
-
           <div class="flex gap-1.5 text-xs">
             <button onclick="setQueueFilter('all')" id="qFilter-all" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium">Barchasi</button>
             <button onclick="setQueueFilter('waiting')" id="qFilter-waiting" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300">Kutmoqda</button>
@@ -116,231 +97,202 @@
             <button onclick="setQueueFilter('completed')" id="qFilter-completed" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300">Tugagan</button>
           </div>
         </div>
-
+        <input id="queueSearchInput" type="text" placeholder="Bemor ismi, telefon yoki shifokor qidirish..." class="w-full mb-3 bg-slate-800 text-xs px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500">
         <div id="queueAdminList" class="space-y-3 flex-1 overflow-y-auto max-h-[600px]"></div>
       </section>
-
     </div>
   </div>
 
-  <!-- Yangi shifokor qo'shish modali -->
+  <!-- Add Doctor Modal -->
   <div id="addDocModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6">
-      <h3 class="font-bold text-base mb-4">Yangi shifokor qo‘shish</h3>
-      <div class="space-y-3">
-        <input id="newDocName" type="text" placeholder="F.I.SH (Masalan: Dr. Olimjon Tursunov)" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
-        <input id="newDocSpec" type="text" placeholder="Mutaxassisligi (Masalan: Nevrolog)" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
-        <input id="newDocRoom" type="text" placeholder="Xona raqami (Masalan: 104-xona)" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="closeAddDocModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs">Bekor qilish</button>
-          <button onclick="saveNewDoctor()" class="px-4 py-2 rounded-xl bg-indigo-600 text-xs font-semibold text-white">Saqlash</button>
-        </div>
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+      <h3 class="font-bold text-base">Yangi shifokor qo‘shish</h3>
+      <input id="newDocName" type="text" placeholder="F.I.SH (Masalan: Dr. Olimjon Tursunov)" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
+      <input id="newDocSpec" type="text" placeholder="Mutaxassisligi (Masalan: Nevrolog)" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
+      <input id="newDocRoom" type="text" placeholder="Xona raqami (Masalan: 104-xona)" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeAddDocModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs cursor-pointer">Bekor qilish</button>
+        <button onclick="saveNewDoctor()" class="px-4 py-2 rounded-xl bg-indigo-600 text-xs font-semibold text-white cursor-pointer">Saqlash</button>
       </div>
     </div>
   </div>
 
-  <script>
-    const defaultDoctors = [
-      { id: 'doc1', name: 'Dr. Aziz Karimov', specialty: 'Terapevt', room: '101-xona', status: 'in', lastAction: '08:55 da keldi' },
-      { id: 'doc2', name: 'Dr. Malika Norova', specialty: 'Kardiolog', room: '102-xona', status: 'in', lastAction: '09:45 da keldi' },
-      { id: 'doc3', name: 'Dr. Sardor Rahimov', specialty: 'Stomatolog', room: '203-xona', status: 'break', lastAction: '13:00 tanaffus' }
-    ];
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    let doctors = JSON.parse(localStorage.getItem('yumd_doctors')) || defaultDoctors;
-    let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+    const firebaseConfig = {
+      apiKey: "AIzaSyD7E_7QcVBGaJ8AZTV24JhbRoQn9mWfrbo",
+      authDomain: "xmegmed.firebaseapp.com",
+      projectId: "xmegmed",
+      storageBucket: "xmegmed.firebasestorage.app",
+      messagingSenderId: "861806316882",
+      appId: "1:861806316882:web:50c26302277600f8597e8b",
+      measurementId: "G-VPKNJ1NGER"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let doctors = [];
+    let appointments = [];
     let currentQueueFilter = 'all';
+    let queueSearch = '';
 
     const adminLogin = document.getElementById('adminLogin');
     const adminDashboard = document.getElementById('adminDashboard');
 
-    if (sessionStorage.getItem('yumd_admin_auth') === 'true') {
-      showDashboard();
-    }
-
+    if (sessionStorage.getItem('yumd_admin_auth') === 'true') showDashboard();
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const pass = document.getElementById('adminPassInput').value;
-      if (pass === 'admin123') {
+      if (document.getElementById('adminPassInput').value === 'admin123') {
         sessionStorage.setItem('yumd_admin_auth', 'true');
         showDashboard();
-      } else {
-        alert('Parol noto‘g‘ri! Standart parol: admin123');
-      }
+      } else alert('Parol noto‘g‘ri! Standart: admin123');
     });
-
     document.getElementById('adminLogoutBtn').onclick = () => {
       sessionStorage.removeItem('yumd_admin_auth');
       location.reload();
     };
+    document.getElementById('queueSearchInput').addEventListener('input', (e) => {
+      queueSearch = e.target.value.toLowerCase();
+      renderQueue();
+    });
 
     function showDashboard() {
       adminLogin.classList.add('hidden');
       adminDashboard.classList.remove('hidden');
-      renderAll();
+      onSnapshot(query(collection(db, "clinic_doctors"), orderBy("order", "asc")), (snap) => {
+        doctors = [];
+        snap.forEach(d => doctors.push({ id: d.id, ...d.data() }));
+        renderDoctors();
+        updateStats();
+      });
+      onSnapshot(query(collection(db, "clinic_appointments"), orderBy("createdAt", "asc")), (snap) => {
+        appointments = [];
+        snap.forEach(d => appointments.push({ id: d.id, ...d.data() }));
+        renderQueue();
+        updateStats();
+      });
     }
 
-    window.setDoctorStatus = (id, newStatus) => {
+    window.setDoctorStatus = async (id, newStatus) => {
       const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const labels = {
-        in: `${now} da ishga kirdi`,
-        break: `${now} da tanaffusga chiqdi`,
-        out: `${now} da ishdan ketdi`
-      };
-      doctors = doctors.map(d => d.id === id ? { ...d, status: newStatus, lastAction: labels[newStatus] } : d);
-      localStorage.setItem('yumd_doctors', JSON.stringify(doctors));
-      renderAll();
+      const labels = { in: `${now} da ishga kirdi`, break: `${now} da tanaffusda`, out: `${now} da ketdi` };
+      await updateDoc(doc(db, "clinic_doctors", id), { status: newStatus, lastAction: labels[newStatus] });
+    };
+
+    window.deleteDoctor = async (id) => {
+      if (confirm('Shifokorni o‘chirishni tasdiqlaysizmi?')) await deleteDoc(doc(db, "clinic_doctors", id));
     };
 
     function renderDoctors() {
       const container = document.getElementById('doctorsAdminList');
-      container.innerHTML = '';
-
       const statusStyles = {
-        in: { badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', text: '🟢 Ishda (Kabinetda)' },
+        in: { badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', text: '🟢 Ishda' },
         break: { badge: 'bg-amber-500/20 text-amber-300 border-amber-500/30', text: '🟡 Tanaffusda' },
-        out: { badge: 'bg-rose-500/20 text-rose-300 border-rose-500/30', text: '🔴 Ishdan ketgan' }
+        out: { badge: 'bg-rose-500/20 text-rose-300 border-rose-500/30', text: '🔴 Ketgan' }
       };
-
-      doctors.forEach(doc => {
-        const st = statusStyles[doc.status] || statusStyles.out;
-        container.innerHTML += `
-          <div class="p-4 rounded-2xl bg-slate-800/50 border border-slate-700/60 space-y-3">
+      container.innerHTML = doctors.map(d => {
+        const st = statusStyles[d.status] || statusStyles.out;
+        return `
+          <div class="p-4 rounded-2xl bg-slate-800/50 border border-slate-700/60 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h3 class="font-semibold text-sm text-white">${doc.name}</h3>
-                <p class="text-xs text-slate-400">${doc.specialty} • <span class="text-indigo-300">${doc.room}</span></p>
+                <h3 class="font-semibold text-sm text-white">${d.name}</h3>
+                <p class="text-xs text-slate-400">${d.specialty} • <span class="text-indigo-300">${d.room || 'Klinika'}</span></p>
               </div>
-              <span class="text-[11px] font-medium px-2.5 py-1 rounded-full border ${st.badge}">${st.text}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${st.badge}">${st.text}</span>
+                <button onclick="deleteDoctor('${d.id}')" class="text-rose-400 hover:text-rose-300 text-xs px-1 cursor-pointer" title="O'chirish">✕</button>
+              </div>
             </div>
-            
-            <p class="text-[11px] text-slate-400">Oxirgi harakat: <strong class="text-slate-200">${doc.lastAction}</strong></p>
-
-            <div class="grid grid-cols-3 gap-2 pt-1">
-              <button onclick="setDoctorStatus('${doc.id}', 'in')" class="py-1.5 rounded-lg text-xs font-medium bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
-                Kirish (Ishda)
-              </button>
-              <button onclick="setDoctorStatus('${doc.id}', 'break')" class="py-1.5 rounded-lg text-xs font-medium bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/30 transition cursor-pointer">
-                Tanaffus
-              </button>
-              <button onclick="setDoctorStatus('${doc.id}', 'out')" class="py-1.5 rounded-lg text-xs font-medium bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 transition cursor-pointer">
-                Chiqish (Ketdi)
-              </button>
+            <p class="text-[11px] text-slate-400">Oxirgi harakat: <strong class="text-slate-200">${d.lastAction || '-'}</strong></p>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setDoctorStatus('${d.id}','in')" class="py-1.5 rounded-lg text-xs font-medium bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 cursor-pointer">Ishda</button>
+              <button onclick="setDoctorStatus('${d.id}','break')" class="py-1.5 rounded-lg text-xs font-medium bg-amber-600/20 text-amber-300 border border-amber-500/30 cursor-pointer">Tanaffus</button>
+              <button onclick="setDoctorStatus('${d.id}','out')" class="py-1.5 rounded-lg text-xs font-medium bg-rose-600/20 text-rose-300 border border-rose-500/30 cursor-pointer">Ketdi</button>
             </div>
-          </div>
-        `;
-      });
+          </div>`;
+      }).join('');
     }
 
     window.setQueueFilter = (filter) => {
       currentQueueFilter = filter;
       ['all', 'waiting', 'in_progress', 'completed'].forEach(f => {
-        const btn = document.getElementById(`qFilter-${f}`);
-        btn.className = f === filter
+        document.getElementById(`qFilter-${f}`).className = f === filter
           ? "px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium"
-          : "px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700";
+          : "px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300";
       });
       renderQueue();
     };
 
-    window.updateAppointmentStatus = (index, status) => {
-      appointments[index].status = status;
-      localStorage.setItem('appointments', JSON.stringify(appointments));
-      renderAll();
+    window.updateAppointmentStatus = async (id, status) => {
+      await updateDoc(doc(db, "clinic_appointments", id), { status });
     };
-
-    window.deleteAppointment = (index) => {
-      if (confirm('Ushbu navbatni ro‘yxatdan o‘chirasizmi?')) {
-        appointments.splice(index, 1);
-        localStorage.setItem('appointments', JSON.stringify(appointments));
-        renderAll();
-      }
+    window.deleteAppointment = async (id) => {
+      if (confirm('Navbatni o‘chirasizmi?')) await deleteDoc(doc(db, "clinic_appointments", id));
     };
 
     function renderQueue() {
       const container = document.getElementById('queueAdminList');
-      container.innerHTML = '';
-
-      appointments = appointments.map(a => ({ status: 'waiting', ...a }));
-
-      const filtered = appointments.map((item, idx) => ({ ...item, originalIndex: idx }))
-        .filter(item => currentQueueFilter === 'all' || item.status === currentQueueFilter);
-
+      const filtered = appointments.map((a, idx) => ({ status: 'waiting', ...a, num: idx + 1 })).filter(a => {
+        const matchStatus = currentQueueFilter === 'all' || a.status === currentQueueFilter;
+        const matchText = !queueSearch || a.name.toLowerCase().includes(queueSearch) || a.doctor.toLowerCase().includes(queueSearch) || a.phone.toLowerCase().includes(queueSearch);
+        return matchStatus && matchText;
+      });
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-12 text-slate-500 text-sm">Ushbu bo‘limda navbatlar mavjud emas.</div>`;
+        container.innerHTML = '<div class="text-center py-10 text-slate-500 text-sm">Navbatlar topilmadi.</div>';
         return;
       }
-
       const qBadges = {
         waiting: '<span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">⏳ Kutmoqda</span>',
         in_progress: '<span class="text-[11px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">🔵 Qabulda</span>',
         completed: '<span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">✅ Yakunlandi</span>'
       };
-
-      filtered.forEach((app) => {
-        container.innerHTML += `
-          <div class="p-4 rounded-2xl bg-slate-800/50 border border-slate-700/60 flex flex-wrap items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-700 text-white">#${app.originalIndex + 1}</span>
-                <h4 class="font-semibold text-sm text-white">${app.name || app.patientName}</h4>
-                ${qBadges[app.status]}
-              </div>
-              <p class="text-xs text-indigo-300 font-medium">${app.doctor}</p>
-              <p class="text-xs text-slate-400">📞 ${app.phone} • 📅 ${app.date} | ⏰ ${app.time}</p>
-            </div>
-
+      container.innerHTML = filtered.map(a => `
+        <div class="p-4 rounded-2xl bg-slate-800/50 border border-slate-700/60 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
             <div class="flex items-center gap-2">
-              ${app.status === 'waiting' ? `
-                <button onclick="updateAppointmentStatus(${app.originalIndex}, 'in_progress')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer">
-                  ▶ Qabulga chaqirish
-                </button>` : ''}
-              ${app.status !== 'completed' ? `
-                <button onclick="updateAppointmentStatus(${app.originalIndex}, 'completed')" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold cursor-pointer">
-                  ✓ Yakunlash
-                </button>` : ''}
-              <a href="https://xmegmed.vercel.app" target="_blank" title="xmegmed da yozish" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs text-white">💬</a>
-              <button onclick="deleteAppointment(${app.originalIndex})" title="O'chirish" class="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs cursor-pointer">✕</button>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-700 text-white">#${a.num}</span>
+              <h4 class="font-semibold text-sm text-white">${a.name}</h4>
+              ${qBadges[a.status]}
             </div>
+            <p class="text-xs text-indigo-300 font-medium">${a.doctor}</p>
+            <p class="text-xs text-slate-400">📞 ${a.phone} • 📅 ${a.date} | ⏰ ${a.time}</p>
           </div>
-        `;
-      });
+          <div class="flex items-center gap-2">
+            ${a.status === 'waiting' ? `<button onclick="updateAppointmentStatus('${a.id}','in_progress')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold text-white cursor-pointer">▶ Chaqirish</button>` : ''}
+            ${a.status !== 'completed' ? `<button onclick="updateAppointmentStatus('${a.id}','completed')" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold cursor-pointer">✓ Tugatish</button>` : ''}
+            <a href="https://xmegmed.vercel.app/?doctor=${encodeURIComponent(a.doctor)}&patient=${encodeURIComponent(a.name)}" target="_blank" class="p-2 rounded-lg bg-slate-700 text-xs text-white" title="xmegmed">💬</a>
+            <button onclick="deleteAppointment('${a.id}')" class="p-2 rounded-lg bg-rose-500/10 text-rose-400 text-xs cursor-pointer">✕</button>
+          </div>
+        </div>`).join('');
     }
 
     function updateStats() {
       const inCount = doctors.filter(d => d.status === 'in').length;
       document.getElementById('statActiveDocs').textContent = `${inCount} / ${doctors.length}`;
-
-      const normalized = appointments.map(a => ({ status: 'waiting', ...a }));
-      document.getElementById('statWaiting').textContent = normalized.filter(a => a.status === 'waiting').length;
-      document.getElementById('statInProgress').textContent = normalized.filter(a => a.status === 'in_progress').length;
-      document.getElementById('statCompleted').textContent = normalized.filter(a => a.status === 'completed').length;
-    }
-
-    function renderAll() {
-      renderDoctors();
-      renderQueue();
-      updateStats();
+      const norm = appointments.map(a => ({ status: 'waiting', ...a }));
+      document.getElementById('statWaiting').textContent = norm.filter(a => a.status === 'waiting').length;
+      document.getElementById('statInProgress').textContent = norm.filter(a => a.status === 'in_progress').length;
+      document.getElementById('statCompleted').textContent = norm.filter(a => a.status === 'completed').length;
     }
 
     window.openAddDocModal = () => document.getElementById('addDocModal').classList.remove('hidden');
     window.closeAddDocModal = () => document.getElementById('addDocModal').classList.add('hidden');
-    window.saveNewDoctor = () => {
+    window.saveNewDoctor = async () => {
       const name = document.getElementById('newDocName').value.trim();
       const spec = document.getElementById('newDocSpec').value.trim();
       const room = document.getElementById('newDocRoom').value.trim() || '105-xona';
       if (!name || !spec) return;
-
-      doctors.push({
-        id: 'doc_' + Date.now(),
-        name,
-        specialty: spec,
-        room,
-        status: 'in',
-        lastAction: 'Yangi qo‘shildi (Ishda)'
+      await addDoc(collection(db, "clinic_doctors"), {
+        name, specialty: spec, room, status: 'in', lastAction: 'Yangi qo‘shildi', order: doctors.length + 1
       });
-      localStorage.setItem('yumd_doctors', JSON.stringify(doctors));
+      document.getElementById('newDocName').value = '';
+      document.getElementById('newDocSpec').value = '';
+      document.getElementById('newDocRoom').value = '';
       closeAddDocModal();
-      renderAll();
     };
   </script>
 </body>
