@@ -20,7 +20,7 @@ function getAppointments() {
   return JSON.parse(localStorage.getItem('appointments')) || [];
 }
 
-// 1. Shifokorlar kartochkalarini Admin Panel holatiga qarab chizish
+// 1. Shifokorlar kartochkalarini chizish (Har bir shifokor o'zining shaxsiy xmegmed havolasi bilan)
 function renderPublicDoctors() {
   const doctors = getDoctors();
   const listEl = document.getElementById('doctors-list');
@@ -29,7 +29,6 @@ function renderPublicDoctors() {
 
   if (!listEl) return;
 
-  // Filtr tugmalarini dinamik yangilash (yangi mutaxassislik qo'shilsa ham chiqadi)
   const specialties = ['all', ...new Set(doctors.map(d => d.specialty))];
   if (filtersEl) {
     filtersEl.innerHTML = specialties.map(spec => `
@@ -46,7 +45,6 @@ function renderPublicDoctors() {
     });
   }
 
-  // Kartochkalarni chizish
   const statusMap = {
     in: { cls: 'status-in', text: '🟢 Kabinetda (Qabul ochiq)', canBook: true },
     break: { cls: 'status-break', text: '🟡 Tanaffusda', canBook: true },
@@ -59,6 +57,9 @@ function renderPublicDoctors() {
     const st = statusMap[doc.status] || statusMap.out;
     const initials = doc.name.replace('Dr. ', '').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
     const fullLabel = `${doc.name} (${doc.specialty})`;
+    
+    // Shifokorning shaxsiy xmegmed havolasi (?doc= va ?spec= parametrlari bilan)
+    const xmegUrl = `https://xmegmed.vercel.app/?doc=${encodeURIComponent(doc.name)}&spec=${encodeURIComponent(doc.specialty)}`;
 
     return `
       <div class="doctor-card" data-specialty="${doc.specialty}">
@@ -70,15 +71,14 @@ function renderPublicDoctors() {
           <button class="btn btn-sm select-doc ${!st.canBook ? 'btn-disabled' : ''}" data-doc="${fullLabel}">
             ${st.canBook ? 'Qabulga tanlash' : 'Bugun qabul yopiq'}
           </button>
-          <a href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link">
-            💬 xmegmed orqali yozish
+          <a href="${xmegUrl}" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link">
+            💬 ${doc.name}ga xabar yozish
           </a>
         </div>
       </div>
     `;
   }).join('');
 
-  // "Qabulga tanlash" tugmalari hodisasi
   listEl.querySelectorAll('.select-doc').forEach(btn => {
     btn.addEventListener('click', () => {
       if (selectEl) {
@@ -88,7 +88,6 @@ function renderPublicDoctors() {
     });
   });
 
-  // Qabul formasi ro'yxatini (Select) yangilash
   if (selectEl) {
     const prevVal = selectEl.value;
     selectEl.innerHTML = `<option value="">Shifokorni tanlang...</option>` +
@@ -102,7 +101,6 @@ function renderPublicDoctors() {
   }
 }
 
-// 2. Navbatlarni chizish (Admin paneldagi holat bilan birga)
 function renderAppointments() {
   const appointments = getAppointments();
   const listEl = document.getElementById('appointments-list');
@@ -134,7 +132,6 @@ function renderAppointments() {
   `).join('');
 }
 
-// 3. Yangi navbat qo'shish
 const form = document.getElementById('appointment-form');
 if (form) {
   form.addEventListener('submit', (e) => {
@@ -155,15 +152,12 @@ if (form) {
   });
 }
 
-// 4. Boshqa vkladkada (Admin Panelda) o'zgarish bo'lsa, asosiy sahifani darhol yangilash
 window.addEventListener('storage', (e) => {
   if (e.key === 'yumd_doctors') renderPublicDoctors();
   if (e.key === 'appointments') renderAppointments();
 });
 
-// Sahifa yuklanganda ishga tushirish
 document.addEventListener('DOMContentLoaded', () => {
   renderPublicDoctors();
   renderAppointments();
 });
-
