@@ -2,22 +2,22 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YuMD Med — Administrator Paneli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>YuMD Med v6.0 — Administrator Paneli</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Inter', sans-serif; }</style>
+  <style>body { font-family: 'Inter', sans-serif; overflow-x: hidden; } input, select, textarea { font-size: 16px; }</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
-  <!-- Toast -->
   <div id="adminToastContainer" class="fixed top-5 right-5 z-[100] flex flex-col gap-2"></div>
- 
-  <!-- Login -->
+
   <div id="adminLogin" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-indigo-950/30 to-slate-950">
     <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl">
       <div class="flex items-center gap-3 mb-5">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center font-bold text-white text-xl">+</div>
-        <div><h1 class="font-bold text-lg">YuMD Med Admin</h1><p class="text-xs text-slate-400">Shifokorlar & Navbatlar v4.0</p></div>
+        <div><h1 class="font-bold text-lg">YuMD Med Admin</h1><p class="text-xs text-slate-400">Shifokorlar, Dorixona, E-Rx & Chat v6.0</p></div>
       </div>
       <form id="loginForm" class="space-y-4">
         <div>
@@ -29,45 +29,57 @@
       <a href="index.html" class="block text-center text-xs text-slate-400 hover:text-white mt-4">← Asosiy saytga qaytish</a>
     </div>
   </div>
- 
-  <!-- Dashboard -->
-  <div id="adminDashboard" class="hidden max-w-7xl mx-auto p-4 md:p-6 space-y-6">
+
+  <div id="adminDashboard" class="hidden max-w-7xl mx-auto p-4 md:p-6 space-y-5">
     <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center font-bold text-white text-xl">+</div>
         <div>
-          <h1 class="font-bold text-lg">YuMD Med — Boshqaruv Markazi v4.0</h1>
-          <p id="adminSyncStatus" class="text-xs text-emerald-400">● Firebase Real-Time sinxronizatsiya ulanmoqda...</p>
+          <h1 class="font-bold text-lg">YuMD Med — Boshqaruv Markazi v6.0</h1>
+          <p id="adminSyncStatus" class="text-xs text-emerald-400">● Firebase Real-Time ulanmoqda...</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="seedDefaultDoctors()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-semibold hover:bg-amber-500/30 cursor-pointer">+ Standart shifokorlar (8)</button>
-        <button onclick="exportAppointmentsCSV()" class="px-3.5 py-2 rounded-xl bg-cyan-600/20 border border-cyan-500/40 text-cyan-300 text-xs font-semibold hover:bg-cyan-600/30 cursor-pointer">📥 CSV Yuklab olish</button>
-        <a href="https://xmegmed.vercel.app" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">💬 xmegmed</a>
-        <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-medium hover:bg-slate-700">Asosiy sayt ↗</a>
-        <button id="adminLogoutBtn" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/30 text-xs cursor-pointer">Chiqish</button>
+        <button onclick="seedDefaultDoctors()" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-semibold cursor-pointer">+ Shifokorlar (8)</button>
+        <button onclick="seedDefaultPharmacy()" class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold cursor-pointer">+ Dorixona (AP-01)</button>
+        <button onclick="exportAppointmentsCSV()" class="px-3 py-2 rounded-xl bg-cyan-600/20 border border-cyan-500/40 text-cyan-300 text-xs font-semibold cursor-pointer">📥 CSV</button>
+        <a href="doctor.html" target="_blank" class="px-3 py-2 rounded-xl bg-slate-800 text-xs">🩺 Shifokor</a>
+        <a href="pharmacy.html" target="_blank" class="px-3 py-2 rounded-xl bg-slate-800 text-xs">💊 Dorixona</a>
+        <a href="index.html" target="_blank" class="px-3 py-2 rounded-xl bg-slate-800 text-xs">Sayt ↗</a>
+        <button id="adminLogoutBtn" class="px-3 py-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/30 text-xs cursor-pointer">Chiqish</button>
       </div>
     </header>
- 
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-xs text-slate-400">Ishdagi shifokorlar</p><h3 id="statActiveDocs" class="text-2xl font-bold text-emerald-400 mt-1">0 / 0</h3></div>
-      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-xs text-slate-400">Navbat kutmoqda</p><h3 id="statWaiting" class="text-2xl font-bold text-amber-400 mt-1">0</h3></div>
-      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-xs text-slate-400">Hozir qabulda</p><h3 id="statInProgress" class="text-2xl font-bold text-indigo-400 mt-1">0</h3></div>
-      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-xs text-slate-400">Yakunlangan</p><h3 id="statCompleted" class="text-2xl font-bold text-slate-200 mt-1">0</h3></div>
+
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Shifokorlar</p><h3 id="statActiveDocs" class="text-xl font-bold text-emerald-400 mt-1">0 / 0</h3></div>
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Kutmoqda</p><h3 id="statWaiting" class="text-xl font-bold text-amber-400 mt-1">0</h3></div>
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Qabulda</p><h3 id="statInProgress" class="text-xl font-bold text-indigo-400 mt-1">0</h3></div>
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Bemorlar</p><h3 id="statPatients" class="text-xl font-bold text-cyan-400 mt-1">0</h3></div>
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Retseptlar</p><h3 id="statRx" class="text-xl font-bold text-teal-400 mt-1">0</h3></div>
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Yangi xabarlar</p><h3 id="statUnreadChats" class="text-xl font-bold text-rose-400 mt-1">0</h3></div>
     </div>
- 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <div class="flex flex-wrap gap-2 bg-slate-900 border border-slate-800 p-1.5 rounded-2xl w-fit">
+      <button onclick="switchAdminTab('main')" id="tabBtn-main" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white cursor-pointer">🩺 Shifokorlar & Navbatlar</button>
+      <button onclick="switchAdminTab('messages')" id="tabBtn-messages" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 flex items-center gap-2 cursor-pointer">
+        💬 Xabarlar <span id="tabUnreadBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
+      </button>
+      <button onclick="switchAdminTab('pharmacy')" id="tabBtn-pharmacy" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 cursor-pointer">💊 Dorixona & E-Rx</button>
+    </div>
+
+    <!-- TAB 1: Shifokorlar & Navbatlar -->
+    <div id="tabPanel-main" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col">
         <div class="flex items-center justify-between mb-4">
-          <div><h2 class="font-bold text-base">Shifokorlar boshqaruvi</h2><p class="text-xs text-slate-400">Saqlash bosilganda asosiy panel darhol yangilanadi</p></div>
-          <button onclick="openDocModalForm(null)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer">+ Shifokor</button>
+          <div><h2 class="font-bold text-base">Shifokorlar (ID + PIN)</h2><p class="text-xs text-slate-400">DR-ID bilan shifokor kabinetiga kirishadi</p></div>
+          <button onclick="openDocModalForm(null)" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-xs font-semibold text-white cursor-pointer">+ Shifokor</button>
         </div>
-        <div id="doctorsAdminList" class="space-y-3 flex-1 overflow-y-auto max-h-[680px]"></div>
+        <div id="doctorsAdminList" class="space-y-3 flex-1 overflow-y-auto max-h-[650px]"></div>
       </section>
- 
+
       <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div><h2 class="font-bold text-base">Jonli navbatlar (Ochered)</h2><p class="text-xs text-slate-400">Chaqirish, izoh qoldirish va yakunlash</p></div>
+          <div><h2 class="font-bold text-base">Jonli navbatlar</h2><p class="text-xs text-slate-400">Chaqirish, izoh qoldirish va yakunlash</p></div>
           <div class="flex gap-1.5 text-xs">
             <button onclick="setQueueFilter('all')" id="qFilter-all" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium">Barchasi</button>
             <button onclick="setQueueFilter('waiting')" id="qFilter-waiting" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300">Kutmoqda</button>
@@ -75,78 +87,94 @@
             <button onclick="setQueueFilter('completed')" id="qFilter-completed" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300">Tugagan</button>
           </div>
         </div>
-        <input id="queueSearchInput" type="text" placeholder="Bemor ismi, telefon yoki shifokor qidirish..." class="w-full mb-3 bg-slate-800 text-xs px-3.5 py-2.5 rounded-xl border border-slate-700">
-        <div id="queueAdminList" class="space-y-3 flex-1 overflow-y-auto max-h-[620px]"></div>
+        <input id="queueSearchInput" type="text" placeholder="Bemor, telefon yoki shifokor qidirish..." class="w-full mb-3 bg-slate-800 text-xs px-3.5 py-2.5 rounded-xl border border-slate-700">
+        <div id="queueAdminList" class="space-y-3 flex-1 overflow-y-auto max-h-[600px]"></div>
+      </section>
+    </div>
+
+    <!-- TAB 2: Xabarlar -->
+    <div id="tabPanel-messages" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col h-[400px] lg:h-[600px]">
+        <h2 class="font-bold text-base mb-1">Suhbatlar</h2>
+        <p id="chatSyncNote" class="text-[11px] text-slate-400 mb-3">Bemorlardan kelgan jonli xabarlar</p>
+        <input id="chatSearchInput" type="text" placeholder="Qidirish..." class="w-full mb-3 bg-slate-800 text-xs px-3.5 py-2.5 rounded-xl border border-slate-700">
+        <div id="chatThreadsList" class="space-y-2 flex-1 overflow-y-auto pr-1"></div>
+      </section>
+      <section class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col h-[400px] lg:h-[600px] overflow-hidden">
+        <div id="chatEmptyState" class="flex-1 flex flex-col items-center justify-center text-slate-500 text-sm p-6 text-center">
+          <p class="text-3xl mb-2">💬</p><p>Chap tarafdan bemor suhbatini tanlang.</p>
+        </div>
+        <div id="chatActivePane" class="hidden flex-1 flex flex-col h-full">
+          <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-3">
+            <div><h3 id="activeChatPatient" class="font-bold text-sm">Bemor</h3><p id="activeChatMeta" class="text-xs text-slate-400"></p></div>
+            <button onclick="deleteActiveThread()" class="px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/30 text-xs cursor-pointer">🗑 O‘chirish</button>
+          </div>
+          <div id="activeChatMessages" class="flex-1 p-4 overflow-y-auto space-y-2.5 bg-slate-950/50"></div>
+          <form id="adminReplyForm" class="p-3 border-t border-slate-800 flex gap-2">
+            <input id="adminReplyInput" type="text" placeholder="Javob yozing..." autocomplete="off" required class="flex-1 bg-slate-800 text-sm px-4 py-2.5 rounded-xl border border-slate-700">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-xs font-semibold text-white cursor-pointer">Yuborish ➤</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: Dorixona ID & Retseptlar -->
+    <div id="tabPanel-pharmacy" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div><h2 class="font-bold text-base">Hamkor dorixonalar (ID + PIN)</h2><p class="text-xs text-slate-400">AP-ID bilan pharmacy.html ga kirishadi</p></div>
+          <button onclick="openPhModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-xs font-semibold text-white cursor-pointer">+ Dorixona</button>
+        </div>
+        <div id="pharmaciesAdminList" class="space-y-3"></div>
+      </section>
+      <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="font-bold text-base mb-1">Elektron retseptlar tarixi (E-Rx)</h2>
+        <p class="text-xs text-slate-400 mb-3">Shifokorlar chiqargan va dorixonalar bergan barcha retseptlar.</p>
+        <div id="rxAdminList" class="space-y-3 max-h-[540px] overflow-y-auto"></div>
       </section>
     </div>
   </div>
- 
-  <!-- Shifokor Qo'shish / Tahrirlash Modali (yorliqli va xatolik nazorati bilan) -->
+
+  <!-- Shifokor Modali -->
   <div id="docFormModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <form id="docForm" class="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="docFormTitle" class="font-bold text-base">Yangi shifokor qo‘shish</h3>
-        <button type="button" onclick="closeDocFormModal()" class="text-slate-400 hover:text-white text-lg cursor-pointer">✕</button>
-      </div>
+    <form id="docForm" class="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between"><h3 id="docFormTitle" class="font-bold text-base">Shifokor</h3><button type="button" onclick="closeDocFormModal()" class="text-slate-400 cursor-pointer">✕</button></div>
       <input type="hidden" id="editDocId" />
- 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label for="docName" class="block text-[11px] font-medium text-slate-400 mb-1">F.I.SH *</label>
-          <input id="docName" type="text" required placeholder="Dr. Olimjon Tursunov" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500">
-        </div>
-        <div>
-          <label for="docSpec" class="block text-[11px] font-medium text-slate-400 mb-1">Mutaxassislik *</label>
-          <input id="docSpec" type="text" required placeholder="Nevrolog" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500">
-        </div>
-        <div>
-          <label for="docRoom" class="block text-[11px] font-medium text-slate-400 mb-1">Xona raqami</label>
-          <input id="docRoom" type="text" placeholder="105-xona" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500">
-        </div>
-        <div>
-          <label for="docExp" class="block text-[11px] font-medium text-slate-400 mb-1">Ish tajribasi</label>
-          <input id="docExp" type="text" placeholder="10 yil" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500">
-        </div>
-        <div>
-          <label for="docPrice" class="block text-[11px] font-medium text-slate-400 mb-1">Konsultatsiya narxi</label>
-          <input id="docPrice" type="text" placeholder="150 000 so‘m" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500">
-        </div>
-        <div>
-          <label for="docHours" class="block text-[11px] font-medium text-slate-400 mb-1">Ish vaqti</label>
-          <input id="docHours" type="text" placeholder="09:00 - 17:00" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500">
-        </div>
-        <div>
-          <label for="docRating" class="block text-[11px] font-medium text-slate-400 mb-1">Reyting</label>
-          <input id="docRating" type="text" placeholder="4.9" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500">
-        </div>
-        <div>
-          <label for="docStatus" class="block text-[11px] font-medium text-slate-400 mb-1">Hozirgi holati</label>
-          <select id="docStatus" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500">
-            <option value="in">🟢 Ishda (Qabul ochiq)</option>
-            <option value="break">🟡 Tanaffusda</option>
-            <option value="out">🔴 Ishdan ketgan</option>
-          </select>
-        </div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Shifokor ID *</label><input id="docCodeId" type="text" placeholder="DR-101" class="w-full uppercase bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Kirish PIN *</label><input id="docPin" type="text" placeholder="1234" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">F.I.SH *</label><input id="docName" type="text" required class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Mutaxassislik *</label><input id="docSpec" type="text" required class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Xona</label><input id="docRoom" type="text" placeholder="105-xona" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Tajriba</label><input id="docExp" type="text" placeholder="10 yil" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Narx</label><input id="docPrice" type="text" placeholder="150 000 so‘m" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Holat</label><select id="docStatus" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"><option value="in">🟢 Ishda</option><option value="break">🟡 Tanaffusda</option><option value="out">🔴 Ketgan</option></select></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Ish vaqti</label><input id="docHours" type="text" placeholder="09:00 - 17:00" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Reyting</label><input id="docRating" type="text" placeholder="4.9" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
       </div>
- 
-      <div>
-        <label for="docBio" class="block text-[11px] font-medium text-slate-400 mb-1">Qisqa ma’lumot (Bio)</label>
-        <textarea id="docBio" rows="3" placeholder="Shifokor tajribasi va qabul yo‘nalishlari haqida..." class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-indigo-500"></textarea>
-      </div>
- 
-      <p id="docFormError" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></p>
- 
-      <div class="flex justify-end gap-2 pt-1">
-        <button type="button" onclick="closeDocFormModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs cursor-pointer">Bekor qilish</button>
-        <button type="submit" id="saveDocBtn" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer">Saqlash</button>
-      </div>
+      <div><label class="block text-[11px] text-slate-400 mb-1">Bio</label><textarea id="docBio" rows="2" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></textarea></div>
+      <div class="flex justify-end gap-2"><button type="button" onclick="closeDocFormModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs">Bekor</button><button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-xs font-semibold text-white cursor-pointer">Saqlash</button></div>
     </form>
   </div>
- 
+
+  <!-- Dorixona Modali -->
+  <div id="phFormModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <form id="phForm" class="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-bold text-base">Yangi Dorixona (ID)</h3><button type="button" onclick="closePhModal()" class="text-slate-400 cursor-pointer">✕</button></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="block text-[11px] text-slate-400 mb-1">Dorixona ID *</label><input id="newPhId" type="text" required placeholder="AP-02" class="w-full uppercase bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+        <div><label class="block text-[11px] text-slate-400 mb-1">Kirish PIN *</label><input id="newPhPin" type="text" required placeholder="1234" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+      </div>
+      <div><label class="block text-[11px] text-slate-400 mb-1">Dorixona nomi *</label><input id="newPhName" type="text" required placeholder="YuMD Dorixona #2" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+      <div><label class="block text-[11px] text-slate-400 mb-1">Manzil</label><input id="newPhAddr" type="text" placeholder="Toshkent, Chilonzor" class="w-full bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
+      <div class="flex justify-end gap-2"><button type="button" onclick="closePhModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs">Bekor</button><button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-xs font-semibold text-white cursor-pointer">Qo‘shish</button></div>
+    </form>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
- 
+
     const firebaseConfig = {
       apiKey: "AIzaSyD7E_7QcVBGaJ8AZTV24JhbRoQn9mWfrbo",
       authDomain: "xmegmed.firebaseapp.com",
@@ -158,344 +186,292 @@
     };
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
- 
-    const CACHE_DOCS_KEY = 'yumd_doctors_cache_v4';
+    const CACHE_DOCS_KEY = 'yumd_doctors_cache_v6';
     const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('yumd_clinic_sync') : null;
- 
+
     const DEFAULT_DOCTORS = [
-      { name: 'Dr. Aziz Karimov', specialty: 'Terapevt', room: '101-xona', status: 'in', experience: '12 yil', price: '120 000 so‘m', workHours: '09:00 - 17:00', rating: '4.9', bio: 'Oliy toifali terapevt. Umumiy ichki kasalliklar diagnostikasi, profilaktika va individual davolash bo‘yicha mutaxassis.', lastAction: '08:55 da ishga kirdi', order: 1 },
-      { name: 'Dr. Malika Norova', specialty: 'Kardiolog', room: '102-xona', status: 'in', experience: '9 yil', price: '180 000 so‘m', workHours: '10:00 - 18:00', rating: '5.0', bio: 'Yurak-qon tomir tizimi kasalliklari, EKG va ExoKG diagnostikasi bo‘yicha tajribali kardiolog.', lastAction: '09:45 da ishga kirdi', order: 2 },
-      { name: 'Dr. Sardor Rahimov', specialty: 'Stomatolog', room: '203-xona', status: 'break', experience: '8 yil', price: '150 000 so‘m', workHours: '09:00 - 16:00', rating: '4.8', bio: 'Stomatolog-ortoped. Og‘riqsiz davolash, tish implantatsiyasi va estetik restavratsiya mutaxassisi.', lastAction: '13:00 tanaffusda', order: 3 },
-      { name: 'Dr. Nilufar Sobirova', specialty: 'Nevrolog', room: '205-xona', status: 'in', experience: '11 yil', price: '160 000 so‘m', workHours: '09:00 - 17:30', rating: '4.9', bio: 'Asab tizimi kasalliklari, migren, uyqu buzilishi va umurtqa muammolarini zamonaviy usulda davolovchi nevrolog.', lastAction: '09:00 da ishga kirdi', order: 4 },
-      { name: 'Dr. Jasurbek Qodirov', specialty: 'UZI Diagnost', room: '106-xona', status: 'in', experience: '10 yil', price: '140 000 so‘m', workHours: '08:30 - 16:30', rating: '4.9', bio: '4D UZI diagnostikasi, qorin bo‘shlig‘i, qalqonsimon bez va qon tomirlar dopplerografiyasi bo‘yicha mutaxassis.', lastAction: '08:30 da ishga kirdi', order: 5 },
-      { name: 'Dr. Shahnoza Rustamova', specialty: 'Pediatr', room: '108-xona', status: 'in', experience: '14 yil', price: '130 000 so‘m', workHours: '09:00 - 17:00', rating: '5.0', bio: 'Yangi tug‘ilgan chaqaloqlar va o‘smirlar salomatligi, emlash jadvali va immunitetni tiklash bo‘yicha oliy toifali pediatr.', lastAction: '09:05 da ishga kirdi', order: 6 },
-      { name: 'Dr. Boburmirzo Toshev', specialty: 'LOR', room: '201-xona', status: 'in', experience: '7 yil', price: '145 000 so‘m', workHours: '09:30 - 18:00', rating: '4.8', bio: 'Quloq, burun va tomoq kasalliklari, endoskopik diagnostika, gaymorit va tonzillitni zamonaviy davolash.', lastAction: '09:30 da ishga kirdi', order: 7 },
-      { name: 'Dr. Madina Ismoilova', specialty: 'Endokrinolog', room: '204-xona', status: 'in', experience: '13 yil', price: '170 000 so‘m', workHours: '10:00 - 17:00', rating: '4.9', bio: 'Qandli diabet, qalqonsimon bez va gormonal muvozanat buzilishlarini zamonaviy protokollar asosida davolovchi endokrinolog.', lastAction: '10:00 da ishga kirdi', order: 8 }
+      { docId: 'DR-101', pin: '1234', name: 'Dr. Aziz Karimov', specialty: 'Terapevt', room: '101-xona', status: 'in', experience: '12 yil', price: '120 000 so‘m', workHours: '09:00 - 17:00', rating: '4.9', bio: 'Oliy toifali terapevt.', lastAction: '08:55 da ishga kirdi', order: 1 },
+      { docId: 'DR-102', pin: '1234', name: 'Dr. Malika Norova', specialty: 'Kardiolog', room: '102-xona', status: 'in', experience: '9 yil', price: '180 000 so‘m', workHours: '10:00 - 18:00', rating: '5.0', bio: 'EKG va ExoKG mutaxassisi.', lastAction: '09:45 da ishga kirdi', order: 2 },
+      { docId: 'DR-103', pin: '1234', name: 'Dr. Sardor Rahimov', specialty: 'Stomatolog', room: '203-xona', status: 'break', experience: '8 yil', price: '150 000 so‘m', workHours: '09:00 - 16:00', rating: '4.8', bio: 'Stomatolog-ortoped.', lastAction: '13:00 tanaffusda', order: 3 },
+      { docId: 'DR-104', pin: '1234', name: 'Dr. Nilufar Sobirova', specialty: 'Nevrolog', room: '205-xona', status: 'in', experience: '11 yil', price: '160 000 so‘m', workHours: '09:00 - 17:30', rating: '4.9', bio: 'Asab tizimi mutaxassisi.', lastAction: '09:00 da ishga kirdi', order: 4 },
+      { docId: 'DR-105', pin: '1234', name: 'Dr. Jasurbek Qodirov', specialty: 'UZI Diagnost', room: '106-xona', status: 'in', experience: '10 yil', price: '140 000 so‘m', workHours: '08:30 - 16:30', rating: '4.9', bio: '4D UZI mutaxassisi.', lastAction: '08:30 da ishga kirdi', order: 5 },
+      { docId: 'DR-106', pin: '1234', name: 'Dr. Shahnoza Rustamova', specialty: 'Pediatr', room: '108-xona', status: 'in', experience: '14 yil', price: '130 000 so‘m', workHours: '09:00 - 17:00', rating: '5.0', bio: 'Oliy toifali pediatr.', lastAction: '09:05 da ishga kirdi', order: 6 },
+      { docId: 'DR-107', pin: '1234', name: 'Dr. Boburmirzo Toshev', specialty: 'LOR', room: '201-xona', status: 'in', experience: '7 yil', price: '145 000 so‘m', workHours: '09:30 - 18:00', rating: '4.8', bio: 'LOR mutaxassisi.', lastAction: '09:30 da ishga kirdi', order: 7 },
+      { docId: 'DR-108', pin: '1234', name: 'Dr. Madina Ismoilova', specialty: 'Endokrinolog', room: '204-xona', status: 'in', experience: '13 yil', price: '170 000 so‘m', workHours: '10:00 - 17:00', rating: '4.9', bio: 'Endokrinolog.', lastAction: '10:00 da ishga kirdi', order: 8 }
     ];
- 
-    let doctors = [], appointments = [], currentQueueFilter = 'all', queueSearch = '';
- 
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
- 
-    function showAdminToast(msg, isError = false) {
-      const c = document.getElementById('adminToastContainer');
-      if (!c) return;
+
+    let doctors = [], appointments = [], allChats = [], pharmacies = [], prescriptions = [], patients = [];
+    let currentQueueFilter = 'all', queueSearch = '', chatSearch = '', activeThreadId = null;
+
+    const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const formatTime = ts => ts ? new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+    const sortDoctors = list => [...list].sort((a, b) => (Number(a.order)||9999) - (Number(b.order)||9999));
+
+    function showToast(msg, isError = false) {
       const el = document.createElement('div');
-      el.className = `px-4 py-3 rounded-xl text-xs font-medium shadow-xl border ${isError ? 'bg-rose-950/95 border-rose-500/50 text-rose-100' : 'bg-slate-900/95 border-emerald-500/50 text-emerald-100'}`;
+      el.className = `px-4 py-3 rounded-xl text-xs font-medium shadow-xl border ${isError ? 'bg-rose-950 border-rose-500/50 text-rose-100' : 'bg-slate-900 border-emerald-500/50 text-emerald-100'}`;
       el.textContent = msg;
-      c.appendChild(el);
+      document.getElementById('adminToastContainer').appendChild(el);
       setTimeout(() => el.remove(), 4000);
     }
- 
-    function sortDoctors(list) {
-      return [...list].sort((a, b) => {
-        const oa = Number.isFinite(Number(a.order)) ? Number(a.order) : 9999;
-        const ob = Number.isFinite(Number(b.order)) ? Number(b.order) : 9999;
-        if (oa !== ob) return oa - ob;
-        return (a.name || '').localeCompare(b.name || '');
-      });
-    }
- 
-    function broadcastDoctorsUpdate(list) {
+
+    function broadcastDoctors(list) {
       const sorted = sortDoctors(list);
       try { localStorage.setItem(CACHE_DOCS_KEY, JSON.stringify(sorted)); } catch (_) {}
       if (syncChannel) syncChannel.postMessage({ type: 'doctors_updated', doctors: sorted });
     }
- 
-    function setSyncStatus(text, isError = false) {
-      const el = document.getElementById('adminSyncStatus');
-      if (!el) return;
-      el.textContent = text;
-      el.className = `text-xs ${isError ? 'text-amber-400' : 'text-emerald-400'}`;
-    }
- 
+
+    window.switchAdminTab = (tab) => {
+      ['main', 'messages', 'pharmacy'].forEach(t => {
+        document.getElementById(`tabPanel-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`tabBtn-${t}`).className = t === tab
+          ? "px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white flex items-center gap-2 cursor-pointer"
+          : "px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 flex items-center gap-2 cursor-pointer";
+      });
+    };
+
     if (sessionStorage.getItem('yumd_admin_auth') === 'true') showDashboard();
- 
     document.getElementById('loginForm').onsubmit = (e) => {
       e.preventDefault();
-      if (document.getElementById('adminPassInput').value === 'admin123') {
-        sessionStorage.setItem('yumd_admin_auth', 'true'); showDashboard();
-      } else alert('Parol noto‘g‘ri! Standart: admin123');
+      if (document.getElementById('adminPassInput').value === 'admin123') { sessionStorage.setItem('yumd_admin_auth', 'true'); showDashboard(); }
+      else alert('Parol noto‘g‘ri! Standart: admin123');
     };
     document.getElementById('adminLogoutBtn').onclick = () => { sessionStorage.removeItem('yumd_admin_auth'); location.reload(); };
     document.getElementById('queueSearchInput').oninput = (e) => { queueSearch = e.target.value.toLowerCase(); renderQueue(); };
- 
+    document.getElementById('chatSearchInput').oninput = (e) => { chatSearch = e.target.value.toLowerCase(); renderChatThreads(); };
+
     function showDashboard() {
       document.getElementById('adminLogin').classList.add('hidden');
       document.getElementById('adminDashboard').classList.remove('hidden');
- 
-      // MUHIM: orderBy() ISHLATILMAYDI — barcha shifokorlar to'liq ko'rinishi uchun
+
       onSnapshot(collection(db, "clinic_doctors"), (s) => {
-        const list = [];
-        s.forEach(d => list.push({ id: d.id, ...d.data() }));
-        doctors = sortDoctors(list);
-        broadcastDoctorsUpdate(doctors);
-        renderDoctors();
-        updateStats();
-        setSyncStatus(`● Firebase Real-Time faol (${doctors.length} ta shifokor sinxronlandi)`);
-      }, (err) => {
-        console.error('Firestore read xatosi:', err);
-        setSyncStatus(`⚠ Firestore xatosi: ${err.code || err.message}`, true);
-        showAdminToast('Firestore ulanish xatosi: ' + (err.code || err.message), true);
-      });
- 
+        const list = []; s.forEach(d => list.push({ id: d.id, ...d.data() }));
+        doctors = sortDoctors(list); broadcastDoctors(doctors); renderDoctors(); updateStats();
+        document.getElementById('adminSyncStatus').textContent = `● Firebase Real-Time faol (${doctors.length} shifokor)`;
+      }, err => { document.getElementById('adminSyncStatus').textContent = `⚠ Xato: ${err.code || err.message}`; });
+
       onSnapshot(collection(db, "clinic_appointments"), (s) => {
-        const list = [];
-        s.forEach(d => list.push({ id: d.id, ...d.data() }));
+        const list = []; s.forEach(d => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-        appointments = list;
-        renderQueue();
-        updateStats();
-      }, (err) => {
-        console.error('Navbatlar xatosi:', err);
+        appointments = list; renderQueue(); updateStats();
+      });
+
+      onSnapshot(collection(db, "clinic_patients"), (s) => { patients = s.docs.map(d => ({ id: d.id, ...d.data() })); updateStats(); });
+      onSnapshot(collection(db, "clinic_pharmacies"), (s) => { pharmacies = s.docs.map(d => ({ id: d.id, ...d.data() })); renderPharmacies(); });
+      onSnapshot(collection(db, "clinic_prescriptions"), (s) => {
+        const list = []; s.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        prescriptions = list; renderRxAdmin(); updateStats();
+      });
+
+      onSnapshot(collection(db, "clinic_chats"), (s) => {
+        const list = []; s.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        allChats = list; renderChatThreads(); if (activeThreadId) { renderActiveChat(); markThreadRead(activeThreadId); } updateStats();
       });
     }
- 
+
+    // Seeders
+    window.seedDefaultDoctors = async () => {
+      const existing = new Set(doctors.map(d => (d.name||'').toLowerCase()));
+      const missing = DEFAULT_DOCTORS.filter(d => !existing.has(d.name.toLowerCase()));
+      if (!missing.length) return showToast('Barcha 8 ta shifokor mavjud!');
+      for (const d of missing) await addDoc(collection(db, "clinic_doctors"), { ...d, createdAt: Date.now() });
+      showToast(`${missing.length} ta shifokor qo‘shildi!`);
+    };
+    window.seedDefaultPharmacy = async () => {
+      if (pharmacies.some(p => (p.pharmacyId||'').toUpperCase() === 'AP-01')) return showToast('AP-01 dorixona allaqachon mavjud!');
+      await addDoc(collection(db, "clinic_pharmacies"), { pharmacyId: 'AP-01', pin: '1234', name: 'YuMD Hamkor Dorixona #1', address: 'Toshkent, Markaz', status: 'active', createdAt: Date.now() });
+      showToast('AP-01 (PIN: 1234) dorixona qo‘shildi!');
+    };
+
+    // Doctors CRUD
     window.setDoctorStatus = async (id, st) => {
       const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const labels = { in: `${now} da ishga kirdi`, break: `${now} da tanaffusda`, out: `${now} da ketdi` };
-      try {
-        await updateDoc(doc(db, "clinic_doctors", id), { status: st, lastAction: labels[st], updatedAt: Date.now() });
-        showAdminToast('Shifokor holati yangilandi — asosiy panelda ham o‘zgardi!');
-      } catch (err) {
-        showAdminToast('Holatni saqlashda xatolik: ' + err.message, true);
-      }
+      await updateDoc(doc(db, "clinic_doctors", id), { status: st, lastAction: `${now} (${st})`, updatedAt: Date.now() });
+      showToast('Shifokor holati yangilandi');
     };
- 
-    window.deleteDoctor = async (id) => {
-      if (!confirm('Shifokorni o‘chirasizmi?')) return;
-      try {
-        await deleteDoc(doc(db, "clinic_doctors", id));
-        showAdminToast('Shifokor o‘chirildi!');
-      } catch (err) {
-        showAdminToast('O‘chirishda xatolik: ' + err.message, true);
-      }
-    };
- 
-    window.seedDefaultDoctors = async () => {
-      const existingNames = new Set(doctors.map(d => (d.name || '').trim().toLowerCase()));
-      const missing = DEFAULT_DOCTORS.filter(d => !existingNames.has(d.name.trim().toLowerCase()));
-      if (!missing.length) return showAdminToast('Barcha 8 ta standart shifokor allaqachon mavjud!');
-      if (!confirm(`${missing.length} ta yangi standart shifokor qo‘shilsinmi?`)) return;
-      try {
-        let maxOrder = doctors.reduce((m, d) => Math.max(m, Number(d.order) || 0), 0);
-        for (const d of missing) {
-          maxOrder += 1;
-          await addDoc(collection(db, "clinic_doctors"), { ...d, order: maxOrder, createdAt: Date.now() });
-        }
-        showAdminToast(`${missing.length} ta shifokor muvaffaqiyatli qo‘shildi!`);
-      } catch (err) {
-        showAdminToast('Standart shifokorlarni qo‘shishda xatolik: ' + err.message, true);
-      }
-    };
- 
-    function formatRoom(val) {
-      const s = val.trim();
-      if (!s) return '105-xona';
-      return /^\d+$/.test(s) ? `${s}-xona` : s;
-    }
- 
-    function formatExp(val) {
-      const s = val.trim();
-      if (!s) return '5 yil';
-      return /^\d+$/.test(s) ? `${s} yil` : s;
-    }
- 
+    window.deleteDoctor = async (id) => { if (confirm('O‘chirasizmi?')) await deleteDoc(doc(db, "clinic_doctors", id)); };
     window.openDocModalForm = (id) => {
-      const modal = document.getElementById('docFormModal');
-      const errBox = document.getElementById('docFormError');
-      errBox.classList.add('hidden');
-      errBox.textContent = '';
-      if (id) {
-        const d = doctors.find(item => item.id === id);
-        if (!d) return;
-        document.getElementById('docFormTitle').textContent = 'Shifokor ma’lumotlarini tahrirlash';
-        document.getElementById('editDocId').value = d.id;
-        document.getElementById('docName').value = d.name || '';
-        document.getElementById('docSpec').value = d.specialty || '';
-        document.getElementById('docRoom').value = d.room || '';
-        document.getElementById('docExp').value = d.experience || '';
-        document.getElementById('docPrice').value = d.price || '';
-        document.getElementById('docHours').value = d.workHours || '';
-        document.getElementById('docRating').value = d.rating || '4.9';
-        document.getElementById('docStatus').value = d.status || 'in';
-        document.getElementById('docBio').value = d.bio || '';
-      } else {
-        document.getElementById('docFormTitle').textContent = 'Yangi shifokor qo‘shish';
-        ['editDocId','docName','docSpec','docRoom','docExp','docPrice','docHours','docBio'].forEach(k => document.getElementById(k).value = '');
-        document.getElementById('docRating').value = '5.0';
-        document.getElementById('docStatus').value = 'in';
-      }
-      modal.classList.remove('hidden');
+      const d = id ? doctors.find(x => x.id === id) : null;
+      document.getElementById('docFormTitle').textContent = d ? 'Shifokorni tahrirlash' : 'Yangi shifokor';
+      document.getElementById('editDocId').value = d?.id || '';
+      document.getElementById('docCodeId').value = d?.docId || `DR-${101 + doctors.length}`;
+      document.getElementById('docPin').value = d?.pin || '1234';
+      document.getElementById('docName').value = d?.name || '';
+      document.getElementById('docSpec').value = d?.specialty || '';
+      document.getElementById('docRoom').value = d?.room || '';
+      document.getElementById('docExp').value = d?.experience || '';
+      document.getElementById('docPrice').value = d?.price || '';
+      document.getElementById('docStatus').value = d?.status || 'in';
+      document.getElementById('docHours').value = d?.workHours || '';
+      document.getElementById('docRating').value = d?.rating || '4.9';
+      document.getElementById('docBio').value = d?.bio || '';
+      document.getElementById('docFormModal').classList.remove('hidden');
     };
- 
     window.closeDocFormModal = () => document.getElementById('docFormModal').classList.add('hidden');
- 
     document.getElementById('docForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const saveBtn = document.getElementById('saveDocBtn');
-      const errBox = document.getElementById('docFormError');
-      errBox.classList.add('hidden');
- 
-      const id = document.getElementById('editDocId').value.trim();
+      const id = document.getElementById('editDocId').value;
       const payload = {
+        docId: document.getElementById('docCodeId').value.trim().toUpperCase(),
+        pin: document.getElementById('docPin').value.trim() || '1234',
         name: document.getElementById('docName').value.trim(),
         specialty: document.getElementById('docSpec').value.trim(),
-        room: formatRoom(document.getElementById('docRoom').value),
-        experience: formatExp(document.getElementById('docExp').value),
+        room: document.getElementById('docRoom').value.trim() || '105-xona',
+        experience: document.getElementById('docExp').value.trim() || '5 yil',
         price: document.getElementById('docPrice').value.trim() || '120 000 so‘m',
+        status: document.getElementById('docStatus').value || 'in',
         workHours: document.getElementById('docHours').value.trim() || '09:00 - 17:00',
         rating: document.getElementById('docRating').value.trim() || '4.9',
-        status: document.getElementById('docStatus').value || 'in',
         bio: document.getElementById('docBio').value.trim() || 'Klinika mutaxassisi.',
         updatedAt: Date.now()
       };
- 
-      if (!payload.name || !payload.specialty) {
-        errBox.textContent = 'Iltimos, F.I.SH va mutaxassislik maydonlarini to‘ldiring!';
-        errBox.classList.remove('hidden');
-        return;
-      }
- 
-      saveBtn.disabled = true;
-      saveBtn.textContent = 'Saqlanmoqda...';
- 
-      try {
-        if (id) {
-          await updateDoc(doc(db, "clinic_doctors", id), payload);
-          const updatedList = doctors.map(d => d.id === id ? { ...d, ...payload } : d);
-          broadcastDoctorsUpdate(updatedList);
-          showAdminToast(`✅ ${payload.name} ma’lumotlari saqlandi va asosiy panel yangilandi!`);
-        } else {
-          const maxOrder = doctors.reduce((m, d) => Math.max(m, Number(d.order) || 0), 0);
-          const newDocData = { ...payload, lastAction: 'Yangi qo‘shildi', order: maxOrder + 1, createdAt: Date.now() };
-          const ref = await addDoc(collection(db, "clinic_doctors"), newDocData);
-          broadcastDoctorsUpdate([...doctors, { id: ref.id, ...newDocData }]);
-          showAdminToast(`✅ ${payload.name} qo‘shildi va asosiy panelda ko‘rsatildi!`);
-        }
-        closeDocFormModal();
-      } catch (err) {
-        console.error('Saqlash xatosi:', err);
-        errBox.textContent = `Saqlashda xatolik: ${err.code || err.message}. Firebase Firestore Rules (ruxsatlar) ni tekshiring.`;
-        errBox.classList.remove('hidden');
-        showAdminToast('Saqlashda xatolik yuz berdi!', true);
-      } finally {
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'Saqlash';
-      }
+      if (id) await updateDoc(doc(db, "clinic_doctors", id), payload);
+      else await addDoc(collection(db, "clinic_doctors"), { ...payload, order: doctors.length + 1, createdAt: Date.now() });
+      closeDocFormModal();
+      showToast('Shifokor saqlandi!');
     });
- 
+
     function renderDoctors() {
-      const badges = {
-        in: ['bg-emerald-500/20 text-emerald-300', '🟢 Ishda'],
-        break: ['bg-amber-500/20 text-amber-300', '🟡 Tanaffus'],
-        out: ['bg-rose-500/20 text-rose-300', '🔴 Ketgan']
-      };
-      const container = document.getElementById('doctorsAdminList');
-      if (!doctors.length) {
-        container.innerHTML = '<div class="text-center py-8 text-slate-500 text-xs">Shifokorlar yo‘q. Yuqoridagi "+ Shifokor" yoki "+ Standart shifokorlar (8)" tugmasini bosing.</div>';
-        return;
-      }
-      container.innerHTML = doctors.map(d => {
-        const [cls, txt] = badges[d.status] || badges.out;
-        return `<div class="p-4 rounded-2xl bg-slate-800/50 border border-slate-700/60 space-y-2.5">
+      const b = { in: ['bg-emerald-500/20 text-emerald-300', 'Ishda'], break: ['bg-amber-500/20 text-amber-300', 'Tanaffus'], out: ['bg-rose-500/20 text-rose-300', 'Ketgan'] };
+      document.getElementById('doctorsAdminList').innerHTML = doctors.map(d => {
+        const [cls, txt] = b[d.status] || b.out;
+        return `<div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/60 space-y-2">
           <div class="flex items-start justify-between gap-2">
-            <div><h3 class="font-semibold text-sm">${escapeHtml(d.name)}</h3><p class="text-xs text-slate-400">${escapeHtml(d.specialty)} • ${escapeHtml(d.room)} • ${escapeHtml(d.price || '')}</p></div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-[11px] px-2 py-0.5 rounded-full ${cls}">${txt}</span>
-              <button onclick="openDocModalForm('${escapeHtml(d.id)}')" class="text-cyan-400 hover:text-cyan-300 text-xs px-1 cursor-pointer" title="Tahrirlash">✏️</button>
-              <button onclick="deleteDoctor('${escapeHtml(d.id)}')" class="text-rose-400 hover:text-rose-300 text-xs px-1 cursor-pointer" title="O'chirish">✕</button>
-            </div>
+            <div><h3 class="font-semibold text-sm">${escapeHtml(d.name)}</h3><p class="text-[11px] text-slate-400"><b class="text-teal-300">${escapeHtml(d.docId || 'DR-?')}</b> • PIN: ${escapeHtml(d.pin || '1234')} • ${escapeHtml(d.specialty)} • ${escapeHtml(d.room)}</p></div>
+            <div class="flex items-center gap-1"><span class="text-[10px] px-2 py-0.5 rounded-full ${cls}">${txt}</span><button onclick="openDocModalForm('${escapeHtml(d.id)}')" class="text-cyan-400 text-xs px-1 cursor-pointer">✏️</button><button onclick="deleteDoctor('${escapeHtml(d.id)}')" class="text-rose-400 text-xs px-1 cursor-pointer">✕</button></div>
           </div>
-          <p class="text-[11px] text-slate-400">Tajriba: ${escapeHtml(d.experience || '-')} • ${escapeHtml(d.workHours || '-')} • Oxirgi: ${escapeHtml(d.lastAction || '-')}</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="setDoctorStatus('${escapeHtml(d.id)}','in')" class="py-1.5 rounded-lg text-xs bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 cursor-pointer">Ishda</button>
-            <button onclick="setDoctorStatus('${escapeHtml(d.id)}','break')" class="py-1.5 rounded-lg text-xs bg-amber-600/20 text-amber-300 border border-amber-500/30 cursor-pointer">Tanaffus</button>
-            <button onclick="setDoctorStatus('${escapeHtml(d.id)}','out')" class="py-1.5 rounded-lg text-xs bg-rose-600/20 text-rose-300 border border-rose-500/30 cursor-pointer">Ketdi</button>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setDoctorStatus('${escapeHtml(d.id)}','in')" class="py-1 rounded-lg text-[11px] bg-emerald-600/20 text-emerald-300 cursor-pointer">Ishda</button>
+            <button onclick="setDoctorStatus('${escapeHtml(d.id)}','break')" class="py-1 rounded-lg text-[11px] bg-amber-600/20 text-amber-300 cursor-pointer">Tanaffus</button>
+            <button onclick="setDoctorStatus('${escapeHtml(d.id)}','out')" class="py-1 rounded-lg text-[11px] bg-rose-600/20 text-rose-300 cursor-pointer">Ketdi</button>
           </div>
         </div>`;
-      }).join('');
+      }).join('') || '<p class="text-xs text-slate-500 text-center py-6">Shifokorlar yo‘q.</p>';
     }
- 
+
+    // Queue
     window.setQueueFilter = (f) => {
       currentQueueFilter = f;
-      ['all','waiting','in_progress','completed'].forEach(k => {
-        document.getElementById(`qFilter-${k}`).className = k === f ? "px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium" : "px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300";
-      });
+      ['all','waiting','in_progress','completed'].forEach(k => document.getElementById(`qFilter-${k}`).className = k === f ? "px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-medium" : "px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300");
       renderQueue();
     };
-    window.updateAppointmentStatus = async (id, status) => {
-      try { await updateDoc(doc(db, "clinic_appointments", id), { status }); }
-      catch (err) { showAdminToast('Xatolik: ' + err.message, true); }
-    };
-    window.addAdminNote = async (id) => {
-      const target = appointments.find(a => a.id === id);
-      const n = prompt("Bemor navbatiga admin eslatmasi:", target?.adminNote || "");
-      if (n !== null) {
-        try { await updateDoc(doc(db, "clinic_appointments", id), { adminNote: n.trim() }); }
-        catch (err) { showAdminToast('Xatolik: ' + err.message, true); }
-      }
-    };
-    window.deleteAppointment = async (id) => {
-      if (confirm('Navbatni o‘chirasizmi?')) {
-        try { await deleteDoc(doc(db, "clinic_appointments", id)); }
-        catch (err) { showAdminToast('Xatolik: ' + err.message, true); }
-      }
-    };
- 
+    window.updateAppStatus = async (id, status) => updateDoc(doc(db, "clinic_appointments", id), { status });
+    window.deleteApp = async (id) => { if (confirm('O‘chirasizmi?')) await deleteDoc(doc(db, "clinic_appointments", id)); };
     function renderQueue() {
-      const c = document.getElementById('queueAdminList');
-      const filtered = appointments.map((a, i) => ({ status: 'waiting', ...a, num: i + 1 })).filter(a =>
-        (currentQueueFilter === 'all' || a.status === currentQueueFilter) &&
-        (!queueSearch || (a.name || '').toLowerCase().includes(queueSearch) || (a.doctor || '').toLowerCase().includes(queueSearch) || (a.phone || '').toLowerCase().includes(queueSearch))
-      );
-      if (!filtered.length) { c.innerHTML = '<div class="text-center py-10 text-slate-500 text-sm">Navbatlar topilmadi.</div>'; return; }
-      const b = { waiting: ['bg-amber-500/20 text-amber-300','⏳ Kutmoqda'], in_progress: ['bg-indigo-500/20 text-indigo-300','🔵 Qabulda'], completed: ['bg-emerald-500/20 text-emerald-300','✅ Tugadi'] };
-      c.innerHTML = filtered.map(a => {
-        const [cls, txt] = b[a.status] || b.waiting;
-        return `<div class="p-4 rounded-2xl bg-slate-800/50 border border-slate-700/60 flex flex-wrap items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2"><span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-700">#${a.num}</span><h4 class="font-semibold text-sm">${escapeHtml(a.name)}</h4><span class="text-[11px] px-2 py-0.5 rounded ${cls}">${txt}</span></div>
-            <p class="text-xs text-indigo-300">${escapeHtml(a.doctor)}</p>
-            <p class="text-xs text-slate-400">📞 ${escapeHtml(a.phone)} • 📅 ${escapeHtml(a.date)} | ⏰ ${escapeHtml(a.time)}</p>
-            ${a.note ? `<p class="text-[11px] text-slate-300">Bemor izohi: ${escapeHtml(a.note)}</p>` : ''}
-            ${a.adminNote ? `<p class="text-[11px] text-emerald-300">Admin eslatmasi: ${escapeHtml(a.adminNote)}</p>` : ''}
-          </div>
-          <div class="flex items-center gap-1.5">
-            ${a.status === 'waiting' ? `<button onclick="updateAppointmentStatus('${escapeHtml(a.id)}','in_progress')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold cursor-pointer">▶ Chaqirish</button>` : ''}
-            ${a.status !== 'completed' ? `<button onclick="updateAppointmentStatus('${escapeHtml(a.id)}','completed')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 text-xs cursor-pointer">✓</button>` : ''}
-            <button onclick="addAdminNote('${escapeHtml(a.id)}')" class="p-2 rounded-lg bg-slate-700 text-xs cursor-pointer" title="Eslatma yozish">📝</button>
-            <button onclick="deleteAppointment('${escapeHtml(a.id)}')" class="p-2 rounded-lg bg-rose-500/10 text-rose-400 text-xs cursor-pointer">✕</button>
-          </div>
-        </div>`;
-      }).join('');
+      const f = appointments.map((a, i) => ({ status: 'waiting', ...a, num: i+1 })).filter(a => (currentQueueFilter === 'all' || a.status === currentQueueFilter) && (!queueSearch || (a.name||'').toLowerCase().includes(queueSearch) || (a.doctor||'').toLowerCase().includes(queueSearch)));
+      document.getElementById('queueAdminList').innerHTML = f.map(a => `<div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/60 flex flex-wrap items-center justify-between gap-2">
+        <div><strong class="text-xs">#${a.num} ${escapeHtml(a.name)}</strong><p class="text-[11px] text-indigo-300">${escapeHtml(a.doctor)}</p><p class="text-[11px] text-slate-400">📞 ${escapeHtml(a.phone)} • ${escapeHtml(a.date)} ${escapeHtml(a.time)}</p></div>
+        <div class="flex gap-1.5">
+          ${a.status === 'waiting' ? `<button onclick="updateAppStatus('${escapeHtml(a.id)}','in_progress')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-xs cursor-pointer">▶ Chaqirish</button>` : ''}
+          ${a.status !== 'completed' ? `<button onclick="updateAppStatus('${escapeHtml(a.id)}','completed')" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 text-xs cursor-pointer">✓</button>` : ''}
+          <button onclick="deleteApp('${escapeHtml(a.id)}')" class="px-2 py-1 rounded-lg bg-rose-500/10 text-rose-400 text-xs cursor-pointer">✕</button>
+        </div>
+      </div>`).join('') || '<p class="text-xs text-slate-500 text-center py-8">Navbatlar topilmadi.</p>';
     }
- 
+
+    // Chat
+    function buildThreads() {
+      const m = new Map();
+      for (const c of allChats) {
+        const tid = c.threadId || 'x';
+        if (!m.has(tid)) m.set(tid, { threadId: tid, patientName: c.patientName || 'Mehmon', patientPhone: c.patientPhone || '', doctor: c.doctor || 'Umumiy', messages: [], unread: 0, lastAt: 0, lastText: '' });
+        const t = m.get(tid); t.messages.push(c);
+        if (c.sender === 'patient' && c.readByAdmin === false) t.unread++;
+        if ((c.createdAt||0) >= t.lastAt) { t.lastAt = c.createdAt||0; t.lastText = c.text||''; }
+      }
+      return [...m.values()].sort((a,b) => b.lastAt - a.lastAt);
+    }
+    function renderChatThreads() {
+      const list = buildThreads().filter(t => !chatSearch || t.patientName.toLowerCase().includes(chatSearch) || t.lastText.toLowerCase().includes(chatSearch));
+      document.getElementById('chatThreadsList').innerHTML = list.map(t => `<button type="button" onclick="selectChatThread('${escapeHtml(t.threadId)}')" class="w-full text-left p-3 rounded-xl border ${t.threadId === activeThreadId ? 'bg-indigo-600/20 border-indigo-500/60' : 'bg-slate-800/50 border-slate-700/60'}">
+        <div class="flex justify-between"><strong class="text-xs">${escapeHtml(t.patientName)}</strong><span class="text-[10px] text-slate-400">${formatTime(t.lastAt)} ${t.unread ? `<b class="text-rose-400">(${t.unread})</b>` : ''}</span></div>
+        <p class="text-[11px] text-slate-400 truncate">${escapeHtml(t.lastText)}</p>
+      </button>`).join('') || '<p class="text-xs text-slate-500 text-center py-6">Xabarlar yo‘q.</p>';
+    }
+    async function markThreadRead(tid) {
+      for (const m of allChats.filter(x => x.threadId === tid && x.sender === 'patient' && x.readByAdmin === false))
+        try { await updateDoc(doc(db, "clinic_chats", m.id), { readByAdmin: true }); } catch (_) {}
+    }
+    window.selectChatThread = (tid) => {
+      activeThreadId = tid;
+      document.getElementById('chatEmptyState').classList.add('hidden');
+      document.getElementById('chatActivePane').classList.remove('hidden');
+      renderChatThreads(); renderActiveChat(); markThreadRead(tid);
+    };
+    function renderActiveChat() {
+      const t = buildThreads().find(x => x.threadId === activeThreadId);
+      if (!t) return;
+      document.getElementById('activeChatPatient').textContent = t.patientName;
+      document.getElementById('activeChatMeta').textContent = `${t.patientPhone || '-'} • ${t.doctor}`;
+      const box = document.getElementById('activeChatMessages');
+      box.innerHTML = t.messages.map(m => `<div class="flex ${m.sender==='admin'?'justify-end':'justify-start'}"><div class="max-w-[78%] px-3 py-2 rounded-2xl text-xs ${m.sender==='admin'?'bg-indigo-600 text-white':'bg-slate-800 border border-slate-700'}"><p>${escapeHtml(m.text)}</p></div></div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    document.getElementById('adminReplyForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); if (!activeThreadId) return;
+      const inp = document.getElementById('adminReplyInput'); const text = inp.value.trim(); if (!text) return;
+      const t = buildThreads().find(x => x.threadId === activeThreadId);
+      await addDoc(collection(db, "clinic_chats"), { threadId: activeThreadId, patientName: t?.patientName||'Bemor', patientPhone: t?.patientPhone||'', doctor: t?.doctor||'Umumiy', sender: 'admin', senderName: 'Administrator', text, readByAdmin: true, readByPatient: false, createdAt: Date.now() });
+      inp.value = '';
+    });
+    window.deleteActiveThread = async () => {
+      if (!activeThreadId || !confirm('O‘chirasizmi?')) return;
+      for (const m of allChats.filter(x => x.threadId === activeThreadId)) await deleteDoc(doc(db, "clinic_chats", m.id));
+      activeThreadId = null; document.getElementById('chatActivePane').classList.add('hidden'); document.getElementById('chatEmptyState').classList.remove('hidden');
+    };
+
+    // Pharmacy CRUD
+    window.openPhModal = () => document.getElementById('phFormModal').classList.remove('hidden');
+    window.closePhModal = () => document.getElementById('phFormModal').classList.add('hidden');
+    document.getElementById('phForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "clinic_pharmacies"), {
+        pharmacyId: document.getElementById('newPhId').value.trim().toUpperCase(),
+        pin: document.getElementById('newPhPin').value.trim() || '1234',
+        name: document.getElementById('newPhName').value.trim(),
+        address: document.getElementById('newPhAddr').value.trim(),
+        status: 'active',
+        createdAt: Date.now()
+      });
+      closePhModal(); showToast('Dorixona qo‘shildi!');
+    });
+    window.deletePharmacy = async (id) => { if (confirm('O‘chirasizmi?')) await deleteDoc(doc(db, "clinic_pharmacies", id)); };
+    function renderPharmacies() {
+      document.getElementById('pharmaciesAdminList').innerHTML = pharmacies.map(p => `<div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/60 flex items-center justify-between gap-2">
+        <div><strong class="text-xs">${escapeHtml(p.name)}</strong><p class="text-[11px] text-emerald-300">ID: ${escapeHtml(p.pharmacyId)} • PIN: ${escapeHtml(p.pin)}</p><p class="text-[11px] text-slate-400">${escapeHtml(p.address||'')}</p></div>
+        <button onclick="deletePharmacy('${escapeHtml(p.id)}')" class="text-rose-400 text-xs px-2 cursor-pointer">✕</button>
+      </div>`).join('') || '<p class="text-xs text-slate-500 text-center py-6">Dorixona yo‘q. Yuqoridan "+ Dorixona (AP-01)" bosing.</p>';
+    }
+    function renderRxAdmin() {
+      document.getElementById('rxAdminList').innerHTML = prescriptions.map(r => `<div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/60 space-y-1">
+        <div class="flex justify-between"><span class="font-mono text-xs font-bold text-indigo-300">${escapeHtml(r.rxCode)}</span><span class="text-[10px] px-2 py-0.5 rounded-full ${r.status==='dispensed'?'bg-emerald-500/20 text-emerald-300':'bg-amber-500/20 text-amber-300'}">${r.status==='dispensed'?'Berildi ✅':'Kutilmoqda'}</span></div>
+        <p class="text-xs">${escapeHtml(r.patientName)} (${escapeHtml(r.patientPhone)}) → ${escapeHtml(r.doctorName)}</p>
+        <p class="text-[11px] text-slate-300 whitespace-pre-line">${escapeHtml(r.medications)}</p>
+      </div>`).join('') || '<p class="text-xs text-slate-500 text-center py-6">Hali retseptlar yo‘q.</p>';
+    }
+
     function updateStats() {
       document.getElementById('statActiveDocs').textContent = `${doctors.filter(d => d.status === 'in').length} / ${doctors.length}`;
       const norm = appointments.map(a => ({ status: 'waiting', ...a }));
       document.getElementById('statWaiting').textContent = norm.filter(a => a.status === 'waiting').length;
       document.getElementById('statInProgress').textContent = norm.filter(a => a.status === 'in_progress').length;
-      document.getElementById('statCompleted').textContent = norm.filter(a => a.status === 'completed').length;
+      document.getElementById('statPatients').textContent = patients.length;
+      document.getElementById('statRx').textContent = prescriptions.length;
+      const unread = allChats.filter(m => m.sender === 'patient' && m.readByAdmin === false).length;
+      document.getElementById('statUnreadChats').textContent = unread;
+      const badge = document.getElementById('tabUnreadBadge');
+      if (badge) { badge.textContent = unread; badge.classList.toggle('hidden', unread === 0); }
     }
- 
+
     window.exportAppointmentsCSV = () => {
-      const rows = [["#", "Bemor", "Telefon", "Shifokor", "Sana", "Vaqt", "Holat", "Izoh"]];
-      appointments.forEach((a, i) => rows.push([i+1, a.name || "", a.phone || "", a.doctor || "", a.date || "", a.time || "", a.status || "waiting", a.adminNote || a.note || ""]));
-      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'yumd-med-navbatlar.csv';
-      link.click();
+      const rows = [["#", "Bemor", "Telefon", "Shifokor", "Sana", "Vaqt", "Holat"]];
+      appointments.forEach((a, i) => rows.push([i+1, a.name||"", a.phone||"", a.doctor||"", a.date||"", a.time||"", a.status||"waiting"]));
+      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'yumd-med-navbatlar.csv'; a.click();
     };
   </script>
 </body>
 </html>
+

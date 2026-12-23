@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>YuMD Med v6.0 — Shifokor Kabineti (ID)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Inter', sans-serif; overflow-x: hidden; } input, select, textarea { font-size: 16px; }</style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div id="toastBox" class="fixed top-5 right-5 z-[100] flex flex-col gap-2"></div>
+
+  <!-- Shifokor ID bilan kirish -->
+  <div id="docLogin" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-teal-950/30 to-slate-950">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-indigo-500 flex items-center justify-center font-bold text-white text-xl">🩺</div>
+        <div><h1 class="font-bold text-lg">Shifokor Kabineti</h1><p class="text-xs text-slate-400">Shaxsiy ID va PIN bilan kirish (v6.0)</p></div>
+      </div>
+      <form id="docLoginForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Shifokor ID (masalan: <code class="text-emerald-400">DR-101</code>)</label>
+          <input id="docIdInput" type="text" required placeholder="DR-101" class="w-full uppercase bg-slate-800 text-sm px-4 py-3 rounded-xl border border-slate-700 focus:outline-none focus:border-teal-500">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">PIN kod (standart: <code class="text-emerald-400">1234</code>)</label>
+          <input id="docPinInput" type="password" required placeholder="••••" class="w-full bg-slate-800 text-sm px-4 py-3 rounded-xl border border-slate-700 focus:outline-none focus:border-teal-500">
+        </div>
+        <p id="docLoginErr" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></p>
+        <button type="submit" id="docLoginBtn" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-semibold py-3 rounded-xl cursor-pointer">Kabinetga kirish</button>
+      </form>
+      <a href="index.html" class="block text-center text-xs text-slate-400 hover:text-white mt-4">← Asosiy saytga qaytish</a>
+    </div>
+  </div>
+
+  <!-- Shifokor Paneli -->
+  <div id="docDashboard" class="hidden max-w-6xl mx-auto p-4 md:p-6 space-y-5">
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+      <div>
+        <h1 id="docWelcome" class="font-bold text-lg">Dr. Aziz Karimov</h1>
+        <p id="docMeta" class="text-xs text-teal-400">DR-101 • Terapevt • 101-xona</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="changeMyStatus('in')" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 text-xs font-semibold cursor-pointer">🟢 Ishda</button>
+        <button onclick="changeMyStatus('break')" class="px-3 py-1.5 rounded-lg bg-amber-600/20 text-amber-300 border border-amber-500/40 text-xs font-semibold cursor-pointer">🟡 Tanaffus</button>
+        <button onclick="changeMyStatus('out')" class="px-3 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 border border-rose-500/40 text-xs font-semibold cursor-pointer">🔴 Ketdim</button>
+        <button onclick="openRxModal('', '', '')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer">+ E-Rx Retsept</button>
+        <button id="docLogoutBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs cursor-pointer">Chiqish</button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="font-bold text-base mb-1">Mening navbatlarim</h2>
+        <p class="text-xs text-slate-400 mb-3">Bemorni chaqiring yoki qabuldan so‘ng elektron retsept (E-Rx) yozing.</p>
+        <div id="myQueueList" class="space-y-3 max-h-[540px] overflow-y-auto"></div>
+      </section>
+
+      <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="font-bold text-base mb-1">Men yozgan retseptlar (E-Rx)</h2>
+        <p class="text-xs text-slate-400 mb-3">Bemor RX kodni dorixonaga ko‘rsatadi.</p>
+        <div id="myRxList" class="space-y-3 max-h-[540px] overflow-y-auto"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- E-Rx Retsept Yozish Modali -->
+  <div id="rxModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <form id="rxForm" class="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">💊 Yangi Elektron Retsept (E-Rx)</h3>
+        <button type="button" onclick="closeRxModal()" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Bemor ismi *</label>
+          <input id="rxPatientName" type="text" required placeholder="Jasur Aliyev" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Bemor telefoni *</label>
+          <input id="rxPatientPhone" type="tel" required placeholder="+998 90 123 45 67" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
+        </div>
+      </div>
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">Bemor ID (ixtiyoriy)</label>
+        <input id="rxPatientId" type="text" placeholder="BM-1234" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
+      </div>
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">Dorilar ro‘yxati va dozalari *</label>
+        <textarea id="rxMeds" rows="4" required placeholder="1. Paratsetamol 500mg — 1 tabletka, kuniga 2 mahal&#10;2. Vitamin C — 1 paket, kuniga 1 mahal" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700"></textarea>
+      </div>
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">Shifokor tavsiyasi / izoh</label>
+        <input id="rxNote" type="text" placeholder="Ovqatdan keyin 5 kun qabul qilinsin" class="w-full bg-slate-800 text-sm px-3.5 py-2.5 rounded-xl border border-slate-700">
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeRxModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs cursor-pointer">Bekor</button>
+        <button type="submit" id="saveRxBtn" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white cursor-pointer">Retseptni chiqarish</button>
+      </div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, updateDoc, doc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD7E_7QcVBGaJ8AZTV24JhbRoQn9mWfrbo",
+      authDomain: "xmegmed.firebaseapp.com",
+      projectId: "xmegmed",
+      storageBucket: "xmegmed.firebasestorage.app",
+      messagingSenderId: "861806316882",
+      appId: "1:861806316882:web:50c26302277600f8597e8b",
+      measurementId: "G-VPKNJ1NGER"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let me = null, appointments = [], prescriptions = [];
+    const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const normalizePhone = p => String(p || '').replace(/[^\d+]/g, '');
+
+    function toast(msg, err = false) {
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl text-xs font-medium shadow-xl border ${err ? 'bg-rose-950 border-rose-500/50 text-rose-100' : 'bg-slate-900 border-teal-500/50 text-teal-100'}`;
+      el.textContent = msg;
+      document.getElementById('toastBox').appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    const saved = sessionStorage.getItem('yumd_doc_session');
+    if (saved) { try { me = JSON.parse(saved); startPanel(); } catch (_) {} }
+
+    document.getElementById('docLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('docLoginErr');
+      errBox.classList.add('hidden');
+      const id = document.getElementById('docIdInput').value.trim().toUpperCase();
+      const pin = document.getElementById('docPinInput').value.trim();
+      try {
+        const snap = await getDocs(collection(db, "clinic_doctors"));
+        let found = null;
+        snap.forEach(d => {
+          const data = d.data();
+          if (String(data.docId || '').toUpperCase() === id) found = { id: d.id, ...data };
+        });
+        if (!found) throw new Error('Shifokor ID topilmadi. Admin panelda DR-ID ni tekshiring.');
+        if (String(found.pin || '1234') !== pin) throw new Error('PIN kod noto‘g‘ri!');
+        me = found;
+        sessionStorage.setItem('yumd_doc_session', JSON.stringify(me));
+        startPanel();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('docLogoutBtn').onclick = () => { sessionStorage.removeItem('yumd_doc_session'); location.reload(); };
+
+    function startPanel() {
+      document.getElementById('docLogin').classList.add('hidden');
+      document.getElementById('docDashboard').classList.remove('hidden');
+      document.getElementById('docWelcome').textContent = me.name;
+      document.getElementById('docMeta').textContent = `${me.docId || ''} • ${me.specialty || ''} • ${me.room || ''}`;
+
+      onSnapshot(collection(db, "clinic_appointments"), (s) => {
+        const list = [];
+        s.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        appointments = list.filter(a => a.doctorId === me.docId || (a.doctor || '').includes(me.name));
+        renderQueue();
+      });
+
+      onSnapshot(collection(db, "clinic_prescriptions"), (s) => {
+        const list = [];
+        s.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        prescriptions = list.filter(r => r.doctorId === me.docId);
+        renderRx();
+      });
+    }
+
+    window.changeMyStatus = async (st) => {
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const labels = { in: `${now} da ishga kirdi`, break: `${now} da tanaffusda`, out: `${now} da ketdi` };
+      try {
+        await updateDoc(doc(db, "clinic_doctors", me.id), { status: st, lastAction: labels[st], updatedAt: Date.now() });
+        toast('Holatingiz yangilandi — asosiy saytda ham ko‘rindi!');
+      } catch (err) { toast('Xatolik: ' + err.message, true); }
+    };
+
+    window.setAppStatus = async (id, status) => {
+      try { await updateDoc(doc(db, "clinic_appointments", id), { status }); toast('Navbat holati yangilandi'); }
+      catch (err) { toast('Xatolik: ' + err.message, true); }
+    };
+
+    window.openRxModal = (name, phone, pid) => {
+      document.getElementById('rxPatientName').value = name || '';
+      document.getElementById('rxPatientPhone').value = phone || '';
+      document.getElementById('rxPatientId').value = pid || '';
+      document.getElementById('rxMeds').value = '';
+      document.getElementById('rxNote').value = '';
+      document.getElementById('rxModal').classList.remove('hidden');
+    };
+    window.closeRxModal = () => document.getElementById('rxModal').classList.add('hidden');
+
+    document.getElementById('rxForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rxCode = `RX-${Math.floor(1000 + Math.random() * 9000)}`;
+      const btn = document.getElementById('saveRxBtn');
+      btn.disabled = true;
+      try {
+        await addDoc(collection(db, "clinic_prescriptions"), {
+          rxCode,
+          doctorId: me.docId,
+          doctorName: `${me.name} (${me.specialty || ''})`,
+          patientName: document.getElementById('rxPatientName').value.trim(),
+          patientPhone: document.getElementById('rxPatientPhone').value.trim(),
+          phoneNorm: normalizePhone(document.getElementById('rxPatientPhone').value),
+          patientId: document.getElementById('rxPatientId').value.trim().toUpperCase(),
+          medications: document.getElementById('rxMeds').value.trim(),
+          instructions: document.getElementById('rxNote').value.trim(),
+          status: 'active',
+          createdAt: Date.now()
+        });
+        closeRxModal();
+        toast(`✅ Elektron retsept chiqarildi! Kod: ${rxCode}`);
+      } catch (err) { toast('Xatolik: ' + err.message, true); }
+      finally { btn.disabled = false; }
+    });
+
+    function renderQueue() {
+      const box = document.getElementById('myQueueList');
+      if (!appointments.length) { box.innerHTML = '<p class="text-xs text-slate-500 py-8 text-center">Hozircha sizga yozilgan bemorlar yo‘q.</p>'; return; }
+      const b = { waiting: ['bg-amber-500/20 text-amber-300', 'Kutmoqda'], in_progress: ['bg-indigo-500/20 text-indigo-300', 'Qabulda'], completed: ['bg-emerald-500/20 text-emerald-300', 'Tugadi'] };
+      box.innerHTML = appointments.map((a, i) => {
+        const [cls, txt] = b[a.status || 'waiting'] || b.waiting;
+        return `<div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/60 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <strong class="text-sm">#${i+1} ${escapeHtml(a.name)}</strong>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${cls}">${txt}</span>
+          </div>
+          <p class="text-xs text-slate-400">📞 ${escapeHtml(a.phone)} • 📅 ${escapeHtml(a.date)} | ⏰ ${escapeHtml(a.time)}</p>
+          ${a.note ? `<p class="text-xs text-slate-300">Shikoyat: ${escapeHtml(a.note)}</p>` : ''}
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${a.status === 'waiting' ? `<button onclick="setAppStatus('${escapeHtml(a.id)}','in_progress')" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold cursor-pointer">▶ Chaqirish</button>` : ''}
+            ${a.status !== 'completed' ? `<button onclick="setAppStatus('${escapeHtml(a.id)}','completed')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 text-emerald-300 text-xs cursor-pointer">✓ Tugatish</button>` : ''}
+            <button onclick="openRxModal('${escapeHtml(a.name)}','${escapeHtml(a.phone)}','${escapeHtml(a.patientId||'')}')" class="px-2.5 py-1.5 rounded-lg bg-teal-600/20 text-teal-300 border border-teal-500/30 text-xs font-semibold cursor-pointer">💊 E-Rx yozish</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderRx() {
+      const box = document.getElementById('myRxList');
+      if (!prescriptions.length) { box.innerHTML = '<p class="text-xs text-slate-500 py-8 text-center">Hali retsept chiqarilmagan.</p>'; return; }
+      box.innerHTML = prescriptions.map(r => {
+        const done = r.status === 'dispensed';
+        return `<div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/60 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-xs text-indigo-300 bg-indigo-500/15 px-2 py-0.5 rounded">${escapeHtml(r.rxCode)}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full ${done ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${done ? 'Berildi ✅' : 'Kutilmoqda'}</span>
+          </div>
+          <p class="text-xs font-semibold">${escapeHtml(r.patientName)} <span class="text-slate-400 font-normal">• ${escapeHtml(r.patientPhone)}</span></p>
+          <p class="text-[11px] text-slate-300 whitespace-pre-line">${escapeHtml(r.medications)}</p>
+        </div>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
+
