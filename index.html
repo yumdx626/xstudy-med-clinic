@@ -25,7 +25,7 @@
       </nav>
     </div>
   </header>
-
+ 
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
@@ -35,6 +35,8 @@
         <div class="hero-btns">
           <a href="#booking" class="btn btn-primary">Qabulga yozilish</a>
           <button type="button" id="hero-chat-btn" class="btn xmeg-btn">💬 Jonli chat</button>
+          <a href="doctor.html" class="btn btn-outline">🩺 Shifokor kirishi</a>
+          <a href="pharmacy.html" class="btn btn-outline">💊 Dorixona</a>
         </div>
       </div>
       <div class="hero-stats">
@@ -45,7 +47,7 @@
       </div>
     </div>
   </section>
-
+ 
   <section id="services" class="section">
     <div class="container">
       <div class="section-header">
@@ -62,7 +64,7 @@
       </div>
     </div>
   </section>
-
+ 
   <section id="doctors" class="section bg-light">
     <div class="container">
       <div class="section-header">
@@ -79,7 +81,7 @@
       </div>
     </div>
   </section>
-
+ 
   <section id="booking" class="section">
     <div class="container booking-grid">
       <div class="form-box">
@@ -123,7 +125,7 @@
           <button type="submit" id="submit-booking-btn" class="btn btn-primary full-width">Navbatni tasdiqlash</button>
         </form>
       </div>
-
+ 
       <div id="my-appointments" class="appointments-box">
         <div class="cab-header">
           <div>
@@ -132,38 +134,42 @@
           </div>
           <button type="button" id="cabinetLogoutBtn" class="btn-mini-logout hidden">Chiqish</button>
         </div>
-
+ 
         <div class="cab-tabs">
           <button type="button" id="cabTabQueue" class="cab-tab active">📅 Navbatlar (<span id="cab-q-count">0</span>)</button>
           <button type="button" id="cabTabRx" class="cab-tab">💊 Retseptlar (<span id="cab-rx-count">0</span>)</button>
         </div>
-
+ 
         <div id="appointments-list" class="appointments-list">
           <p class="empty-msg">Yuklanmoqda...</p>
         </div>
         <div id="prescriptions-list" class="appointments-list hidden">
           <p class="empty-msg">Retseptlarni ko‘rish uchun telefon raqam bilan kiring.</p>
         </div>
-
+ 
         <div class="xmeg-box-footer">
           <p>Retsept kodini (masalan, <b>RX-1234</b>) hamkor dorixonada ko‘rsatib dori olishingiz mumkin.</p>
+          <div class="role-links-row">
+            <a href="doctor.html" class="xmeg-doc-link">🩺 Shifokor paneli</a>
+            <a href="pharmacy.html" class="xmeg-doc-link">💊 Dorixona paneli</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
-
+ 
   <!-- Bemor Telefon + PIN Kirish / Ro'yxatdan o'tish Modali -->
   <div id="patientAuthModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <button id="closePatientAuthModal" class="modal-close" title="Yopish">✕</button>
       <h3 style="margin-bottom:4px;">Bemor shaxsiy kabineti</h3>
       <p class="sub" style="margin-bottom:1rem;">Telefon raqam va 4 xonali PIN kod orqali kiring yoki 5 soniyada ro‘yxatdan o‘ting.</p>
-
+ 
       <div class="auth-mode-tabs">
         <button type="button" id="authModeLogin" class="cab-tab active">Kirish</button>
         <button type="button" id="authModeRegister" class="cab-tab">Ro‘yxatdan o‘tish</button>
       </div>
-
+ 
       <form id="patientAuthForm" class="auth-form">
         <div id="authNameGroup" class="form-group hidden">
           <label for="authNameInput">Ism va familiya</label>
@@ -182,7 +188,7 @@
       </form>
     </div>
   </div>
-
+ 
   <!-- Shifokor Batafsil Modali -->
   <div id="docProfileModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -209,14 +215,14 @@
       </div>
     </div>
   </div>
-
+ 
   <!-- Floating Chat Tugmasi -->
   <button type="button" id="floating-chat-btn" class="xmeg-floating-widget" title="Klinika bilan jonli chat">
     <span class="live-dot"></span>
     <span>Jonli Chat</span>
     <span id="chat-unread-badge" class="chat-unread-badge hidden">0</span>
   </button>
-
+ 
   <!-- Jonli Chat Oynasi -->
   <aside id="liveChatDrawer" class="chat-drawer hidden" aria-label="YuMD Med Jonli Chat">
     <div class="chat-header">
@@ -232,44 +238,47 @@
         <button type="button" id="closeChatDrawer" class="chat-close-btn" title="Yopish">✕</button>
       </div>
     </div>
-
+ 
     <div class="chat-context-bar">
       <label for="chatDoctorSelect">Shifokor:</label>
       <select id="chatDoctorSelect">
         <option value="Umumiy qabulxona">Umumiy qabulxona</option>
       </select>
     </div>
-
+ 
     <form id="chatIdentityForm" class="chat-identity-box hidden">
       <p>Suhbatni boshlash uchun ismingizni kiriting:</p>
       <input type="text" id="chatPatientName" placeholder="Ismingiz (masalan: Jasur)" required />
       <input type="tel" id="chatPatientPhone" placeholder="Telefon (+998 90 ...)" />
       <button type="submit" class="btn btn-primary full-width">Chatni boshlash</button>
     </form>
-
+ 
     <div id="chatMessagesBox" class="chat-messages">
       <div class="chat-welcome">Assalomu alaykum! Savolingizni yozing — xabaringiz darhol admin va shifokor paneliga boradi.</div>
     </div>
-
+ 
     <div id="chatQuickChips" class="chat-quick-chips">
       <button type="button" class="quick-chip" data-text="Qabul narxi qancha?">Narx?</button>
       <button type="button" class="quick-chip" data-text="Bugun bo‘sh vaqt bormi?">Bo‘sh vaqt?</button>
       <button type="button" class="quick-chip" data-text="Klinika ish vaqti va manzilini yuboring.">Ish vaqti?</button>
       <button type="button" class="quick-chip" data-text="Retseptim qaysi dorixonada bor?">Retsept?</button>
     </div>
-
+ 
     <form id="chatSendForm" class="chat-input-bar">
       <input type="text" id="chatMessageInput" placeholder="Xabar yozing..." autocomplete="off" required />
       <button type="submit" id="chatSendBtn" class="chat-send-btn" title="Yuborish">➤</button>
     </form>
   </aside>
-
+ 
   <div id="toast-container" class="toast-container"></div>
-
+ 
   <footer class="footer">
     <div class="container footer-content">
       <p>© 2026 YuMD Med Clinic v6.0 • <a href="https://xmegmed.vercel.app" target="_blank" class="link-accent">xmegmed</a></p>
       <p class="footer-links">
+        <a href="doctor.html">🩺 Shifokor</a>
+        <a href="pharmacy.html">💊 Dorixona</a>
+        <a href="admin.html">🔒 Admin</a>
         <a href="https://yumdx626.github.io/cv.html" target="_blank">YuMD CV ↗</a>
       </p>
     </div>
