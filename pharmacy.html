@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YuMD Med v6.0 — Dorixona Kabineti (ID)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div id="toastBox" class="fixed top-5 right-5 z-[100] flex flex-col gap-2"></div>
+ 
+  <!-- Dorixona ID Login -->
+  <div id="phLogin" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-emerald-950/30 to-slate-950">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-bold text-white text-xl">💊</div>
+        <div><h1 class="font-bold text-lg">Dorixona Kabineti</h1><p class="text-xs text-slate-400">E-Rx Retseptlarni tekshirish (v6.0)</p></div>
+      </div>
+      <form id="phLoginForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Dorixona ID (standart: <code class="text-emerald-400">AP-01</code>)</label>
+          <input id="phIdInput" type="text" required placeholder="AP-01" class="w-full uppercase bg-slate-800 text-sm px-4 py-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">PIN kod (standart: <code class="text-emerald-400">1234</code>)</label>
+          <input id="phPinInput" type="password" required placeholder="••••" class="w-full bg-slate-800 text-sm px-4 py-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
+        </div>
+        <p id="phLoginErr" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl cursor-pointer">Dorixonaga kirish</button>
+      </form>
+      <a href="index.html" class="block text-center text-xs text-slate-400 hover:text-white mt-4">← Asosiy saytga qaytish</a>
+    </div>
+  </div>
+ 
+  <!-- Dorixona Paneli -->
+  <div id="phDashboard" class="hidden max-w-5xl mx-auto p-4 md:p-6 space-y-5">
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+      <div>
+        <h1 id="phName" class="font-bold text-lg">YuMD Hamkor Dorixona</h1>
+        <p id="phMeta" class="text-xs text-emerald-400">AP-01 • Toshkent</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs">Asosiy sayt ↗</a>
+        <button id="phLogoutBtn" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/30 text-xs cursor-pointer">Chiqish</button>
+      </div>
+    </header>
+ 
+    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+      <label class="block text-xs text-slate-400 mb-2">Retsept kodi (<b>RX-1234</b>) yoki bemor telefon raqamini qidiring:</label>
+      <input id="rxSearchInput" type="text" placeholder="Masalan: RX-4821 yoki +998901234567" class="w-full bg-slate-800 text-sm px-4 py-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
+    </div>
+ 
+    <div id="rxResults" class="space-y-3"></div>
+  </div>
+ 
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, updateDoc, doc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+ 
+    const firebaseConfig = {
+      apiKey: "AIzaSyD7E_7QcVBGaJ8AZTV24JhbRoQn9mWfrbo",
+      authDomain: "xmegmed.firebaseapp.com",
+      projectId: "xmegmed",
+      storageBucket: "xmegmed.firebasestorage.app",
+      messagingSenderId: "861806316882",
+      appId: "1:861806316882:web:50c26302277600f8597e8b",
+      measurementId: "G-VPKNJ1NGER"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+ 
+    let ph = null, allRx = [], search = '';
+    const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const normalizePhone = p => String(p || '').replace(/[^\d+]/g, '');
+ 
+    function toast(msg, err = false) {
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl text-xs font-medium shadow-xl border ${err ? 'bg-rose-950 border-rose-500/50 text-rose-100' : 'bg-slate-900 border-emerald-500/50 text-emerald-100'}`;
+      el.textContent = msg;
+      document.getElementById('toastBox').appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+ 
+    const saved = sessionStorage.getItem('yumd_ph_session');
+    if (saved) { try { ph = JSON.parse(saved); startPanel(); } catch (_) {} }
+ 
+    document.getElementById('phLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('phLoginErr');
+      errBox.classList.add('hidden');
+      const id = document.getElementById('phIdInput').value.trim().toUpperCase();
+      const pin = document.getElementById('phPinInput').value.trim();
+      try {
+        const snap = await getDocs(collection(db, "clinic_pharmacies"));
+        let found = null;
+        snap.forEach(d => {
+          const data = d.data();
+          if (String(data.pharmacyId || '').toUpperCase() === id) found = { id: d.id, ...data };
+        });
+        if (!found) throw new Error('Dorixona ID topilmadi. Admin panelda "+ Standart dorixona (AP-01)" tugmasini bosing.');
+        if (found.status === 'blocked') throw new Error('Ushbu dorixona vaqtincha bloklangan.');
+        if (String(found.pin || '1234') !== pin) throw new Error('PIN kod noto‘g‘ri!');
+        ph = found;
+        sessionStorage.setItem('yumd_ph_session', JSON.stringify(ph));
+        startPanel();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    });
+ 
+    document.getElementById('phLogoutBtn').onclick = () => { sessionStorage.removeItem('yumd_ph_session'); location.reload(); };
+    document.getElementById('rxSearchInput').oninput = (e) => { search = e.target.value.trim().toLowerCase(); renderRx(); };
+ 
+    function startPanel() {
+      document.getElementById('phLogin').classList.add('hidden');
+      document.getElementById('phDashboard').classList.remove('hidden');
+      document.getElementById('phName').textContent = ph.name;
+      document.getElementById('phMeta').textContent = `${ph.pharmacyId} • ${ph.address || 'Hamkor dorixona'}`;
+ 
+      onSnapshot(collection(db, "clinic_prescriptions"), (s) => {
+        const list = [];
+        s.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        allRx = list;
+        renderRx();
+      });
+    }
+ 
+    window.dispenseRx = async (id, code) => {
+      if (!confirm(`${code} retsept bo‘yicha dori berilganini tasdiqlaysizmi?`)) return;
+      try {
+        await updateDoc(doc(db, "clinic_prescriptions", id), {
+          status: 'dispensed',
+          dispensedBy: `${ph.name} (${ph.pharmacyId})`,
+          dispensedAt: Date.now()
+        });
+        toast(`✅ ${code} retsept yakunlandi!`);
+      } catch (err) { toast('Xatolik: ' + err.message, true); }
+    };
+ 
+    function renderRx() {
+      const box = document.getElementById('rxResults');
+      const sNorm = normalizePhone(search);
+      const list = allRx.filter(r =>
+        !search ||
+        (r.rxCode || '').toLowerCase().includes(search) ||
+        (r.patientName || '').toLowerCase().includes(search) ||
+        (r.patientPhone || '').toLowerCase().includes(search) ||
+        (sNorm && normalizePhone(r.patientPhone).includes(sNorm))
+      );
+      if (!list.length) {
+        box.innerHTML = '<div class="text-center py-12 text-slate-500 text-sm bg-slate-900 border border-slate-800 rounded-2xl">Mos retsept topilmadi.</div>';
+        return;
+      }
+      box.innerHTML = list.map(r => {
+        const done = r.status === 'dispensed';
+        return `<div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono font-bold text-sm text-indigo-300 bg-indigo-500/20 px-3 py-1 rounded-lg">${escapeHtml(r.rxCode)}</span>
+              <span class="text-xs px-2.5 py-1 rounded-full ${done ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${done ? '✅ Berildi' : '⏳ Kutilmoqda'}</span>
+            </div>
+            <span class="text-xs text-slate-400">${r.createdAt ? new Date(r.createdAt).toLocaleString('uz-UZ') : ''}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <p><span class="text-slate-400">Bemor:</span> <strong>${escapeHtml(r.patientName)}</strong> (${escapeHtml(r.patientPhone)})</p>
+            <p><span class="text-slate-400">Shifokor:</span> <strong>${escapeHtml(r.doctorName)}</strong></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 text-xs whitespace-pre-line">${escapeHtml(r.medications)}</div>
+          ${r.instructions ? `<p class="text-xs text-teal-300">ℹ️ ${escapeHtml(r.instructions)}</p>` : ''}
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] text-slate-400">${done ? 'Bergan dorixona: ' + escapeHtml(r.dispensedBy || '') : 'Tasdiqlangandan keyin qayta ishlatib bo‘lmaydi.'}</span>
+            ${!done ? `<button onclick="dispenseRx('${escapeHtml(r.id)}','${escapeHtml(r.rxCode)}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">✅ Dori berildi</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
