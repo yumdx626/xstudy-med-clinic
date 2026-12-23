@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc, updateDoc, doc, onSnapshot, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
- 
+
 const firebaseConfig = {
   apiKey: "AIzaSyD7E_7QcVBGaJ8AZTV24JhbRoQn9mWfrbo",
   authDomain: "xmegmed.firebaseapp.com",
@@ -10,17 +10,17 @@ const firebaseConfig = {
   appId: "1:861806316882:web:50c26302277600f8597e8b",
   measurementId: "G-VPKNJ1NGER"
 };
- 
+
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
- 
+
 const CACHE_DOCS_KEY = 'yumd_doctors_cache_v6';
 const PATIENT_SESSION_KEY = 'yumd_patient_session_v6';
 const CHAT_THREAD_KEY = 'yumd_chat_thread_id';
 const CHAT_NAME_KEY = 'yumd_chat_patient_name';
 const CHAT_PHONE_KEY = 'yumd_chat_patient_phone';
 const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('yumd_clinic_sync') : null;
- 
+
 let doctors = [];
 let appointments = [];
 let prescriptions = [];
@@ -29,10 +29,10 @@ let currentFilter = 'all';
 let searchTerm = '';
 let isChatOpen = false;
 let authMode = 'login';
- 
+
 let currentPatient = null;
 try { currentPatient = JSON.parse(localStorage.getItem(PATIENT_SESSION_KEY) || 'null'); } catch (_) {}
- 
+
 let chatThreadId = localStorage.getItem(CHAT_THREAD_KEY) || '';
 if (!chatThreadId) {
   chatThreadId = `chat_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -40,7 +40,7 @@ if (!chatThreadId) {
 }
 let chatPatientName = currentPatient?.name || localStorage.getItem(CHAT_NAME_KEY) || '';
 let chatPatientPhone = currentPatient?.phone || localStorage.getItem(CHAT_PHONE_KEY) || '';
- 
+
 // 8 ta standart shifokor (Shifokor ID va standart PIN bilan)
 const DEFAULT_DOCTORS = [
   { docId: 'DR-101', pin: '1234', name: 'Dr. Aziz Karimov', specialty: 'Terapevt', room: '101-xona', status: 'in', experience: '12 yil', price: '120 000 so‘m', workHours: '09:00 - 17:00', rating: '4.9', bio: 'Oliy toifali terapevt. Umumiy ichki kasalliklar diagnostikasi va individual davolash.', lastAction: '08:55 da ishga kirdi', order: 1 },
@@ -52,7 +52,7 @@ const DEFAULT_DOCTORS = [
   { docId: 'DR-107', pin: '1234', name: 'Dr. Boburmirzo Toshev', specialty: 'LOR', room: '201-xona', status: 'in', experience: '7 yil', price: '145 000 so‘m', workHours: '09:30 - 18:00', rating: '4.8', bio: 'Quloq, burun va tomoq kasalliklari hamda endoskopik diagnostika.', lastAction: '09:30 da ishga kirdi', order: 7 },
   { docId: 'DR-108', pin: '1234', name: 'Dr. Madina Ismoilova', specialty: 'Endokrinolog', room: '204-xona', status: 'in', experience: '13 yil', price: '170 000 so‘m', workHours: '10:00 - 17:00', rating: '4.9', bio: 'Qandli diabet, qalqonsimon bez va gormonal tizim mutaxassisi.', lastAction: '10:00 da ishga kirdi', order: 8 }
 ];
- 
+
 function escapeHtml(str) {
   return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
@@ -87,7 +87,7 @@ function sortDoctors(list) {
     return oa !== ob ? oa - ob : (a.name || '').localeCompare(b.name || '');
   });
 }
- 
+
 // Theme
 const themeBtn = document.getElementById('theme-toggle');
 const savedTheme = localStorage.getItem('yumd_theme') || 'light';
@@ -101,19 +101,19 @@ if (themeBtn) {
     themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
   };
 }
- 
+
 const dateInput = document.getElementById('visit-date');
 if (dateInput) {
   const today = new Date().toISOString().split('T')[0];
   dateInput.min = today;
   dateInput.value = today;
 }
- 
+
 document.getElementById('doctor-search')?.addEventListener('input', (e) => {
   searchTerm = e.target.value.toLowerCase().trim();
   renderPublicDoctors();
 });
- 
+
 // ================= BEMOR AUTENTIFIKATSIYA (TELEFON + PIN) =================
 function updatePatientUI() {
   const authBtn = document.getElementById('patientAuthBtn');
@@ -138,7 +138,7 @@ function updatePatientUI() {
   renderAppointments();
   renderPrescriptions();
 }
- 
+
 function setAuthMode(mode) {
   authMode = mode;
   const isReg = mode === 'register';
@@ -149,7 +149,7 @@ function setAuthMode(mode) {
   document.getElementById('authSubmitBtn').textContent = isReg ? 'Ro‘yxatdan o‘tish' : 'Kirish';
   document.getElementById('authErrorMsg').classList.add('hidden');
 }
- 
+
 document.getElementById('patientAuthBtn')?.addEventListener('click', () => {
   if (currentPatient) {
     document.getElementById('my-appointments')?.scrollIntoView({ behavior: 'smooth' });
@@ -163,14 +163,14 @@ document.getElementById('closePatientAuthModal')?.addEventListener('click', () =
 });
 document.getElementById('authModeLogin')?.addEventListener('click', () => setAuthMode('login'));
 document.getElementById('authModeRegister')?.addEventListener('click', () => setAuthMode('register'));
- 
+
 document.getElementById('cabinetLogoutBtn')?.addEventListener('click', () => {
   currentPatient = null;
   localStorage.removeItem(PATIENT_SESSION_KEY);
   updatePatientUI();
   showToast('Kabinetdan chiqdingiz');
 });
- 
+
 document.getElementById('patientAuthForm')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const errEl = document.getElementById('authErrorMsg');
@@ -216,7 +216,7 @@ document.getElementById('patientAuthForm')?.addEventListener('submit', async (e)
     btn.disabled = false;
   }
 });
- 
+
 // Kabinet tablari (Navbatlar / Retseptlar)
 document.getElementById('cabTabQueue')?.addEventListener('click', () => {
   document.getElementById('cabTabQueue').classList.add('active');
@@ -230,18 +230,18 @@ document.getElementById('cabTabRx')?.addEventListener('click', () => {
   document.getElementById('prescriptions-list').classList.remove('hidden');
   document.getElementById('appointments-list').classList.add('hidden');
 });
- 
+
 // ================= SHIFOKORLAR =================
 const statusMap = {
   in: { cls: 'status-in', text: '🟢 Kabinetda (Qabul ochiq)', canBook: true },
   break: { cls: 'status-break', text: '🟡 Tanaffusda', canBook: true },
   out: { cls: 'status-out', text: '🔴 Ishdan ketgan (Yopiq)', canBook: false }
 };
- 
+
 function getInitials(name) {
   return String(name || 'DR').replace(/^Dr\.?\s*/i, '').trim().split(/\s+/).filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'DR';
 }
- 
+
 function populateChatDoctorOptions() {
   const sel = document.getElementById('chatDoctorSelect');
   if (!sel) return;
@@ -253,7 +253,7 @@ function populateChatDoctorOptions() {
     }).join('');
   if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
 }
- 
+
 function renderPublicDoctors() {
   const listEl = document.getElementById('doctors-list');
   const selectEl = document.getElementById('doctor-select');
@@ -262,7 +262,7 @@ function renderPublicDoctors() {
   document.getElementById('stat-docs-online').textContent = doctors.filter(d => d.status === 'in').length;
   populateChatDoctorOptions();
   if (!listEl) return;
- 
+
   const specs = ['all', ...new Set(doctors.map(d => (d.specialty || 'Shifokor').trim()).filter(Boolean))];
   if (!specs.includes(currentFilter)) currentFilter = 'all';
   if (filtersEl) {
@@ -271,14 +271,14 @@ function renderPublicDoctors() {
       btn.onclick = () => { currentFilter = btn.dataset.filter; renderPublicDoctors(); };
     });
   }
- 
+
   const filtered = doctors.filter(d => {
     const spec = (d.specialty || '').trim();
     const mSpec = currentFilter === 'all' || spec === currentFilter;
     const mText = !searchTerm || (d.name || '').toLowerCase().includes(searchTerm) || spec.toLowerCase().includes(searchTerm) || (d.room || '').toLowerCase().includes(searchTerm);
     return mSpec && mText;
   });
- 
+
   if (!filtered.length) {
     listEl.innerHTML = '<p class="empty-msg">Qidiruv bo‘yicha shifokor topilmadi.</p>';
   } else {
@@ -306,7 +306,7 @@ function renderPublicDoctors() {
         </div>`;
     }).join('');
   }
- 
+
   listEl.querySelectorAll('.select-doc').forEach(btn => {
     btn.onclick = () => {
       if (selectEl) {
@@ -319,7 +319,7 @@ function renderPublicDoctors() {
   });
   listEl.querySelectorAll('.detail-doc').forEach(btn => { btn.onclick = () => window.openDocModal(btn.dataset.id); });
   listEl.querySelectorAll('.open-doc-chat').forEach(btn => { btn.onclick = () => openChatDrawer(btn.dataset.doc); });
- 
+
   if (selectEl) {
     const prev = selectEl.value;
     selectEl.innerHTML = `<option value="">Shifokorni tanlang...</option>` +
@@ -332,7 +332,7 @@ function renderPublicDoctors() {
     updateSelectedDocMeta();
   }
 }
- 
+
 function updateSelectedDocMeta() {
   const selectEl = document.getElementById('doctor-select');
   const metaEl = document.getElementById('selected-doc-meta');
@@ -344,7 +344,7 @@ function updateSelectedDocMeta() {
   } else metaEl.classList.add('hidden');
 }
 document.getElementById('doctor-select')?.addEventListener('change', updateSelectedDocMeta);
- 
+
 window.openDocModal = (id) => {
   const d = doctors.find(item => item.id === id);
   if (!d) return;
@@ -379,7 +379,7 @@ window.openDocModal = (id) => {
   document.getElementById('docProfileModal').classList.remove('hidden');
 };
 document.getElementById('closeDocModal')?.addEventListener('click', () => document.getElementById('docProfileModal').classList.add('hidden'));
- 
+
 // ================= NAVBATLAR & RETSEPTLAR =================
 function renderAppointments() {
   const listEl = document.getElementById('appointments-list');
@@ -409,7 +409,7 @@ function renderAppointments() {
   ).join('');
   listEl.querySelectorAll('.open-app-chat').forEach(btn => { btn.onclick = () => openChatDrawer(btn.dataset.doc); });
 }
- 
+
 function renderPrescriptions() {
   const box = document.getElementById('prescriptions-list');
   if (!box) return;
@@ -430,7 +430,7 @@ function renderPrescriptions() {
     return `
       <div class="appointment-item">
         <div class="app-top">
-          <span class="rx-code-badge">${escapeHtml(r.rxCode)}</span>
+          <span class="rx-code-badge">${escapeHtml(r.rxCode)}</span><button type="button" class="rx-copy-btn" onclick="copyRxCode('${escapeHtml(r.rxCode)}')">📋 Nusxa</button>
           <span class="status-pill ${isDone ? 'status-in' : 'status-break'}" style="margin:0;">${isDone ? '✅ Dorixonada berildi' : '⏳ Kutilmoqda'}</span>
         </div>
         <div class="app-doc" style="margin-top:6px;">🩺 ${escapeHtml(r.doctorName || 'Shifokor')}</div>
@@ -440,7 +440,7 @@ function renderPrescriptions() {
       </div>`;
   }).join('');
 }
- 
+
 document.getElementById('appointment-form')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = document.getElementById('submit-booking-btn');
@@ -473,7 +473,7 @@ document.getElementById('appointment-form')?.addEventListener('submit', async (e
     btn.disabled = false; btn.textContent = 'Navbatni tasdiqlash';
   }
 });
- 
+
 // ================= JONLI CHAT =================
 function syncChatIdentityUI() {
   const hasName = Boolean(chatPatientName.trim());
@@ -557,7 +557,7 @@ document.getElementById('chatSendForm')?.addEventListener('submit', async (e) =>
     inp.value = '';
   } catch (err) { showToast('Xabar yuborilmadi: ' + (err.code || err.message), true); }
 });
- 
+
 // ================= SYNC =================
 if (syncChannel) {
   syncChannel.onmessage = (e) => {
@@ -568,7 +568,7 @@ if (syncChannel) {
     }
   };
 }
- 
+
 async function initDefaultDoctorsIfEmpty() {
   try {
     const snap = await getDocs(collection(db, "clinic_doctors"));
@@ -577,7 +577,7 @@ async function initDefaultDoctorsIfEmpty() {
     }
   } catch (_) {}
 }
- 
+
 async function startCloudSync() {
   try {
     const cached = JSON.parse(localStorage.getItem(CACHE_DOCS_KEY) || 'null');
@@ -585,7 +585,7 @@ async function startCloudSync() {
   } catch (_) {}
   updatePatientUI();
   await initDefaultDoctorsIfEmpty();
- 
+
   onSnapshot(collection(db, "clinic_doctors"), (snap) => {
     const list = [];
     snap.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -594,7 +594,7 @@ async function startCloudSync() {
     renderPublicDoctors();
     setSyncBadge(`● Jonli sinxronizatsiya faol (${doctors.length} shifokor)`, false);
   }, () => setSyncBadge('⚠ Firestore ruxsatlarini tekshiring', true));
- 
+
   onSnapshot(collection(db, "clinic_appointments"), (snap) => {
     const list = [];
     snap.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -602,7 +602,7 @@ async function startCloudSync() {
     appointments = list;
     renderAppointments();
   });
- 
+
   onSnapshot(collection(db, "clinic_prescriptions"), (snap) => {
     const list = [];
     snap.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -610,7 +610,7 @@ async function startCloudSync() {
     prescriptions = list;
     renderPrescriptions();
   });
- 
+
   onSnapshot(query(collection(db, "clinic_chats"), where("threadId", "==", chatThreadId)), (snap) => {
     const list = [];
     snap.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -625,5 +625,46 @@ async function startCloudSync() {
     }
   });
 }
- 
+
 startCloudSync();
+
+
+// === Universal v6.1: Mobil menyu, Pastki bar va E-Rx nusxalash ===
+window.copyRxCode = (code) => {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => toast(`📋 ${code} nusxalandi!`)).catch(() => toast(code));
+  } else {
+    toast(`Kod: ${code}`);
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const mBtn = document.getElementById('mobileMenuBtn');
+  const mDrawer = document.getElementById('mobileDrawer');
+  if (mBtn && mDrawer) {
+    mBtn.addEventListener('click', () => {
+      const open = mDrawer.classList.toggle('hidden');
+      mBtn.textContent = open ? '☰' : '✕';
+    });
+    mDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mDrawer.classList.add('hidden');
+      mBtn.textContent = '☰';
+    }));
+  }
+  const mbnChat = document.getElementById('mbnChatBtn');
+  if (mbnChat) {
+    mbnChat.addEventListener('click', () => {
+      const trigger = document.getElementById('floating-chat-btn');
+      if (trigger) trigger.click();
+    });
+  }
+  // Sync nav-count into mobile bottom bar count
+  const navCount = document.getElementById('nav-count');
+  const mbnCount = document.getElementById('mbn-count');
+  if (navCount && mbnCount && typeof MutationObserver !== 'undefined') {
+    mbnCount.textContent = navCount.textContent;
+    new MutationObserver(() => { mbnCount.textContent = navCount.textContent; })
+      .observe(navCount, { childList: true, characterData: true, subtree: true });
+  }
+});
+
