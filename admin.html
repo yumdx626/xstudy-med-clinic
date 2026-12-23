@@ -2,15 +2,17 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
   <title>YuMD Med v6.0 — Administrator Paneli</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Inter', sans-serif; }</style>
+  <style>body { font-family: 'Inter', sans-serif; overflow-x: hidden; } input, select, textarea { font-size: 16px; }</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
   <div id="adminToastContainer" class="fixed top-5 right-5 z-[100] flex flex-col gap-2"></div>
- 
+
   <div id="adminLogin" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-indigo-950/30 to-slate-950">
     <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl">
       <div class="flex items-center gap-3 mb-5">
@@ -27,7 +29,7 @@
       <a href="index.html" class="block text-center text-xs text-slate-400 hover:text-white mt-4">← Asosiy saytga qaytish</a>
     </div>
   </div>
- 
+
   <div id="adminDashboard" class="hidden max-w-7xl mx-auto p-4 md:p-6 space-y-5">
     <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl">
       <div class="flex items-center gap-3">
@@ -47,7 +49,7 @@
         <button id="adminLogoutBtn" class="px-3 py-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/30 text-xs cursor-pointer">Chiqish</button>
       </div>
     </header>
- 
+
     <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Shifokorlar</p><h3 id="statActiveDocs" class="text-xl font-bold text-emerald-400 mt-1">0 / 0</h3></div>
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Kutmoqda</p><h3 id="statWaiting" class="text-xl font-bold text-amber-400 mt-1">0</h3></div>
@@ -56,7 +58,7 @@
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Retseptlar</p><h3 id="statRx" class="text-xl font-bold text-teal-400 mt-1">0</h3></div>
       <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><p class="text-[11px] text-slate-400">Yangi xabarlar</p><h3 id="statUnreadChats" class="text-xl font-bold text-rose-400 mt-1">0</h3></div>
     </div>
- 
+
     <div class="flex flex-wrap gap-2 bg-slate-900 border border-slate-800 p-1.5 rounded-2xl w-fit">
       <button onclick="switchAdminTab('main')" id="tabBtn-main" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white cursor-pointer">🩺 Shifokorlar & Navbatlar</button>
       <button onclick="switchAdminTab('messages')" id="tabBtn-messages" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 flex items-center gap-2 cursor-pointer">
@@ -64,7 +66,7 @@
       </button>
       <button onclick="switchAdminTab('pharmacy')" id="tabBtn-pharmacy" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 cursor-pointer">💊 Dorixona & E-Rx</button>
     </div>
- 
+
     <!-- TAB 1: Shifokorlar & Navbatlar -->
     <div id="tabPanel-main" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col">
@@ -74,7 +76,7 @@
         </div>
         <div id="doctorsAdminList" class="space-y-3 flex-1 overflow-y-auto max-h-[650px]"></div>
       </section>
- 
+
       <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div><h2 class="font-bold text-base">Jonli navbatlar</h2><p class="text-xs text-slate-400">Chaqirish, izoh qoldirish va yakunlash</p></div>
@@ -89,16 +91,16 @@
         <div id="queueAdminList" class="space-y-3 flex-1 overflow-y-auto max-h-[600px]"></div>
       </section>
     </div>
- 
+
     <!-- TAB 2: Xabarlar -->
     <div id="tabPanel-messages" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col h-[600px]">
+      <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col h-[400px] lg:h-[600px]">
         <h2 class="font-bold text-base mb-1">Suhbatlar</h2>
         <p id="chatSyncNote" class="text-[11px] text-slate-400 mb-3">Bemorlardan kelgan jonli xabarlar</p>
         <input id="chatSearchInput" type="text" placeholder="Qidirish..." class="w-full mb-3 bg-slate-800 text-xs px-3.5 py-2.5 rounded-xl border border-slate-700">
         <div id="chatThreadsList" class="space-y-2 flex-1 overflow-y-auto pr-1"></div>
       </section>
-      <section class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col h-[600px] overflow-hidden">
+      <section class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col h-[400px] lg:h-[600px] overflow-hidden">
         <div id="chatEmptyState" class="flex-1 flex flex-col items-center justify-center text-slate-500 text-sm p-6 text-center">
           <p class="text-3xl mb-2">💬</p><p>Chap tarafdan bemor suhbatini tanlang.</p>
         </div>
@@ -115,7 +117,7 @@
         </div>
       </section>
     </div>
- 
+
     <!-- TAB 3: Dorixona ID & Retseptlar -->
     <div id="tabPanel-pharmacy" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
       <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
@@ -132,10 +134,10 @@
       </section>
     </div>
   </div>
- 
+
   <!-- Shifokor Modali -->
   <div id="docFormModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <form id="docForm" class="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+    <form id="docForm" class="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-3">
       <div class="flex items-center justify-between"><h3 id="docFormTitle" class="font-bold text-base">Shifokor</h3><button type="button" onclick="closeDocFormModal()" class="text-slate-400 cursor-pointer">✕</button></div>
       <input type="hidden" id="editDocId" />
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -154,10 +156,10 @@
       <div class="flex justify-end gap-2"><button type="button" onclick="closeDocFormModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs">Bekor</button><button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-xs font-semibold text-white cursor-pointer">Saqlash</button></div>
     </form>
   </div>
- 
+
   <!-- Dorixona Modali -->
   <div id="phFormModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <form id="phForm" class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+    <form id="phForm" class="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-3">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base">Yangi Dorixona (ID)</h3><button type="button" onclick="closePhModal()" class="text-slate-400 cursor-pointer">✕</button></div>
       <div class="grid grid-cols-2 gap-3">
         <div><label class="block text-[11px] text-slate-400 mb-1">Dorixona ID *</label><input id="newPhId" type="text" required placeholder="AP-02" class="w-full uppercase bg-slate-800 text-sm px-3 py-2 rounded-xl border border-slate-700"></div>
@@ -168,11 +170,11 @@
       <div class="flex justify-end gap-2"><button type="button" onclick="closePhModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs">Bekor</button><button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-xs font-semibold text-white cursor-pointer">Qo‘shish</button></div>
     </form>
   </div>
- 
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
- 
+
     const firebaseConfig = {
       apiKey: "AIzaSyD7E_7QcVBGaJ8AZTV24JhbRoQn9mWfrbo",
       authDomain: "xmegmed.firebaseapp.com",
@@ -186,7 +188,7 @@
     const db = getFirestore(app);
     const CACHE_DOCS_KEY = 'yumd_doctors_cache_v6';
     const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('yumd_clinic_sync') : null;
- 
+
     const DEFAULT_DOCTORS = [
       { docId: 'DR-101', pin: '1234', name: 'Dr. Aziz Karimov', specialty: 'Terapevt', room: '101-xona', status: 'in', experience: '12 yil', price: '120 000 so‘m', workHours: '09:00 - 17:00', rating: '4.9', bio: 'Oliy toifali terapevt.', lastAction: '08:55 da ishga kirdi', order: 1 },
       { docId: 'DR-102', pin: '1234', name: 'Dr. Malika Norova', specialty: 'Kardiolog', room: '102-xona', status: 'in', experience: '9 yil', price: '180 000 so‘m', workHours: '10:00 - 18:00', rating: '5.0', bio: 'EKG va ExoKG mutaxassisi.', lastAction: '09:45 da ishga kirdi', order: 2 },
@@ -197,14 +199,14 @@
       { docId: 'DR-107', pin: '1234', name: 'Dr. Boburmirzo Toshev', specialty: 'LOR', room: '201-xona', status: 'in', experience: '7 yil', price: '145 000 so‘m', workHours: '09:30 - 18:00', rating: '4.8', bio: 'LOR mutaxassisi.', lastAction: '09:30 da ishga kirdi', order: 7 },
       { docId: 'DR-108', pin: '1234', name: 'Dr. Madina Ismoilova', specialty: 'Endokrinolog', room: '204-xona', status: 'in', experience: '13 yil', price: '170 000 so‘m', workHours: '10:00 - 17:00', rating: '4.9', bio: 'Endokrinolog.', lastAction: '10:00 da ishga kirdi', order: 8 }
     ];
- 
+
     let doctors = [], appointments = [], allChats = [], pharmacies = [], prescriptions = [], patients = [];
     let currentQueueFilter = 'all', queueSearch = '', chatSearch = '', activeThreadId = null;
- 
+
     const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     const formatTime = ts => ts ? new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
     const sortDoctors = list => [...list].sort((a, b) => (Number(a.order)||9999) - (Number(b.order)||9999));
- 
+
     function showToast(msg, isError = false) {
       const el = document.createElement('div');
       el.className = `px-4 py-3 rounded-xl text-xs font-medium shadow-xl border ${isError ? 'bg-rose-950 border-rose-500/50 text-rose-100' : 'bg-slate-900 border-emerald-500/50 text-emerald-100'}`;
@@ -212,13 +214,13 @@
       document.getElementById('adminToastContainer').appendChild(el);
       setTimeout(() => el.remove(), 4000);
     }
- 
+
     function broadcastDoctors(list) {
       const sorted = sortDoctors(list);
       try { localStorage.setItem(CACHE_DOCS_KEY, JSON.stringify(sorted)); } catch (_) {}
       if (syncChannel) syncChannel.postMessage({ type: 'doctors_updated', doctors: sorted });
     }
- 
+
     window.switchAdminTab = (tab) => {
       ['main', 'messages', 'pharmacy'].forEach(t => {
         document.getElementById(`tabPanel-${t}`).classList.toggle('hidden', t !== tab);
@@ -227,7 +229,7 @@
           : "px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 flex items-center gap-2 cursor-pointer";
       });
     };
- 
+
     if (sessionStorage.getItem('yumd_admin_auth') === 'true') showDashboard();
     document.getElementById('loginForm').onsubmit = (e) => {
       e.preventDefault();
@@ -237,23 +239,23 @@
     document.getElementById('adminLogoutBtn').onclick = () => { sessionStorage.removeItem('yumd_admin_auth'); location.reload(); };
     document.getElementById('queueSearchInput').oninput = (e) => { queueSearch = e.target.value.toLowerCase(); renderQueue(); };
     document.getElementById('chatSearchInput').oninput = (e) => { chatSearch = e.target.value.toLowerCase(); renderChatThreads(); };
- 
+
     function showDashboard() {
       document.getElementById('adminLogin').classList.add('hidden');
       document.getElementById('adminDashboard').classList.remove('hidden');
- 
+
       onSnapshot(collection(db, "clinic_doctors"), (s) => {
         const list = []; s.forEach(d => list.push({ id: d.id, ...d.data() }));
         doctors = sortDoctors(list); broadcastDoctors(doctors); renderDoctors(); updateStats();
         document.getElementById('adminSyncStatus').textContent = `● Firebase Real-Time faol (${doctors.length} shifokor)`;
       }, err => { document.getElementById('adminSyncStatus').textContent = `⚠ Xato: ${err.code || err.message}`; });
- 
+
       onSnapshot(collection(db, "clinic_appointments"), (s) => {
         const list = []; s.forEach(d => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
         appointments = list; renderQueue(); updateStats();
       });
- 
+
       onSnapshot(collection(db, "clinic_patients"), (s) => { patients = s.docs.map(d => ({ id: d.id, ...d.data() })); updateStats(); });
       onSnapshot(collection(db, "clinic_pharmacies"), (s) => { pharmacies = s.docs.map(d => ({ id: d.id, ...d.data() })); renderPharmacies(); });
       onSnapshot(collection(db, "clinic_prescriptions"), (s) => {
@@ -261,14 +263,14 @@
         list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         prescriptions = list; renderRxAdmin(); updateStats();
       });
- 
+
       onSnapshot(collection(db, "clinic_chats"), (s) => {
         const list = []; s.forEach(d => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
         allChats = list; renderChatThreads(); if (activeThreadId) { renderActiveChat(); markThreadRead(activeThreadId); } updateStats();
       });
     }
- 
+
     // Seeders
     window.seedDefaultDoctors = async () => {
       const existing = new Set(doctors.map(d => (d.name||'').toLowerCase()));
@@ -282,7 +284,7 @@
       await addDoc(collection(db, "clinic_pharmacies"), { pharmacyId: 'AP-01', pin: '1234', name: 'YuMD Hamkor Dorixona #1', address: 'Toshkent, Markaz', status: 'active', createdAt: Date.now() });
       showToast('AP-01 (PIN: 1234) dorixona qo‘shildi!');
     };
- 
+
     // Doctors CRUD
     window.setDoctorStatus = async (id, st) => {
       const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -330,7 +332,7 @@
       closeDocFormModal();
       showToast('Shifokor saqlandi!');
     });
- 
+
     function renderDoctors() {
       const b = { in: ['bg-emerald-500/20 text-emerald-300', 'Ishda'], break: ['bg-amber-500/20 text-amber-300', 'Tanaffus'], out: ['bg-rose-500/20 text-rose-300', 'Ketgan'] };
       document.getElementById('doctorsAdminList').innerHTML = doctors.map(d => {
@@ -348,7 +350,7 @@
         </div>`;
       }).join('') || '<p class="text-xs text-slate-500 text-center py-6">Shifokorlar yo‘q.</p>';
     }
- 
+
     // Queue
     window.setQueueFilter = (f) => {
       currentQueueFilter = f;
@@ -368,7 +370,7 @@
         </div>
       </div>`).join('') || '<p class="text-xs text-slate-500 text-center py-8">Navbatlar topilmadi.</p>';
     }
- 
+
     // Chat
     function buildThreads() {
       const m = new Map();
@@ -419,7 +421,7 @@
       for (const m of allChats.filter(x => x.threadId === activeThreadId)) await deleteDoc(doc(db, "clinic_chats", m.id));
       activeThreadId = null; document.getElementById('chatActivePane').classList.add('hidden'); document.getElementById('chatEmptyState').classList.remove('hidden');
     };
- 
+
     // Pharmacy CRUD
     window.openPhModal = () => document.getElementById('phFormModal').classList.remove('hidden');
     window.closePhModal = () => document.getElementById('phFormModal').classList.add('hidden');
@@ -449,7 +451,7 @@
         <p class="text-[11px] text-slate-300 whitespace-pre-line">${escapeHtml(r.medications)}</p>
       </div>`).join('') || '<p class="text-xs text-slate-500 text-center py-6">Hali retseptlar yo‘q.</p>';
     }
- 
+
     function updateStats() {
       document.getElementById('statActiveDocs').textContent = `${doctors.filter(d => d.status === 'in').length} / ${doctors.length}`;
       const norm = appointments.map(a => ({ status: 'waiting', ...a }));
@@ -462,7 +464,7 @@
       const badge = document.getElementById('tabUnreadBadge');
       if (badge) { badge.textContent = unread; badge.classList.toggle('hidden', unread === 0); }
     }
- 
+
     window.exportAppointmentsCSV = () => {
       const rows = [["#", "Bemor", "Telefon", "Shifokor", "Sana", "Vaqt", "Holat"]];
       appointments.forEach((a, i) => rows.push([i+1, a.name||"", a.phone||"", a.doctor||"", a.date||"", a.time||"", a.status||"waiting"]));
@@ -472,3 +474,4 @@
   </script>
 </body>
 </html>
+
