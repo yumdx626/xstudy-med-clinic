@@ -2,15 +2,17 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
   <title>YuMD Med v6.0 — Shifokor Kabineti (ID)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Inter', sans-serif; }</style>
+  <style>body { font-family: 'Inter', sans-serif; overflow-x: hidden; } input, select, textarea { font-size: 16px; }</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen">
   <div id="toastBox" class="fixed top-5 right-5 z-[100] flex flex-col gap-2"></div>
- 
+
   <!-- Shifokor ID bilan kirish -->
   <div id="docLogin" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-teal-950/30 to-slate-950">
     <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl">
@@ -33,7 +35,7 @@
       <a href="index.html" class="block text-center text-xs text-slate-400 hover:text-white mt-4">← Asosiy saytga qaytish</a>
     </div>
   </div>
- 
+
   <!-- Shifokor Paneli -->
   <div id="docDashboard" class="hidden max-w-6xl mx-auto p-4 md:p-6 space-y-5">
     <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
@@ -49,14 +51,14 @@
         <button id="docLogoutBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs cursor-pointer">Chiqish</button>
       </div>
     </header>
- 
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5">
         <h2 class="font-bold text-base mb-1">Mening navbatlarim</h2>
         <p class="text-xs text-slate-400 mb-3">Bemorni chaqiring yoki qabuldan so‘ng elektron retsept (E-Rx) yozing.</p>
         <div id="myQueueList" class="space-y-3 max-h-[540px] overflow-y-auto"></div>
       </section>
- 
+
       <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
         <h2 class="font-bold text-base mb-1">Men yozgan retseptlar (E-Rx)</h2>
         <p class="text-xs text-slate-400 mb-3">Bemor RX kodni dorixonaga ko‘rsatadi.</p>
@@ -64,10 +66,10 @@
       </section>
     </div>
   </div>
- 
+
   <!-- E-Rx Retsept Yozish Modali -->
   <div id="rxModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <form id="rxForm" class="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3.5">
+    <form id="rxForm" class="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-3.5">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base">💊 Yangi Elektron Retsept (E-Rx)</h3>
         <button type="button" onclick="closeRxModal()" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
@@ -100,11 +102,11 @@
       </div>
     </form>
   </div>
- 
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, updateDoc, doc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
- 
+
     const firebaseConfig = {
       apiKey: "AIzaSyD7E_7QcVBGaJ8AZTV24JhbRoQn9mWfrbo",
       authDomain: "xmegmed.firebaseapp.com",
@@ -116,11 +118,11 @@
     };
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
- 
+
     let me = null, appointments = [], prescriptions = [];
     const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     const normalizePhone = p => String(p || '').replace(/[^\d+]/g, '');
- 
+
     function toast(msg, err = false) {
       const el = document.createElement('div');
       el.className = `px-4 py-3 rounded-xl text-xs font-medium shadow-xl border ${err ? 'bg-rose-950 border-rose-500/50 text-rose-100' : 'bg-slate-900 border-teal-500/50 text-teal-100'}`;
@@ -128,10 +130,10 @@
       document.getElementById('toastBox').appendChild(el);
       setTimeout(() => el.remove(), 4000);
     }
- 
+
     const saved = sessionStorage.getItem('yumd_doc_session');
     if (saved) { try { me = JSON.parse(saved); startPanel(); } catch (_) {} }
- 
+
     document.getElementById('docLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const errBox = document.getElementById('docLoginErr');
@@ -155,15 +157,15 @@
         errBox.classList.remove('hidden');
       }
     });
- 
+
     document.getElementById('docLogoutBtn').onclick = () => { sessionStorage.removeItem('yumd_doc_session'); location.reload(); };
- 
+
     function startPanel() {
       document.getElementById('docLogin').classList.add('hidden');
       document.getElementById('docDashboard').classList.remove('hidden');
       document.getElementById('docWelcome').textContent = me.name;
       document.getElementById('docMeta').textContent = `${me.docId || ''} • ${me.specialty || ''} • ${me.room || ''}`;
- 
+
       onSnapshot(collection(db, "clinic_appointments"), (s) => {
         const list = [];
         s.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -171,7 +173,7 @@
         appointments = list.filter(a => a.doctorId === me.docId || (a.doctor || '').includes(me.name));
         renderQueue();
       });
- 
+
       onSnapshot(collection(db, "clinic_prescriptions"), (s) => {
         const list = [];
         s.forEach(d => list.push({ id: d.id, ...d.data() }));
@@ -180,7 +182,7 @@
         renderRx();
       });
     }
- 
+
     window.changeMyStatus = async (st) => {
       const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       const labels = { in: `${now} da ishga kirdi`, break: `${now} da tanaffusda`, out: `${now} da ketdi` };
@@ -189,12 +191,12 @@
         toast('Holatingiz yangilandi — asosiy saytda ham ko‘rindi!');
       } catch (err) { toast('Xatolik: ' + err.message, true); }
     };
- 
+
     window.setAppStatus = async (id, status) => {
       try { await updateDoc(doc(db, "clinic_appointments", id), { status }); toast('Navbat holati yangilandi'); }
       catch (err) { toast('Xatolik: ' + err.message, true); }
     };
- 
+
     window.openRxModal = (name, phone, pid) => {
       document.getElementById('rxPatientName').value = name || '';
       document.getElementById('rxPatientPhone').value = phone || '';
@@ -204,7 +206,7 @@
       document.getElementById('rxModal').classList.remove('hidden');
     };
     window.closeRxModal = () => document.getElementById('rxModal').classList.add('hidden');
- 
+
     document.getElementById('rxForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const rxCode = `RX-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -229,7 +231,7 @@
       } catch (err) { toast('Xatolik: ' + err.message, true); }
       finally { btn.disabled = false; }
     });
- 
+
     function renderQueue() {
       const box = document.getElementById('myQueueList');
       if (!appointments.length) { box.innerHTML = '<p class="text-xs text-slate-500 py-8 text-center">Hozircha sizga yozilgan bemorlar yo‘q.</p>'; return; }
@@ -251,7 +253,7 @@
         </div>`;
       }).join('');
     }
- 
+
     function renderRx() {
       const box = document.getElementById('myRxList');
       if (!prescriptions.length) { box.innerHTML = '<p class="text-xs text-slate-500 py-8 text-center">Hali retsept chiqarilmagan.</p>'; return; }
@@ -270,3 +272,4 @@
   </script>
 </body>
 </html>
+
