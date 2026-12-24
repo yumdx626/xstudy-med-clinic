@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="manifest.json" />
-  <title>YuMD Med v6.1 — Onlayn Klinika va Bemor Kabineti</title>
+  <title>YuMD Med v6.4 — Onlayn Klinika va Bemor Kabineti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
   <header class="navbar">
@@ -42,7 +42,7 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
-        <span class="tag"><span class="live-dot-teal"></span> v6.1 • Mobil va Desktop Uchun Universal Klinika</span>
+        <span class="tag"><span class="live-dot-teal"></span> v6.4 • Mobil va Desktop Uchun Universal Klinika</span>
         <h1>Sog‘lig‘ingizni tajribali mutaxassislarga ishoning.</h1>
         <p>Telefon raqam bilan 10 soniyada kiring — navbatlar, jonli chat va shifokor yozgan <b>elektron retseptlar (E-Rx)</b> bir joyda.</p>
         <div class="hero-btns">
@@ -146,9 +146,11 @@
           <button type="button" id="cabinetLogoutBtn" class="btn-mini-logout hidden">Chiqish</button>
         </div>
 
-        <div class="cab-tabs">
+        <div class="cab-tabs" style="flex-wrap:wrap;">
           <button type="button" id="cabTabQueue" class="cab-tab active">📅 Navbatlar (<span id="cab-q-count">0</span>)</button>
           <button type="button" id="cabTabRx" class="cab-tab">💊 Retseptlar (<span id="cab-rx-count">0</span>)</button>
+          <button type="button" id="cabTabVitals" class="cab-tab">📈 Ko‘rsatkichlarim</button>
+          <button type="button" id="cabTabHistory" class="cab-tab">📋 Kasallik tarixim</button>
         </div>
 
         <div id="appointments-list" class="appointments-list">
@@ -156,6 +158,43 @@
         </div>
         <div id="prescriptions-list" class="appointments-list hidden">
           <p class="empty-msg">Retseptlarni ko‘rish uchun telefon raqam bilan kiring.</p>
+        </div>
+
+        <!-- v6.4: Bemor kasallik ko'rsatkichlari (Vitals) -->
+        <div id="vitals-panel" class="appointments-list hidden">
+          <form id="vitalForm" style="display:grid;gap:8px;margin-bottom:12px;padding:12px;border-radius:12px;background:rgba(13,148,136,0.06);border:1px solid rgba(13,148,136,0.2);">
+            <div style="font-size:13px;font-weight:700;">Yangi sog‘liq ko‘rsatkichi kiritish</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input type="text" id="vitalBp" placeholder="Qon bosimi (120/80)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+              <input type="number" id="vitalPulse" placeholder="Puls (72)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+              <input type="number" step="0.1" id="vitalTemp" placeholder="Harorat (36.6°C)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+              <input type="number" step="0.1" id="vitalSugar" placeholder="Qand (mmol/L)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+            </div>
+            <input type="number" step="0.1" id="vitalWeight" placeholder="Vazn (kg)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+            <input type="text" id="vitalNote" placeholder="Izoh (masalan: Ertalab och qoringa)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+            <button type="submit" class="btn btn-primary full-width">+ Ko‘rsatkichni saqlash</button>
+          </form>
+          <div id="vitals-list" style="display:flex;flex-direction:column;gap:8px;">
+            <p class="empty-msg">Ko‘rsatkich kiritish uchun kabinetga kiring.</p>
+          </div>
+        </div>
+
+        <!-- v6.4: Kasallik tarixi + DMED JShShIR -->
+        <div id="history-panel" class="appointments-list hidden">
+          <form id="dmedLinkForm" style="display:grid;gap:8px;margin-bottom:12px;padding:12px;border-radius:12px;background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);">
+            <div style="font-size:13px;font-weight:700;">🌐 DMED bilan bog‘lash (JShShIR)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input type="text" id="patPinflInput" maxlength="14" placeholder="14 raqamli JShShIR" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+              <input type="text" id="patDmedIdInput" placeholder="DMED ID (ixtiyoriy)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="patDmedStatusBadge" style="font-size:12px;color:#64748b;">Holat: kiritilmagan</span>
+              <button type="submit" class="btn btn-primary" style="padding:7px 14px;font-size:13px;">Saqlash</button>
+            </div>
+          </form>
+          <div id="medical-history-list" style="display:flex;flex-direction:column;gap:8px;">
+            <p class="empty-msg">Kasallik tarixini ko‘rish uchun kabinetga kiring.</p>
+          </div>
         </div>
 
         <div class="xmeg-box-footer">
@@ -281,14 +320,13 @@
 
   <footer class="footer">
     <div class="container footer-content">
-      <p>© 2026 YuMD Med Clinic v6.1 • <a href="https://xmegmed.vercel.app" target="_blank" class="link-accent">xmegmed</a></p>
+      <p>© 2026 YuMD Med Clinic v6.4 • <a href="https://xmegmed.vercel.app" target="_blank" class="link-accent">xmegmed</a></p>
       <p class="footer-links">
-        <a href="admin.html">🔒 Admin</a>
         <a href="https://yumdx626.github.io/cv.html" target="_blank">YuMD CV ↗</a>
       </p>
     </div>
   </footer>
-  <script type="module" src="script.js?v=9"></script>
+  <script type="module" src="script.js?v=11"></script>
 
   <!-- Mobil Pastki Navigatsiya (faqat telefonlarda) -->
   <nav class="mobile-bottom-nav" aria-label="Tezkor navigatsiya">
@@ -300,4 +338,3 @@
   </nav>
 </body>
 </html>
-
