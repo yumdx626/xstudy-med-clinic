@@ -668,3 +668,156 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+
+// === v6.2: Bemor Ko'rsatkichlari (Vitals), Kasallik tarixi va DMED JShShIR ===
+let currentPatientRecord = null;
+
+function setV62CabTab(tab) {
+  const map = {
+    queue: ['cabTabQueue', 'appointments-list'],
+    rx: ['cabTabRx', 'prescriptions-list'],
+    vitals: ['cabTabVitals', 'vitals-panel'],
+    history: ['cabTabHistory', 'history-panel']
+  };
+  Object.entries(map).forEach(([k, [btnId, panelId]]) => {
+    const b = document.getElementById(btnId);
+    const p = document.getElementById(panelId);
+    if (b) b.classList.toggle('active', k === tab);
+    if (p) p.classList.toggle('hidden', k !== tab);
+  });
+}
+
+function renderPatientV62() {
+  const vList = document.getElementById('vitals-list');
+  const hList = document.getElementById('medical-history-list');
+  const badge = document.getElementById('patDmedStatusBadge');
+  if (!vList || !hList) return;
+
+  if (!currentPatientRecord) {
+    vList.innerHTML = '<p class="empty-msg">Ko‘rsatkichlarni ko‘rish va yozish uchun kabinetga kiring.</p>';
+    hList.innerHTML = '<p class="empty-msg">Kasallik tarixini ko‘rish uchun kabinetga kiring.</p>';
+    if (badge) badge.textContent = 'Holat: kiritilmagan';
+    return;
+  }
+
+  const p = currentPatientRecord;
+  const pinflIn = document.getElementById('patPinflInput');
+  const dmedIn = document.getElementById('patDmedIdInput');
+  if (pinflIn && document.activeElement !== pinflIn) pinflIn.value = p.pinfl || '';
+  if (dmedIn && document.activeElement !== dmedIn) dmedIn.value = p.dmedId || '';
+  if (badge) {
+    badge.textContent = p.dmedStatus === 'synced'
+      ? 'Holat: DMED sinxron ✅'
+      : (p.pinfl || p.dmedId) ? 'Holat: sinxron kutmoqda ⏳' : 'Holat: ulanmagan';
+  }
+
+  const vitals = [...(p.vitals || [])].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  vList.innerHTML = vitals.length
+    ? vitals.map(v => `<div class="app-card" style="padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:12px;">${escapeHtml(v.date || '')}</strong>
+          <button type="button" onclick="deleteMyVital('${escapeHtml(v.id)}')" style="border:none;background:none;color:#ef4444;cursor:pointer;font-size:12px;">✕ O‘chirish</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin-top:4px;">
+          ${v.bp ? `<span>❤️ <b>${escapeHtml(v.bp)}</b></span>` : ''}
+          ${v.pulse ? `<span>💓 <b>${escapeHtml(v.pulse)}</b></span>` : ''}
+          ${v.temp ? `<span>🌡 <b>${escapeHtml(v.temp)}°C</b></span>` : ''}
+          ${v.sugar ? `<span>🩸 <b>${escapeHtml(v.sugar)}</b></span>` : ''}
+          ${v.weight ? `<span>⚖️ <b>${escapeHtml(v.weight)} kg</b></span>` : ''}
+        </div>
+        ${v.note ? `<div style="font-size:11px;color:#64748b;margin-top:3px;">${escapeHtml(v.note)}</div>` : ''}
+      </div>`).join('')
+    : '<p class="empty-msg">Hozircha ko‘rsatkich kiritilmagan.</p>';
+
+  const hist = [...(p.medicalHistory || [])].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  hList.innerHTML = hist.length
+    ? hist.map(h => `<div class="app-card" style="padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <strong style="font-size:13px;color:#0f766e;">${escapeHtml(h.diagnosis)}</strong>
+          <span style="font-size:11px;color:#64748b;">${escapeHtml(h.date || '')}</span>
+        </div>
+        <p style="font-size:12px;margin:4px 0;white-space:pre-line;">${escapeHtml(h.treatment)}</p>
+        ${h.note ? `<p style="font-size:11px;color:#64748b;">${escapeHtml(h.note)}</p>` : ''}
+        <p style="font-size:11px;color:#94a3b8;margin-top:2px;">Shifokor: ${escapeHtml(h.doctorName || '')}</p>
+      </div>`).join('')
+    : '<p class="empty-msg">Shifokor hali kasallik tarixi yozuvi qo‘shmagan.</p>';
+}
+
+window.deleteMyVital = async (vitalId) => {
+  if (!currentPatientRecord) return;
+  try {
+    const next = (currentPatientRecord.vitals || []).filter(v => v.id !== vitalId);
+    await updateDoc(doc(db, "clinic_patients", currentPatientRecord.id), { vitals: next });
+    toast('Ko‘rsatkich o‘chirildi.');
+  } catch (err) { toast('Xatolik: ' + err.message, true); }
+};
+
+// Listen to live clinic_patients for logged-in patient
+onSnapshot(collection(db, "clinic_patients"), (snap) => {
+  if (!currentPatient || !currentPatient.phone) { currentPatientRecord = null; renderPatientV62(); return; }
+  const pNorm = normalizePhone(currentPatient.phone);
+  let found = null;
+  snap.forEach(d => {
+    const data = d.data();
+    if ((currentPatient.patientId && data.patientId === currentPatient.patientId) ||
+        (pNorm && normalizePhone(data.phone) === pNorm)) {
+      found = { id: d.id, ...data };
+    }
+  });
+  currentPatientRecord = found;
+  renderPatientV62();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const tQ = document.getElementById('cabTabQueue');
+  const tR = document.getElementById('cabTabRx');
+  const tV = document.getElementById('cabTabVitals');
+  const tH = document.getElementById('cabTabHistory');
+  if (tQ) tQ.addEventListener('click', () => setV62CabTab('queue'));
+  if (tR) tR.addEventListener('click', () => setV62CabTab('rx'));
+  if (tV) tV.addEventListener('click', () => setV62CabTab('vitals'));
+  if (tH) tH.addEventListener('click', () => setV62CabTab('history'));
+
+  const vForm = document.getElementById('vitalForm');
+  if (vForm) {
+    vForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentPatientRecord) { toast('Avval telefon va PIN bilan kabinetga kiring!', true); return; }
+      const bp = document.getElementById('vitalBp').value.trim();
+      const pulse = document.getElementById('vitalPulse').value.trim();
+      const temp = document.getElementById('vitalTemp').value.trim();
+      const sugar = document.getElementById('vitalSugar').value.trim();
+      const weight = document.getElementById('vitalWeight').value.trim();
+      const note = document.getElementById('vitalNote').value.trim();
+      if (!bp && !pulse && !temp && !sugar && !weight && !note) { toast('Kamida bitta ko‘rsatkich kiriting.', true); return; }
+      const item = {
+        id: 'VT-' + Date.now(), ts: Date.now(), date: new Date().toLocaleString('uz-UZ'),
+        bp, pulse, temp, sugar, weight, note
+      };
+      try {
+        await updateDoc(doc(db, "clinic_patients", currentPatientRecord.id), {
+          vitals: [...(currentPatientRecord.vitals || []), item],
+          dmedStatus: 'pending'
+        });
+        vForm.reset();
+        toast('✅ Ko‘rsatkichingiz saqlandi — shifokor ko‘radi!');
+      } catch (err) { toast('Xatolik: ' + err.message, true); }
+    });
+  }
+
+  const dForm = document.getElementById('dmedLinkForm');
+  if (dForm) {
+    dForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentPatientRecord) { toast('Avval kabinetga kiring!', true); return; }
+      const pinfl = document.getElementById('patPinflInput').value.trim();
+      const dmedId = document.getElementById('patDmedIdInput').value.trim();
+      try {
+        await updateDoc(doc(db, "clinic_patients", currentPatientRecord.id), {
+          pinfl, dmedId, dmedStatus: (pinfl || dmedId) ? 'pending' : 'not_linked'
+        });
+        toast('✅ DMED / JShShIR ma’lumoti saqlandi!');
+      } catch (err) { toast('Xatolik: ' + err.message, true); }
+    });
+  }
+});

@@ -3,83 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="manifest" href="manifest.json" />
-  <title>YuMD Med v6.0 — Dorixona Kabineti (ID)</title>
+  <title>Dorixona — YuMD Med</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Inter', sans-serif; overflow-x: hidden; } input, select, textarea { font-size: 16px; }</style>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; overflow-x: hidden; }
+    input, select, textarea { font-size: 16px; }
+    .tab-btn.active { color: #0f766e; border-color: #0f766e; font-weight: 600; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
-  <div id="toastBox" class="fixed top-5 right-5 z-[100] flex flex-col gap-2"></div>
+<body class="min-h-screen">
+  <div id="toastBox" class="fixed top-4 right-4 z-[100] flex flex-col gap-2"></div>
 
-  <!-- Dorixona ID Login -->
-  <div id="phLogin" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-emerald-950/30 to-slate-950">
-    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl">
-      <div class="flex items-center gap-3 mb-5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-bold text-white text-xl">💊</div>
-        <div><h1 class="font-bold text-lg">Dorixona Kabineti</h1><p class="text-xs text-slate-400">E-Rx Retseptlarni tekshirish (v6.0)</p></div>
+  <!-- Login -->
+  <div id="phLogin" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-lg">D</div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">Dorixona kabineti</h1>
+          <p class="text-xs text-slate-500">YuMD Med • E-Rx va aloqa</p>
+        </div>
       </div>
       <form id="phLoginForm" class="space-y-3.5">
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Dorixona ID (standart: <code class="text-emerald-400">AP-01</code>)</label>
-          <input id="phIdInput" type="text" required placeholder="AP-01" class="w-full uppercase bg-slate-800 text-sm px-4 py-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
+          <label class="block text-xs font-medium text-slate-600 mb-1">Dorixona ID</label>
+          <input id="phIdInput" type="text" required placeholder="AP-01" class="w-full uppercase bg-slate-50 text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600">
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">PIN kod (standart: <code class="text-emerald-400">1234</code>)</label>
-          <input id="phPinInput" type="password" required placeholder="••••" class="w-full bg-slate-800 text-sm px-4 py-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
+          <label class="block text-xs font-medium text-slate-600 mb-1">PIN kod</label>
+          <input id="phPinInput" type="password" inputmode="numeric" required placeholder="••••" class="w-full bg-slate-50 text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600">
         </div>
-        <p id="phLoginErr" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></p>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl cursor-pointer">Dorixonaga kirish</button>
+        <p id="phLoginErr" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl cursor-pointer transition">Kirish</button>
       </form>
-      <a href="index.html" class="block text-center text-xs text-slate-400 hover:text-white mt-4">← Asosiy saytga qaytish</a>
+      <a href="index.html" class="block text-center text-xs text-slate-500 hover:text-slate-800 mt-5">← Asosiy sayt</a>
     </div>
   </div>
 
-  <!-- Dorixona Paneli -->
-  <div id="phDashboard" class="hidden max-w-5xl mx-auto p-4 md:p-6 space-y-5">
-    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-      <div>
-        <h1 id="phName" class="font-bold text-lg">YuMD Hamkor Dorixona</h1>
-        <p id="phMeta" class="text-xs text-emerald-400">AP-01 • Toshkent</p>
-      </div>
-      <div class="flex gap-2">
-        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs">Asosiy sayt ↗</a>
-        <button id="phLogoutBtn" class="px-3.5 py-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/30 text-xs cursor-pointer">Chiqish</button>
+  <!-- Dashboard -->
+  <div id="phDashboard" class="hidden min-h-screen flex flex-col">
+    <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 py-3">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h1 id="phName" class="font-bold text-base truncate">Dorixona</h1>
+          <p id="phMeta" class="text-xs text-slate-500 truncate">AP-01</p>
+        </div>
+        <button id="phLogoutBtn" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-medium cursor-pointer shrink-0">Chiqish</button>
       </div>
     </header>
 
-    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-      <label class="block text-xs text-slate-400 mb-2">Retsept kodi (<b>RX-1234</b>) yoki bemor telefon raqamini qidiring:</label>
-      <div class="flex gap-2">
-        <input id="rxSearchInput" type="text" placeholder="RX-4821 yoki +998901234567" class="flex-1 min-w-0 bg-slate-800 text-sm px-4 py-3 rounded-xl border border-slate-700 focus:outline-none focus:border-emerald-500">
-        <button id="rxClearBtn" type="button" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-sm font-semibold cursor-pointer">✕</button>
-      </div>
-      <div class="flex gap-2 mt-3 overflow-x-auto pb-1">
-        <button type="button" data-filter="all" class="rx-filter-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold whitespace-nowrap cursor-pointer">Barchasi</button>
-        <button type="button" data-filter="pending" class="rx-filter-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold whitespace-nowrap cursor-pointer">⏳ Kutilmoqda</button>
-        <button type="button" data-filter="dispensed" class="rx-filter-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold whitespace-nowrap cursor-pointer">✅ Berildi</button>
+    <div class="bg-white border-b border-slate-200 px-4">
+      <div class="max-w-5xl mx-auto flex gap-6 text-sm">
+        <button id="phTabRx" type="button" class="tab-btn active py-3 border-b-2 border-teal-600 cursor-pointer">Retseptlar</button>
+        <button id="phTabNet" type="button" class="tab-btn py-3 border-b-2 border-transparent text-slate-500 flex items-center gap-2 cursor-pointer">
+          Dorixonalar aloqasi <span id="netBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">0</span>
+        </button>
       </div>
     </div>
 
-    <div id="rxResults" class="space-y-3"></div>
+    <main class="max-w-5xl w-full mx-auto p-4 sm:p-5 space-y-4 flex-1">
+      <!-- TAB 1: E-Rx -->
+      <div id="phPanelRx" class="space-y-4">
+        <div class="bg-white border border-slate-200 p-4 rounded-2xl space-y-3">
+          <div class="flex gap-2">
+            <input id="rxSearchInput" type="text" placeholder="Retsept kodi (RX-...) yoki telefon..." class="flex-1 min-w-0 bg-slate-50 text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600">
+            <button id="rxClearBtn" type="button" class="px-3.5 rounded-xl border border-slate-300 text-slate-500 hover:bg-slate-50 text-sm cursor-pointer">✕</button>
+          </div>
+          <div class="flex gap-2 overflow-x-auto">
+            <button type="button" data-filter="all" class="rx-filter-btn px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-medium cursor-pointer">Barchasi</button>
+            <button type="button" data-filter="pending" class="rx-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium cursor-pointer">Kutilmoqda</button>
+            <button type="button" data-filter="dispensed" class="rx-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium cursor-pointer">Berildi</button>
+          </div>
+        </div>
+        <div id="rxResults" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 2: Dorixonalar tarmog'i -->
+      <div id="phPanelNet" class="hidden grid grid-cols-1 md:grid-cols-12 gap-4">
+        <section class="md:col-span-4 bg-white border border-slate-200 rounded-2xl p-3 space-y-2 h-fit">
+          <div class="px-1 text-xs font-semibold text-slate-500">Hamkor dorixonalar</div>
+          <div id="netPeersList" class="space-y-1.5 max-h-[360px] overflow-y-auto"></div>
+        </section>
+
+        <section class="md:col-span-8 bg-white border border-slate-200 rounded-2xl flex flex-col h-[500px] overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <h3 id="netChatTitle" class="font-semibold text-sm">Umumiy kanal</h3>
+              <p class="text-[11px] text-teal-600">● Jonli aloqa</p>
+            </div>
+            <select id="netTagSelect" class="bg-slate-50 text-xs px-2.5 py-1.5 rounded-lg border border-slate-300">
+              <option value="info">Oddiy xabar</option>
+              <option value="request">Dori so‘rovi</option>
+              <option value="available">Mavjud</option>
+              <option value="sent">Yuborildi</option>
+            </select>
+          </div>
+          <div id="netMessagesBox" class="flex-1 p-4 overflow-y-auto space-y-2.5 bg-slate-50"></div>
+          <form id="netChatForm" class="p-3 border-t border-slate-200 bg-white flex gap-2">
+            <input id="netMsgInput" type="text" required placeholder="Xabar yozing..." autocomplete="off" class="flex-1 min-w-0 bg-slate-50 text-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-teal-600">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold cursor-pointer">Yuborish</button>
+          </form>
+        </section>
+      </div>
+    </main>
   </div>
 
-  <!-- Tezkor tasdiqlash modali (INP Issue ni bartaraf etadi) -->
-  <div id="confirmDispenseModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-4 shadow-2xl">
-      <h3 class="font-bold text-base text-white">Dorini berishni tasdiqlash</h3>
-      <p id="confirmDispenseText" class="text-sm text-slate-300"></p>
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button id="cancelDispenseBtn" type="button" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold cursor-pointer">Bekor qilish</button>
-        <button id="okDispenseBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">✅ Tasdiqlash</button>
+  <!-- Confirm modal -->
+  <div id="confirmDispenseModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4 z-50">
+    <div class="w-full max-w-sm bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-xl">
+      <h3 class="font-bold text-base">Dorini berishni tasdiqlash</h3>
+      <p id="confirmDispenseText" class="text-sm text-slate-600"></p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="cancelDispenseBtn" type="button" class="py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium cursor-pointer">Bekor</button>
+        <button id="okDispenseBtn" type="button" class="py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold cursor-pointer">Tasdiqlash</button>
       </div>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, updateDoc, doc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, updateDoc, doc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD7E_7QcVBGaJ8AZTV24JhbRoQn9mWfrbo",
@@ -90,20 +136,39 @@
       appId: "1:861806316882:web:50c26302277600f8597e8b",
       measurementId: "G-VPKNJ1NGER"
     };
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const db = getFirestore(initializeApp(firebaseConfig));
 
-    let ph = null, allRx = [], search = '';
+    let ph = null, allRx = [], allPharmacies = [], netMsgs = [];
+    let search = '', statusFilter = 'all', pendingDispense = null;
+    let activeTab = 'rx', activePeer = 'ALL', lastSeenNetTs = 0;
+
     const escapeHtml = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     const normalizePhone = p => String(p || '').replace(/[^\d+]/g, '');
 
     function toast(msg, err = false) {
       const el = document.createElement('div');
-      el.className = `px-4 py-3 rounded-xl text-xs font-medium shadow-xl border ${err ? 'bg-rose-950 border-rose-500/50 text-rose-100' : 'bg-slate-900 border-emerald-500/50 text-emerald-100'}`;
+      el.className = `px-4 py-2.5 rounded-xl text-xs font-medium shadow-md ${err ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white'}`;
       el.textContent = msg;
       document.getElementById('toastBox').appendChild(el);
-      setTimeout(() => el.remove(), 4000);
+      setTimeout(() => el.remove(), 3500);
     }
+
+    const switchPhTab = (tab) => {
+      activeTab = tab;
+      document.getElementById('phPanelRx').classList.toggle('hidden', tab !== 'rx');
+      document.getElementById('phPanelNet').classList.toggle('hidden', tab !== 'net');
+      document.getElementById('phTabRx').classList.toggle('active', tab === 'rx');
+      document.getElementById('phTabNet').classList.toggle('active', tab === 'net');
+      document.getElementById('phTabRx').classList.toggle('text-slate-500', tab !== 'rx');
+      document.getElementById('phTabNet').classList.toggle('text-slate-500', tab !== 'net');
+      if (tab === 'net') {
+        lastSeenNetTs = Date.now();
+        document.getElementById('netBadge').classList.add('hidden');
+        renderNetMessages();
+      }
+    };
+    document.getElementById('phTabRx').onclick = () => switchPhTab('rx');
+    document.getElementById('phTabNet').onclick = () => switchPhTab('net');
 
     const saved = sessionStorage.getItem('yumd_ph_session');
     if (saved) { try { ph = JSON.parse(saved); startPanel(); } catch (_) {} }
@@ -117,63 +182,45 @@
       try {
         const snap = await getDocs(collection(db, "clinic_pharmacies"));
         let found = null;
-        snap.forEach(d => {
-          const data = d.data();
-          if (String(data.pharmacyId || '').toUpperCase() === id) found = { id: d.id, ...data };
-        });
-        if (!found) throw new Error('Dorixona ID topilmadi. Admin panelda "+ Standart dorixona (AP-01)" tugmasini bosing.');
-        if (found.status === 'blocked') throw new Error('Ushbu dorixona vaqtincha bloklangan.');
-        if (String(found.pin || '1234') !== pin) throw new Error('PIN kod noto‘g‘ri!');
+        snap.forEach(d => { const data = d.data(); if (String(data.pharmacyId || '').toUpperCase() === id) found = { id: d.id, ...data }; });
+        if (!found) throw new Error('Dorixona ID topilmadi.');
+        if (found.status === 'blocked') throw new Error('Dorixona bloklangan.');
+        if (String(found.pin || '1234') !== pin) throw new Error('PIN kod noto‘g‘ri.');
         ph = found;
         sessionStorage.setItem('yumd_ph_session', JSON.stringify(ph));
         startPanel();
-      } catch (err) {
-        errBox.textContent = err.message;
-        errBox.classList.remove('hidden');
-      }
+      } catch (err) { errBox.textContent = err.message; errBox.classList.remove('hidden'); }
     });
 
     document.getElementById('phLogoutBtn').onclick = () => { sessionStorage.removeItem('yumd_ph_session'); location.reload(); };
     document.getElementById('rxSearchInput').oninput = (e) => { search = e.target.value.trim().toLowerCase(); renderRx(); };
-    document.getElementById('rxClearBtn').onclick = () => {
-      document.getElementById('rxSearchInput').value = '';
-      search = '';
-      renderRx();
-    };
+    document.getElementById('rxClearBtn').onclick = () => { document.getElementById('rxSearchInput').value = ''; search = ''; renderRx(); };
+
     document.querySelectorAll('.rx-filter-btn').forEach(btn => {
       btn.onclick = () => {
         statusFilter = btn.dataset.filter;
         document.querySelectorAll('.rx-filter-btn').forEach(b => {
           b.className = b === btn
-            ? 'rx-filter-btn px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold whitespace-nowrap cursor-pointer'
-            : 'rx-filter-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold whitespace-nowrap cursor-pointer';
+            ? 'rx-filter-btn px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-medium cursor-pointer'
+            : 'rx-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium cursor-pointer';
         });
         renderRx();
       };
     });
-    document.getElementById('cancelDispenseBtn').onclick = () => {
-      pendingDispense = null;
-      document.getElementById('confirmDispenseModal').classList.add('hidden');
-    };
+
+    document.getElementById('cancelDispenseBtn').onclick = () => { pendingDispense = null; document.getElementById('confirmDispenseModal').classList.add('hidden'); };
     document.getElementById('okDispenseBtn').onclick = async () => {
       if (!pendingDispense) return;
       const { id, code } = pendingDispense;
       const okBtn = document.getElementById('okDispenseBtn');
-      okBtn.disabled = true;
-      okBtn.textContent = 'Saqlanmoqda...';
+      okBtn.disabled = true; okBtn.textContent = 'Saqlanmoqda...';
       try {
-        await updateDoc(doc(db, "clinic_prescriptions", id), {
-          status: 'dispensed',
-          dispensedBy: `${ph.name} (${ph.pharmacyId})`,
-          dispensedAt: Date.now()
-        });
-        toast(`✅ ${code} retsept yakunlandi!`);
-      } catch (err) { toast('Xatolik: ' + err.message, true); }
+        await updateDoc(doc(db, "clinic_prescriptions", id), { status: 'dispensed', dispensedBy: `${ph.name} (${ph.pharmacyId})`, dispensedAt: Date.now() });
+        toast(`${code} berildi`);
+      } catch (err) { toast('Xato: ' + err.message, true); }
       finally {
-        okBtn.disabled = false;
-        okBtn.textContent = '✅ Tasdiqlash';
-        pendingDispense = null;
-        document.getElementById('confirmDispenseModal').classList.add('hidden');
+        okBtn.disabled = false; okBtn.textContent = 'Tasdiqlash';
+        pendingDispense = null; document.getElementById('confirmDispenseModal').classList.add('hidden');
       }
     };
 
@@ -184,17 +231,84 @@
       document.getElementById('phMeta').textContent = `${ph.pharmacyId} • ${ph.address || 'Hamkor dorixona'}`;
 
       onSnapshot(collection(db, "clinic_prescriptions"), (s) => {
-        const list = [];
-        s.forEach(d => list.push({ id: d.id, ...d.data() }));
+        const list = []; s.forEach(d => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        allRx = list;
-        renderRx();
+        allRx = list; renderRx();
+      });
+      onSnapshot(collection(db, "clinic_pharmacies"), (s) => {
+        allPharmacies = []; s.forEach(d => allPharmacies.push({ id: d.id, ...d.data() }));
+        renderNetPeers();
+      });
+      onSnapshot(collection(db, "clinic_chats"), (s) => {
+        const list = []; s.forEach(d => { const data = d.data(); if (data.channel === 'pharmacy_network') list.push({ id: d.id, ...data }); });
+        list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        netMsgs = list;
+        const unread = netMsgs.filter(m => m.fromPharmacyId !== ph.pharmacyId && (m.toPharmacyId === 'ALL' || m.toPharmacyId === ph.pharmacyId) && (m.createdAt || 0) > lastSeenNetTs).length;
+        const badge = document.getElementById('netBadge');
+        if (activeTab !== 'net' && unread > 0) { badge.textContent = unread; badge.classList.remove('hidden'); }
+        else badge.classList.add('hidden');
+        renderNetMessages();
       });
     }
 
+    function renderNetPeers() {
+      const box = document.getElementById('netPeersList');
+      const peers = allPharmacies.filter(p => String(p.pharmacyId).toUpperCase() !== String(ph.pharmacyId).toUpperCase());
+      const allBtn = `<button type="button" data-peer="ALL" class="w-full p-2.5 rounded-xl border text-left cursor-pointer ${activePeer === 'ALL' ? 'bg-teal-50 border-teal-300 text-teal-900' : 'border-slate-200 hover:bg-slate-50'}">
+        <div class="font-semibold text-xs">Umumiy kanal</div>
+        <div class="text-[11px] text-slate-500">${allPharmacies.length} ta dorixona</div>
+      </button>`;
+      const listHtml = peers.map(p => `<button type="button" data-peer="${escapeHtml(p.pharmacyId)}" class="w-full p-2.5 rounded-xl border text-left cursor-pointer ${activePeer === p.pharmacyId ? 'bg-teal-50 border-teal-300 text-teal-900' : 'border-slate-200 hover:bg-slate-50'}">
+        <div class="font-semibold text-xs flex justify-between"><span>${escapeHtml(p.name)}</span><span class="font-mono text-[10px] text-teal-700">${escapeHtml(p.pharmacyId)}</span></div>
+        <div class="text-[11px] text-slate-500 truncate">${escapeHtml(p.address || '')}</div>
+      </button>`).join('');
+      box.innerHTML = allBtn + listHtml;
+      box.querySelectorAll('[data-peer]').forEach(btn => btn.onclick = () => {
+        activePeer = btn.dataset.peer;
+        document.getElementById('netChatTitle').textContent = activePeer === 'ALL' ? 'Umumiy kanal' : activePeer;
+        renderNetPeers(); renderNetMessages();
+      });
+    }
+
+    function renderNetMessages() {
+      const box = document.getElementById('netMessagesBox');
+      const filtered = netMsgs.filter(m => activePeer === 'ALL' ? m.toPharmacyId === 'ALL' :
+        (m.fromPharmacyId === ph.pharmacyId && m.toPharmacyId === activePeer) || (m.fromPharmacyId === activePeer && m.toPharmacyId === ph.pharmacyId));
+      if (!filtered.length) { box.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-400">Hozircha xabar yo‘q.</div>'; return; }
+      const tagMap = { request: ['bg-amber-100 text-amber-800', 'So‘rov'], available: ['bg-emerald-100 text-emerald-800', 'Mavjud'], sent: ['bg-sky-100 text-sky-800', 'Yuborildi'] };
+      box.innerHTML = filtered.map(m => {
+        const isMe = m.fromPharmacyId === ph.pharmacyId;
+        const t = tagMap[m.stockTag];
+        return `<div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[82%] p-3 rounded-2xl border ${isMe ? 'bg-teal-50 border-teal-200' : 'bg-white border-slate-200'} space-y-1">
+            <div class="flex items-center gap-2 text-[10px] text-slate-500">
+              <strong class="text-slate-800">${escapeHtml(m.fromPharmacyName || m.fromPharmacyId)}</strong>
+              ${t ? `<span class="px-1.5 py-0.5 rounded font-medium ${t[0]}">${t[1]}</span>` : ''}
+            </div>
+            <p class="text-xs text-slate-800 whitespace-pre-wrap">${escapeHtml(m.text)}</p>
+            <div class="text-[10px] text-slate-400 text-right">${m.createdAt ? new Date(m.createdAt).toLocaleTimeString('uz-UZ', {hour:'2-digit', minute:'2-digit'}) : ''}</div>
+          </div>
+        </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById('netChatForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('netMsgInput');
+      const text = input.value.trim(); if (!text) return;
+      input.value = '';
+      try {
+        await addDoc(collection(db, "clinic_chats"), {
+          channel: 'pharmacy_network', fromPharmacyId: ph.pharmacyId, fromPharmacyName: ph.name,
+          toPharmacyId: activePeer, stockTag: document.getElementById('netTagSelect').value, text, createdAt: Date.now()
+        });
+      } catch (err) { toast('Xato: ' + err.message, true); }
+    });
+
     window.dispenseRx = (id, code) => {
       pendingDispense = { id, code };
-      document.getElementById('confirmDispenseText').textContent = `${code} retsept bo‘yicha dori berilganini tasdiqlaysizmi? Tasdiqlangandan keyin qayta ishlatib bo‘lmaydi.`;
+      document.getElementById('confirmDispenseText').textContent = `${code} retsept bo‘yicha dori berilganini tasdiqlaysizmi?`;
       document.getElementById('confirmDispenseModal').classList.remove('hidden');
     };
 
@@ -204,35 +318,25 @@
       const list = allRx.filter(r => {
         const matchStatus = statusFilter === 'all' || (statusFilter === 'dispensed' ? r.status === 'dispensed' : r.status !== 'dispensed');
         if (!matchStatus) return false;
-        return !search ||
-        (r.rxCode || '').toLowerCase().includes(search) ||
-        (r.patientName || '').toLowerCase().includes(search) ||
-        (r.patientPhone || '').toLowerCase().includes(search) ||
-        (sNorm && normalizePhone(r.patientPhone).includes(sNorm));
+        return !search || (r.rxCode||'').toLowerCase().includes(search) || (r.patientName||'').toLowerCase().includes(search) || (r.patientPhone||'').toLowerCase().includes(search) || (sNorm && normalizePhone(r.patientPhone).includes(sNorm));
       });
-      if (!list.length) {
-        box.innerHTML = '<div class="text-center py-12 text-slate-500 text-sm bg-slate-900 border border-slate-800 rounded-2xl">Mos retsept topilmadi.</div>';
-        return;
-      }
+      if (!list.length) { box.innerHTML = '<div class="text-center py-10 text-slate-400 text-sm bg-white border border-slate-200 rounded-2xl">Retsept topilmadi.</div>'; return; }
       box.innerHTML = list.map(r => {
         const done = r.status === 'dispensed';
-        return `<div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <span class="font-mono font-bold text-sm text-indigo-300 bg-indigo-500/20 px-3 py-1 rounded-lg">${escapeHtml(r.rxCode)}</span>
-              <span class="text-xs px-2.5 py-1 rounded-full ${done ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${done ? '✅ Berildi' : '⏳ Kutilmoqda'}</span>
+        return `<div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-xs text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">${escapeHtml(r.rxCode)}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full font-medium ${done ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${done ? 'Berildi' : 'Kutilmoqda'}</span>
             </div>
-            <span class="text-xs text-slate-400">${r.createdAt ? new Date(r.createdAt).toLocaleString('uz-UZ') : ''}</span>
+            <span class="text-[11px] text-slate-400">${r.createdAt ? new Date(r.createdAt).toLocaleString('uz-UZ') : ''}</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <p><span class="text-slate-400">Bemor:</span> <strong>${escapeHtml(r.patientName)}</strong> (${escapeHtml(r.patientPhone)})</p>
-            <p><span class="text-slate-400">Shifokor:</span> <strong>${escapeHtml(r.doctorName)}</strong></p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 text-xs whitespace-pre-line">${escapeHtml(r.medications)}</div>
-          ${r.instructions ? `<p class="text-xs text-teal-300">ℹ️ ${escapeHtml(r.instructions)}</p>` : ''}
+          <div class="text-xs text-slate-600"><strong>${escapeHtml(r.patientName)}</strong> • ${escapeHtml(r.patientPhone)} • Shifokor: ${escapeHtml(r.doctorName)}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs whitespace-pre-line">${escapeHtml(r.medications)}</div>
+          ${r.instructions ? `<p class="text-xs text-slate-600">Izoh: ${escapeHtml(r.instructions)}</p>` : ''}
           <div class="flex items-center justify-between pt-1">
-            <span class="text-[11px] text-slate-400">${done ? 'Bergan dorixona: ' + escapeHtml(r.dispensedBy || '') : 'Tasdiqlangandan keyin qayta ishlatib bo‘lmaydi.'}</span>
-            ${!done ? `<button onclick="dispenseRx('${escapeHtml(r.id)}','${escapeHtml(r.rxCode)}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">✅ Dori berildi</button>` : ''}
+            <span class="text-[11px] text-slate-400">${done ? 'Berdi: ' + escapeHtml(r.dispensedBy || '') : ''}</span>
+            ${!done ? `<button onclick="dispenseRx('${escapeHtml(r.id)}','${escapeHtml(r.rxCode)}')" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold cursor-pointer">Dori berildi</button>` : ''}
           </div>
         </div>`;
       }).join('');
@@ -240,4 +344,3 @@
   </script>
 </body>
 </html>
-
