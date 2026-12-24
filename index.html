@@ -3,213 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d9488" />
+  <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="manifest.json" />
-  <title>YuMD Med v6.4 — Onlayn Klinika va Bemor Kabineti</title>
+  <title>YuMD Med v6.5 — Onlayn Klinika</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#" class="logo"><span class="logo-icon">+</span>YuMD<span>Med</span></a>
+      <a href="#" class="logo">
+        <span class="logo-mark">+</span>
+        <span>YuMD<b>Med</b></span>
+      </a>
       <nav class="nav-links">
         <a href="#services">Xizmatlar</a>
         <a href="#doctors">Shifokorlar</a>
-        <a href="#booking">Qabulga yozilish</a>
+        <a href="#booking">Qabul</a>
         <a href="#my-appointments">Kabinet (<span id="nav-count">0</span>)</a>
-        <button type="button" id="patientAuthBtn" class="btn-patient-auth">👤 Kirish</button>
-        <button type="button" id="nav-chat-btn" class="xmeg-nav-btn">
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="patientAuthBtn" class="btn-patient-auth">Kirish</button>
+        <button type="button" id="nav-chat-btn" class="btn-nav-chat">
           <span class="live-dot"></span> Chat
         </button>
-        <button id="theme-toggle" class="icon-btn" title="Tungi / Kunduzgi rejim">🌙</button>
+        <button id="theme-toggle" class="icon-btn" title="Tungi / Kunduzgi rejim" aria-label="Mavzuni almashtirish">🌙</button>
         <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Menyu">☰</button>
-      </nav>
+      </div>
     </div>
   </header>
-  <!-- Mobil Menyu (faqat telefon/planshetda) -->
+
   <div id="mobileDrawer" class="mobile-drawer hidden">
-    <a href="#services" class="mobile-nav-link">🩺 Xizmatlar</a>
-    <a href="#doctors" class="mobile-nav-link">👨⚕️ Shifokorlar</a>
-    <a href="#booking" class="mobile-nav-link">📅 Qabulga yozilish</a>
-    <a href="#my-appointments" class="mobile-nav-link">👤 Bemor Kabineti</a>
+    <a href="#services" class="mobile-nav-link">Xizmatlar</a>
+    <a href="#doctors" class="mobile-nav-link">Shifokorlar</a>
+    <a href="#booking" class="mobile-nav-link">Qabulga yozilish</a>
+    <a href="#my-appointments" class="mobile-nav-link">Bemor kabineti</a>
   </div>
 
-
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <span class="tag"><span class="live-dot-teal"></span> v6.4 • Mobil va Desktop Uchun Universal Klinika</span>
-        <h1>Sog‘lig‘ingizni tajribali mutaxassislarga ishoning.</h1>
-        <p>Telefon raqam bilan 10 soniyada kiring — navbatlar, jonli chat va shifokor yozgan <b>elektron retseptlar (E-Rx)</b> bir joyda.</p>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="tag"><span class="live-dot-teal"></span> v6.5 • Onlayn klinika</span>
+        <h1>Sog‘lig‘ingiz uchun sodda va ishonchli qabul.</h1>
+        <p class="hero-sub">Telefon raqam bilan kiring — navbatlar, jonli chat va elektron retseptlar (E-Rx) bitta qulay oynada.</p>
         <div class="hero-btns">
           <a href="#booking" class="btn btn-primary">Qabulga yozilish</a>
-          <button type="button" id="hero-chat-btn" class="btn xmeg-btn">💬 Jonli chat</button>
+          <button type="button" id="hero-chat-btn" class="btn btn-outline">💬 Jonli chat</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item"><strong>15+</strong><span>Yillik tajriba</span></div>
+          <div class="stat-item"><strong id="stat-docs-hero">8</strong><span>Shifokorlar</span></div>
+          <div class="stat-item"><strong id="stat-docs-online">—</strong><span>Hozir qabulda</span></div>
+          <div class="stat-item"><strong>E-Rx</strong><span>Elektron retsept</span></div>
         </div>
       </div>
-      <div class="hero-stats">
-        <div class="stat-card"><h3>15+</h3><p>Yillik tajriba</p></div>
-        <div class="stat-card"><h3 id="stat-docs-hero">8</h3><p>Jami shifokorlar</p></div>
-        <div class="stat-card"><h3 id="stat-docs-online">—</h3><p>Hozir qabulda</p></div>
-        <div class="stat-card"><h3>E-Rx</h3><p>Elektron retsept</p></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="services" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Tibbiy bo‘limlar va xizmatlar</h2>
-        <p>Barcha asosiy yo‘nalishlar bo‘yicha aniq tashxis va zamonaviy davolash.</p>
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Tibbiy xizmatlar</h2>
+          <p>Asosiy yo‘nalishlar va ko‘rik narxlari</p>
+        </div>
+        <div class="grid-3">
+          <div class="card service-card">
+            <div class="service-top">
+              <span class="service-icon">🩺</span>
+              <span class="price">120 000 so‘m</span>
+            </div>
+            <h3>Terapiya</h3>
+            <p>Umumiy ko‘rik, birlamchi tashxis va davolash rejasi.</p>
+          </div>
+          <div class="card service-card">
+            <div class="service-top">
+              <span class="service-icon">🫀</span>
+              <span class="price">180 000 so‘m</span>
+            </div>
+            <h3>Kardiologiya</h3>
+            <p>EKG, ExoKG va yurak-qon tomir diagnostikasi.</p>
+          </div>
+          <div class="card service-card">
+            <div class="service-top">
+              <span class="service-icon">🦷</span>
+              <span class="price">150 000 so‘m</span>
+            </div>
+            <h3>Stomatologiya</h3>
+            <p>Og‘riqsiz davolash va profilaktik xizmatlar.</p>
+          </div>
+          <div class="card service-card">
+            <div class="service-top">
+              <span class="service-icon">🧠</span>
+              <span class="price">160 000 so‘m</span>
+            </div>
+            <h3>Nevrologiya</h3>
+            <p>Bosh og‘rig‘i, asab tizimi va umurtqa muammolari.</p>
+          </div>
+          <div class="card service-card">
+            <div class="service-top">
+              <span class="service-icon">👶</span>
+              <span class="price">130 000 so‘m</span>
+            </div>
+            <h3>Pediatriya</h3>
+            <p>Bolalar ko‘rigi, emlash va parvarish bo‘yicha maslahat.</p>
+          </div>
+          <div class="card service-card">
+            <div class="service-top">
+              <span class="service-icon">🩻</span>
+              <span class="price">140 000 so‘m</span>
+            </div>
+            <h3>UZI Diagnostika</h3>
+            <p>Zamonaviy apparatda ichki a’zolar tekshiruvi.</p>
+          </div>
+        </div>
       </div>
-      <div class="grid-3">
-        <div class="card"><div class="icon">🩺</div><h3>Terapiya</h3><p>Umumiy tibbiy ko‘rik, birlamchi tashxis va individual davolash rejasi.</p><span class="price">120 000 so‘m</span></div>
-        <div class="card"><div class="icon">🫀</div><h3>Kardiologiya</h3><p>EKG, ExoKG va yurak-qon tomir tizimini chuqur diagnostika qilish.</p><span class="price">180 000 so‘m</span></div>
-        <div class="card"><div class="icon">🦷</div><h3>Stomatologiya</h3><p>Og‘riqsiz tish davolash, implantatsiya va estetik stomatologiya.</p><span class="price">150 000 so‘m</span></div>
-        <div class="card"><div class="icon">🧠</div><h3>Nevrologiya</h3><p>Asab tizimi kasalliklari, bosh og‘rig‘i va umurtqa muammolarini davolash.</p><span class="price">160 000 so‘m</span></div>
-        <div class="card"><div class="icon">👶</div><h3>Pediatriya</h3><p>Bolalar salomatligi, profilaktik ko‘rik, emlash va individual parvarish.</p><span class="price">130 000 so‘m</span></div>
-        <div class="card"><div class="icon">🩻</div><h3>UZI Diagnostika</h3><p>Zamonaviy 4D apparatlar yordamida ichki a’zolarni aniq tekshirish.</p><span class="price">140 000 so‘m</span></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="doctors" class="section bg-light">
-    <div class="container">
-      <div class="section-header">
-        <h2>Mutaxassis shifokorlar</h2>
-        <p>Shifokor holati admin yoki shifokor kabinetidan real vaqtda yangilanadi.</p>
-        <div id="sync-badge" class="sync-badge">● Bulutli sinxronizatsiya ulanmoqda...</div>
+    <section id="doctors" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Shifokorlar</h2>
+          <p>Bo‘sh shifokorni tanlang va to‘g‘ridan-to‘g‘ri qabulga yoziling</p>
+          <div id="sync-badge" class="sync-badge">● Ulanmoqda...</div>
+        </div>
         <div class="doctors-toolbar">
-          <input type="text" id="doctor-search" placeholder="Shifokor ismi, mutaxassisligi yoki xona qidirish..." class="search-input" />
+          <input type="text" id="doctor-search" placeholder="Shifokor ismi, mutaxassislik yoki xona..." class="search-input" />
           <div class="filter-btns" id="doctor-filters"></div>
         </div>
+        <div class="grid-3" id="doctors-list">
+          <p class="loading-text">Shifokorlar ro‘yxati yuklanmoqda...</p>
+        </div>
       </div>
-      <div class="grid-3" id="doctors-list">
-        <p class="loading-text">Shifokorlar ro‘yxati bulutdan yuklanmoqda...</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="booking" class="section">
-    <div class="container booking-grid">
-      <div class="form-box">
-        <h2>Onlayn qabulga yozilish</h2>
-        <p class="sub">Telefon raqamingiz bilan yoziling — navbat va retseptlar shaxsiy kabinetda saqlanadi.</p>
-        <form id="appointment-form">
-          <div class="form-group">
-            <label for="patient-name">Bemor ismi va familiyasi</label>
-            <input type="text" id="patient-name" placeholder="Masalan: Jasur Aliyev" required />
-          </div>
-          <div class="form-group">
-            <label for="patient-phone">Telefon raqam</label>
-            <input type="tel" id="patient-phone" placeholder="+998 90 123 45 67" required />
-          </div>
-          <div class="form-group">
-            <label for="doctor-select">Shifokor yoki bo‘lim</label>
-            <select id="doctor-select" required></select>
-            <div id="selected-doc-meta" class="selected-doc-meta hidden"></div>
-          </div>
-          <div class="form-row">
+    <section id="booking" class="section">
+      <div class="container booking-grid">
+        <div class="panel">
+          <h2>Qabulga yozilish</h2>
+          <p class="sub">Ma’lumotlaringizni kiriting — navbat darhol kabinetda ko‘rinadi.</p>
+          <form id="appointment-form">
             <div class="form-group">
-              <label for="visit-date">Sana</label>
-              <input type="date" id="visit-date" required />
+              <label for="patient-name">Ism va familiya</label>
+              <input type="text" id="patient-name" placeholder="Jasur Aliyev" required />
             </div>
             <div class="form-group">
-              <label for="visit-time">Vaqt</label>
-              <select id="visit-time" required>
-                <option value="09:00">09:00</option>
-                <option value="09:30">09:30</option>
-                <option value="11:00">11:00</option>
-                <option value="14:00">14:00</option>
-                <option value="16:30">16:30</option>
-                <option value="17:30">17:30</option>
-              </select>
+              <label for="patient-phone">Telefon raqam</label>
+              <input type="tel" id="patient-phone" placeholder="+998 90 123 45 67" required />
             </div>
-          </div>
-          <div class="form-group">
-            <label for="patient-note">Shikoyat yoki izoh (ixtiyoriy)</label>
-            <input type="text" id="patient-note" placeholder="Masalan: Bosh og‘rig‘i, birlamchi ko‘rik" />
-          </div>
-          <button type="submit" id="submit-booking-btn" class="btn btn-primary full-width">Navbatni tasdiqlash</button>
-        </form>
-      </div>
-
-      <div id="my-appointments" class="appointments-box">
-        <div class="cab-header">
-          <div>
-            <h2>Bemor Kabineti</h2>
-            <p id="patientCabinetSub" class="sub" style="margin-bottom:0;">Shaxsiy navbat va retseptlarni ko‘rish uchun telefon raqam bilan kiring.</p>
-          </div>
-          <button type="button" id="cabinetLogoutBtn" class="btn-mini-logout hidden">Chiqish</button>
-        </div>
-
-        <div class="cab-tabs" style="flex-wrap:wrap;">
-          <button type="button" id="cabTabQueue" class="cab-tab active">📅 Navbatlar (<span id="cab-q-count">0</span>)</button>
-          <button type="button" id="cabTabRx" class="cab-tab">💊 Retseptlar (<span id="cab-rx-count">0</span>)</button>
-          <button type="button" id="cabTabVitals" class="cab-tab">📈 Ko‘rsatkichlarim</button>
-          <button type="button" id="cabTabHistory" class="cab-tab">📋 Kasallik tarixim</button>
-        </div>
-
-        <div id="appointments-list" class="appointments-list">
-          <p class="empty-msg">Yuklanmoqda...</p>
-        </div>
-        <div id="prescriptions-list" class="appointments-list hidden">
-          <p class="empty-msg">Retseptlarni ko‘rish uchun telefon raqam bilan kiring.</p>
-        </div>
-
-        <!-- v6.4: Bemor kasallik ko'rsatkichlari (Vitals) -->
-        <div id="vitals-panel" class="appointments-list hidden">
-          <form id="vitalForm" style="display:grid;gap:8px;margin-bottom:12px;padding:12px;border-radius:12px;background:rgba(13,148,136,0.06);border:1px solid rgba(13,148,136,0.2);">
-            <div style="font-size:13px;font-weight:700;">Yangi sog‘liq ko‘rsatkichi kiritish</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <input type="text" id="vitalBp" placeholder="Qon bosimi (120/80)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
-              <input type="number" id="vitalPulse" placeholder="Puls (72)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
-              <input type="number" step="0.1" id="vitalTemp" placeholder="Harorat (36.6°C)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
-              <input type="number" step="0.1" id="vitalSugar" placeholder="Qand (mmol/L)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+            <div class="form-group">
+              <label for="doctor-select">Shifokor yoki bo‘lim</label>
+              <select id="doctor-select" required></select>
+              <div id="selected-doc-meta" class="selected-doc-meta hidden"></div>
             </div>
-            <input type="number" step="0.1" id="vitalWeight" placeholder="Vazn (kg)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
-            <input type="text" id="vitalNote" placeholder="Izoh (masalan: Ertalab och qoringa)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
-            <button type="submit" class="btn btn-primary full-width">+ Ko‘rsatkichni saqlash</button>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="visit-date">Sana</label>
+                <input type="date" id="visit-date" required />
+              </div>
+              <div class="form-group">
+                <label for="visit-time">Vaqt</label>
+                <select id="visit-time" required>
+                  <option value="09:00">09:00</option>
+                  <option value="09:30">09:30</option>
+                  <option value="11:00">11:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="16:30">16:30</option>
+                  <option value="17:30">17:30</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="patient-note">Izoh (ixtiyoriy)</label>
+              <input type="text" id="patient-note" placeholder="Bosh og‘rig‘i, birlamchi ko‘rik" />
+            </div>
+            <button type="submit" id="submit-booking-btn" class="btn btn-primary full-width">Navbatni tasdiqlash</button>
           </form>
-          <div id="vitals-list" style="display:flex;flex-direction:column;gap:8px;">
-            <p class="empty-msg">Ko‘rsatkich kiritish uchun kabinetga kiring.</p>
-          </div>
         </div>
 
-        <!-- v6.4: Kasallik tarixi + DMED JShShIR -->
-        <div id="history-panel" class="appointments-list hidden">
-          <form id="dmedLinkForm" style="display:grid;gap:8px;margin-bottom:12px;padding:12px;border-radius:12px;background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.2);">
-            <div style="font-size:13px;font-weight:700;">🌐 DMED bilan bog‘lash (JShShIR)</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <input type="text" id="patPinflInput" maxlength="14" placeholder="14 raqamli JShShIR" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
-              <input type="text" id="patDmedIdInput" placeholder="DMED ID (ixtiyoriy)" style="padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;" />
+        <div id="my-appointments" class="panel">
+          <div class="cab-header">
+            <div>
+              <h2>Bemor kabineti</h2>
+              <p id="patientCabinetSub" class="sub" style="margin-bottom:0;">Navbat va retseptlarni ko‘rish uchun telefon raqam bilan kiring.</p>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span id="patDmedStatusBadge" style="font-size:12px;color:#64748b;">Holat: kiritilmagan</span>
-              <button type="submit" class="btn btn-primary" style="padding:7px 14px;font-size:13px;">Saqlash</button>
-            </div>
-          </form>
-          <div id="medical-history-list" style="display:flex;flex-direction:column;gap:8px;">
-            <p class="empty-msg">Kasallik tarixini ko‘rish uchun kabinetga kiring.</p>
+            <button type="button" id="cabinetLogoutBtn" class="btn-mini-logout hidden">Chiqish</button>
           </div>
-        </div>
 
-        <div class="xmeg-box-footer">
-          <p>Retsept kodini (masalan, <b>RX-1234</b>) hamkor dorixonada ko‘rsatib dori olishingiz mumkin.</p>
+          <div class="cab-tabs">
+            <button type="button" id="cabTabQueue" class="cab-tab active">Navbatlar (<span id="cab-q-count">0</span>)</button>
+            <button type="button" id="cabTabRx" class="cab-tab">Retseptlar (<span id="cab-rx-count">0</span>)</button>
+            <button type="button" id="cabTabVitals" class="cab-tab">Ko‘rsatkichlar</button>
+            <button type="button" id="cabTabHistory" class="cab-tab">Tarix</button>
+          </div>
+
+          <div id="appointments-list" class="appointments-list">
+            <p class="empty-msg">Yuklanmoqda...</p>
+          </div>
+          <div id="prescriptions-list" class="appointments-list hidden">
+            <p class="empty-msg">Retseptlarni ko‘rish uchun kiring.</p>
+          </div>
+
+          <div id="vitals-panel" class="appointments-list hidden">
+            <form id="vitalForm" class="sub-panel-form">
+              <div class="sub-panel-title">Yangi ko‘rsatkich qo‘shish</div>
+              <div class="form-row">
+                <input type="text" id="vitalBp" placeholder="Bosim (120/80)" />
+                <input type="number" id="vitalPulse" placeholder="Puls (72)" />
+                <input type="number" step="0.1" id="vitalTemp" placeholder="Harorat (36.6)" />
+                <input type="number" step="0.1" id="vitalSugar" placeholder="Qand (mmol/L)" />
+              </div>
+              <input type="number" step="0.1" id="vitalWeight" placeholder="Vazn (kg)" />
+              <input type="text" id="vitalNote" placeholder="Izoh (masalan: ertalab och qoringa)" />
+              <button type="submit" class="btn btn-primary full-width">Saqlash</button>
+            </form>
+            <div id="vitals-list" class="stack-list">
+              <p class="empty-msg">Ko‘rsatkich kiritish uchun kabinetga kiring.</p>
+            </div>
+          </div>
+
+          <div id="history-panel" class="appointments-list hidden">
+            <form id="dmedLinkForm" class="sub-panel-form">
+              <div class="sub-panel-title">DMED bilan bog‘lash (JShShIR)</div>
+              <div class="form-row">
+                <input type="text" id="patPinflInput" maxlength="14" placeholder="14 raqamli JShShIR" />
+                <input type="text" id="patDmedIdInput" placeholder="DMED ID (ixtiyoriy)" />
+              </div>
+              <div class="inline-row-between">
+                <span id="patDmedStatusBadge" class="muted-xs">Holat: kiritilmagan</span>
+                <button type="submit" class="btn btn-primary btn-compact">Saqlash</button>
+              </div>
+            </form>
+            <div id="medical-history-list" class="stack-list">
+              <p class="empty-msg">Kasallik tarixini ko‘rish uchun kabinetga kiring.</p>
+            </div>
+          </div>
+
+          <div class="cab-footer-note">
+            Retsept kodini (masalan, <b>RX-1234</b>) hamkor dorixonada ko‘rsating.
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Bemor Telefon + PIN Kirish / Ro'yxatdan o'tish Modali -->
+  <!-- Bemor kirish / ro'yxatdan o'tish modali -->
   <div id="patientAuthModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <button id="closePatientAuthModal" class="modal-close" title="Yopish">✕</button>
-      <h3 style="margin-bottom:4px;">Bemor shaxsiy kabineti</h3>
-      <p class="sub" style="margin-bottom:1rem;">Telefon raqam va 4 xonali PIN kod orqali kiring yoki 5 soniyada ro‘yxatdan o‘ting.</p>
+      <h3>Bemor kabineti</h3>
+      <p class="sub">Telefon raqam va PIN kod orqali kiring.</p>
 
       <div class="auth-mode-tabs">
         <button type="button" id="authModeLogin" class="cab-tab active">Kirish</button>
@@ -219,15 +264,15 @@
       <form id="patientAuthForm" class="auth-form">
         <div id="authNameGroup" class="form-group hidden">
           <label for="authNameInput">Ism va familiya</label>
-          <input type="text" id="authNameInput" placeholder="Masalan: Dilshod Karimov" />
+          <input type="text" id="authNameInput" placeholder="Dilshod Karimov" />
         </div>
         <div class="form-group">
           <label for="authPhoneInput">Telefon raqam</label>
           <input type="tel" id="authPhoneInput" placeholder="+998 90 123 45 67" required />
         </div>
         <div class="form-group">
-          <label for="authPinInput">4 xonali PIN kod</label>
-          <input type="password" id="authPinInput" maxlength="6" placeholder="Masalan: 1234" required />
+          <label for="authPinInput">PIN kod (4 raqam)</label>
+          <input type="password" id="authPinInput" maxlength="6" placeholder="1234" required />
         </div>
         <p id="authErrorMsg" class="auth-error hidden"></p>
         <button type="submit" id="authSubmitBtn" class="btn btn-primary full-width">Kirish</button>
@@ -235,7 +280,7 @@
     </div>
   </div>
 
-  <!-- Shifokor Batafsil Modali -->
+  <!-- Shifokor profili modali -->
   <div id="docProfileModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <button id="closeDocModal" class="modal-close" title="Yopish">✕</button>
@@ -250,33 +295,33 @@
       <div class="modal-stats-row">
         <div><small>Tajriba</small><strong id="modalDocExp">12 yil</strong></div>
         <div><small>Narx</small><strong id="modalDocPrice">120 000 so‘m</strong></div>
-        <div><small>Reyting</small><strong id="modalDocRating">⭐ 4.9</strong></div>
+        <div><small>Reyting</small><strong id="modalDocRating">4.9</strong></div>
         <div><small>Ish vaqti</small><strong id="modalDocHours">09:00 - 17:00</strong></div>
       </div>
       <p id="modalDocBio" class="modal-bio"></p>
       <div class="modal-actions">
         <button id="modalBookBtn" class="btn btn-primary full-width">Qabulga yozilish</button>
-        <button type="button" id="modalLocalChatBtn" class="btn xmeg-btn full-width">💬 Shifokorga saytda yozish</button>
-        <a id="modalChatBtn" href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link full-width">↗ xmegmed platformasiga o‘tish</a>
+        <button type="button" id="modalLocalChatBtn" class="btn btn-outline full-width">💬 Shifokorga yozish</button>
+        <a id="modalChatBtn" href="https://xmegmed.vercel.app" target="_blank" rel="noopener noreferrer" class="xmeg-doc-link full-width">↗ xmegmed da ochish</a>
       </div>
     </div>
   </div>
 
-  <!-- Floating Chat Tugmasi -->
-  <button type="button" id="floating-chat-btn" class="xmeg-floating-widget" title="Klinika bilan jonli chat">
+  <!-- Floating chat tugmasi -->
+  <button type="button" id="floating-chat-btn" class="floating-chat" title="Jonli chat">
     <span class="live-dot"></span>
-    <span>Jonli Chat</span>
+    <span>Chat</span>
     <span id="chat-unread-badge" class="chat-unread-badge hidden">0</span>
   </button>
 
-  <!-- Jonli Chat Oynasi -->
+  <!-- Chat oynasi -->
   <aside id="liveChatDrawer" class="chat-drawer hidden" aria-label="YuMD Med Jonli Chat">
     <div class="chat-header">
       <div class="chat-header-info">
         <div class="chat-avatar-dot">+</div>
         <div>
-          <h3>YuMD Med • Jonli Chat</h3>
-          <p id="chatStatusSubtitle">● Administrator / shifokor javob beradi</p>
+          <h3>YuMD Med Chat</h3>
+          <p id="chatStatusSubtitle">● Onlayn yordam</p>
         </div>
       </div>
       <div class="chat-header-actions">
@@ -286,7 +331,7 @@
     </div>
 
     <div class="chat-context-bar">
-      <label for="chatDoctorSelect">Shifokor:</label>
+      <label for="chatDoctorSelect">Kimga:</label>
       <select id="chatDoctorSelect">
         <option value="Umumiy qabulxona">Umumiy qabulxona</option>
       </select>
@@ -294,19 +339,19 @@
 
     <form id="chatIdentityForm" class="chat-identity-box hidden">
       <p>Suhbatni boshlash uchun ismingizni kiriting:</p>
-      <input type="text" id="chatPatientName" placeholder="Ismingiz (masalan: Jasur)" required />
+      <input type="text" id="chatPatientName" placeholder="Ismingiz" required />
       <input type="tel" id="chatPatientPhone" placeholder="Telefon (+998 90 ...)" />
-      <button type="submit" class="btn btn-primary full-width">Chatni boshlash</button>
+      <button type="submit" class="btn btn-primary full-width">Boshlash</button>
     </form>
 
     <div id="chatMessagesBox" class="chat-messages">
-      <div class="chat-welcome">Assalomu alaykum! Savolingizni yozing — xabaringiz darhol admin va shifokor paneliga boradi.</div>
+      <div class="chat-welcome">Assalomu alaykum! Savolingizni yozing — tez orada javob beramiz.</div>
     </div>
 
     <div id="chatQuickChips" class="chat-quick-chips">
       <button type="button" class="quick-chip" data-text="Qabul narxi qancha?">Narx?</button>
       <button type="button" class="quick-chip" data-text="Bugun bo‘sh vaqt bormi?">Bo‘sh vaqt?</button>
-      <button type="button" class="quick-chip" data-text="Klinika ish vaqti va manzilini yuboring.">Ish vaqti?</button>
+      <button type="button" class="quick-chip" data-text="Klinika ish vaqti va manzilini yuboring.">Manzil?</button>
       <button type="button" class="quick-chip" data-text="Retseptim qaysi dorixonada bor?">Retsept?</button>
     </div>
 
@@ -320,19 +365,19 @@
 
   <footer class="footer">
     <div class="container footer-content">
-      <p>© 2026 YuMD Med Clinic v6.4 • <a href="https://xmegmed.vercel.app" target="_blank" class="link-accent">xmegmed</a></p>
+      <p>© 2026 YuMD Med Clinic v6.5 • <a href="https://xmegmed.vercel.app" target="_blank" class="link-accent">xmegmed</a></p>
       <p class="footer-links">
         <a href="https://yumdx626.github.io/cv.html" target="_blank">YuMD CV ↗</a>
       </p>
     </div>
   </footer>
-  <script type="module" src="script.js?v=11"></script>
 
-  <!-- Mobil Pastki Navigatsiya (faqat telefonlarda) -->
+  <script type="module" src="script.js?v=12"></script>
+
   <nav class="mobile-bottom-nav" aria-label="Tezkor navigatsiya">
     <a href="#" class="mbn-item"><span>🏠</span><small>Bosh</small></a>
     <a href="#doctors" class="mbn-item"><span>👨⚕️</span><small>Shifokor</small></a>
-    <a href="#booking" class="mbn-item mbn-primary"><span>➕</span><small>Yozilish</small></a>
+    <a href="#booking" class="mbn-item mbn-primary"><span>＋</span><small>Yozilish</small></a>
     <a href="#my-appointments" class="mbn-item"><span>📋</span><small>Kabinet <b id="mbn-count">0</b></small></a>
     <button type="button" id="mbnChatBtn" class="mbn-item"><span>💬</span><small>Chat</small></button>
   </nav>
